@@ -1,0 +1,29 @@
+# ---- secrets (none are used today; keep it that way) ----
+.env
+.env.*
+*.key
+*.pem
+
+# ---- studio: installed packages and render output ----
+node_modules/
+studio/ricks-clips/code/out/
+
+# ---- videos: keep only sources (scripts, voice takes, timings, cue lists, generator scripts, notes) ----
+# Everything rendered (frames, bundles, stills, contact sheets, mixes, MP4s, logs) is build output and is
+# re-made by the studio, so it stays on disk but out of git. The MP4s are also too big for git (2 are > 100 MB).
+/videos/**
+!/videos/**/
+!/videos/**/*.txt
+!/videos/**/*.json
+!/videos/**/*.py
+!/videos/**/*.sh
+!/videos/**/*.mp3
+!/videos/**/*.md
+!/videos/thumbs/thumb_*.jpg
+/videos/**/bundle*/
+/videos/**/frames*/
+/videos/**/stills*/
+/videos/**/review/
+/videos/**/endcard/frames/
+*.log
+/build/

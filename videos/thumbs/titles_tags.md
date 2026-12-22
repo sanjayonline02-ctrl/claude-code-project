@@ -1,0 +1,93 @@
+# 4 Reels: Title, Description, Tags, Thumbnail
+
+---
+
+## 1. Hiroo Onoda: 29 saal tak ladta raha sipahi
+**Video:** /home/user/onoda/onoda_master.mp4
+**Thumbnail:** thumb_1_onoda.jpg
+
+**Title options (YouTube Shorts / Reels):**
+1. Jung khatm ho chuki thi… par ye sipahi 29 saal tak ladta raha 😳
+2. Is aadmi ke liye World War 2 kabhi khatm hi nahi hua!
+3. 29 saal jungle mein akela sipahi: Hiroo Onoda ki sacchi kahani
+
+**Description:**
+1945 mein World War 2 khatm ho gaya. Lekin Philippines ke Lubang island par ek Japanese officer, Hiroo Onoda, ne surrender nahi kiya. Unhe laga ye dushman ki chaal hai. 29 saal tak wo jungle mein ladte rahe, aur 1974 mein jab unka purana commander khud order lekar aaya, tab jaakar unhone rifle neeche rakhi.
+Aapko kya lagta hai: wafadaari ya ziddi? Comment mein batao 👇
+
+**Hashtags (caption ke liye):**
+#HirooOnoda #WorldWar2 #SacchiKahani #HistoryInHindi #Itihaas #AnimatedStory #HindiStory #Shorts #Reels #Facts #FactsInHindi #Japan
+
+**YouTube tags (comma ke saath):**
+hiroo onoda, hiroo onoda story in hindi, onoda 29 years jungle, world war 2 soldier who never surrendered, last japanese soldier, lubang island, war khatm hone ke baad bhi lada, itihaas ki kahani, history in hindi, sacchi kahani, animated story hindi, hindi facts, amazing facts in hindi, shorts hindi, world war 2 hindi
+
+---
+
+## 2. Mumbai ke Dabbawale: na app, na GPS, phir bhi bina galti ke
+**Video:** /home/user/dabba/dabba_master.mp4
+**Thumbnail:** thumb_2_dabba.jpg
+
+**Title options:**
+1. Na App, Na GPS… phir bhi laakhon tiffin sahi mez tak! 🍱
+2. Mumbai ke Dabbawale: laakhon mein sirf 1 galti kaise?
+3. 130 saal purana system jo aaj bhi fail nahi hota 😮
+
+**Description:**
+Har din Mumbai mein laakhon tiffin ghar se nikal kar sahi daftar ki sahi mez tak pahunchte hain, bina kisi app, GPS ya scanner ke. Bas dhakkan par rang, number aur train ka timetable. Kaha jaata hai inki galti laakhon mein kahin ek baar hoti hai. 130 saal se zyada purana ye relay system aaj bhi har din chalta hai.
+Aapne kabhi dabbawala dekha hai? Comment karo 👇
+
+**Hashtags:**
+#MumbaiDabbawala #Dabbawala #Mumbai #MumbaiLocal #Tiffin #IndianFacts #FactsInHindi #AnimatedStory #HindiStory #Shorts #Reels #India
+
+**YouTube tags:**
+mumbai dabbawala, dabbawala system, dabbawala kaise kaam karte hain, mumbai dabbawala story in hindi, dabbawala six sigma, mumbai tiffin service, mumbai local train, dabbawala coding system, indian facts in hindi, amazing facts hindi, animated story hindi, hindi facts shorts, mumbai facts, management lesson dabbawala
+
+---
+
+## 3. Black Box: plane toot jaata hai, ye dibba kyun nahi?
+**Video:** /home/user/blackbox/blackbox_master.mp4
+**Thumbnail:** thumb_3_blackbox.jpg
+
+**Title options:**
+1. Plane tukdon mein… par Black Box safe kaise? ✈️📦
+2. Black Box asal mein BLACK nahi hota! 😳
+3. Plane crash ke baad bhi Black Box kyun nahi tootta?
+
+**Description:**
+Plane crash mein sab kuch toot jaata hai, lekin ek dibba bilkul theek milta hai: Black Box. Isme do recorder hote hain. CVR cockpit ki awaaz record karta hai aur FDR speed, oonchai aur engine ka data. Andar memory chip, uske upar insulation aur mota steel ka kavach hota hai. Ise 3400 G ki takkar, 1100°C aag aur 6000 meter gehraai ke dabaav par test kiya jaata hai. Paani mein girne par iska beacon 30 din tak ping karta hai. Aur sabse mazedaar baat: ye black nahi, ORANGE hota hai!
+Aapko kaunsi baat sabse hairaan karne wali lagi? 👇
+
+**Hashtags:**
+#BlackBox #PlaneCrash #Aviation #ScienceFacts #FactsInHindi #HowItWorks #AnimatedStory #HindiFacts #Shorts #Reels #Airplane #Science
+
+**YouTube tags:**
+black box, black box kya hota hai, black box in hindi, plane crash black box, black box orange kyun hota hai, flight data recorder, cockpit voice recorder, cvr fdr, black box kaise kaam karta hai, aviation facts hindi, plane facts in hindi, science facts hindi, how black box survives crash, animated explainer hindi, amazing facts shorts
+
+---
+
+## 4. Highway ki Lift (horror)
+**Video:** /home/user/highway/highway_final.mp4
+**Thumbnail:** thumb_4_highway.jpg
+
+**Title options:**
+1. Raat 2 baje highway par lift mat dena… 😨
+2. Truck driver ne aurat ko lift di… seat khaali thi! 👻
+3. Sonpur ke highway ki wo aurat jo har saal lift maangti hai 😱
+
+**Description:**
+Raat ke 2 baje, sunsaan national highway. Truck driver Ramu ko sadak kinare safed suit aur dupatte mein ek aurat haath uthaye dikhi. Usne bas ek shabd kaha: "Sonpur." Raste mein sheeshe mein uska chehra nahi dikha, truck mein achaanak thand badh gayi aur radio apne aap band ho gaya. Sonpur pahunch kar Ramu ne peechhe dekha… seat khaali thi, bas ek geela dupatta pada tha. Phir dhaabe wale boodhe ne jo bataya, usne Ramu ke hosh uda diye.
+(Ye ek kalpanik horror kahani hai.)
+Kya aap raat ko kisi anjaan ko lift doge? Comment karo 👇
+
+**Hashtags:**
+#HorrorStory #HindiHorrorStory #BhootKiKahani #HighwayHorror #ScaryStory #DarawniKahani #GhostStory #AnimatedStory #HorrorShorts #Shorts #Reels #India
+
+**YouTube tags:**
+horror story in hindi, hindi horror story, bhoot ki kahani, highway horror story, truck driver horror story, lift wali aurat, highway ki bhootni, darawni kahani, scary story hindi, ghost story hindi, raat ki kahani, horror animation hindi, animated horror story, horror shorts hindi, sachi lagne wali horror story
+
+---
+
+### Upload tips
+- Thumbnail size 1080x1920 (vertical) hai. YouTube Shorts aur Instagram Reels dono ke cover ke liye sahi hai.
+- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
+- Description ki aakhri line ek sawaal hai, taaki log comment karein.

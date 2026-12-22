@@ -1,0 +1,57 @@
+// SOUND EFFECTS - "Mumbai ke Dabbawale": every cue starts on the exact frame of its on-screen event (taken from stage.ts / the
+// camera cuts; whooshes start 0.12 s before the cut). Mixed at 30 % of the voice level by tools/mix_sfx.py.
+import {type Sfx, cue} from '../../engine/audio/sfx_api';
+import {SHOT_REAL as R} from './timeline';
+import {T} from '../../engine/core/clock';
+const F = (s: number) => Math.round(s * 30), fr = (f: number) => f / 30;
+const w = (shot: string, word: string, n = 1) => F(T(shot, word, n));   // same frame helper as stage.ts
+const L = 0.12;
+export const SFX: Sfx[] = [
+  cue(fr(2), 'pop', 'the crossed-out APP icon pops beside the dabbawala', 0.25),
+  cue(fr(w('hook', 'GPS') - 2), 'pop', 'the crossed-out GPS pin pops', 0.25),
+  cue(fr(w('hook', 'scanner') - 2), 'buzz_wrong', 'the crossed-out SCANNER pops', 0.2),
+  cue(R.lakhon - L, 'whoosh_soft', 'cut to the platform full of tiffins', 0.2),
+  cue(fr(w('lakhon', 'laakhon') - 2), 'pop', 'the LAAKHON TIFFIN board pops', 0.3),
+  cue(R.mez - L, 'whoosh_soft', 'cut to the office', 0.2),
+  cue(fr(w('mez', 'mez') - 2), 'thud', 'the tiffin lands on the desk', 0.3),
+  cue(R.nau - L, 'whoosh', 'cut to the Andheri lane at 9 am', 0.25),
+  cue(fr(F(10.0) + 7), 'tick', 'the 9:00 AM clock pops', 0.3),
+  cue(fr(w('maa', 'tiffin') - 3), 'pop_soft', 'maa holds up the packed tiffin', 0.25),
+  cue(fr(w('darwaza', 'dabbawala') - 2), 'swish', 'the tiffin passes from maa to the dabbawala', 0.25),
+  cue(fr(F(19.16) + 3), 'pop', 'the RELAY map pops over the lane', 0.3),
+  cue(fr(w('relay', 'relay') - 4), 'click', 'the tiffin is hung on the cycle', 0.25),
+  cue(fr(w('gali', 'jama') - 2), 'swish', 'the neighbour hands over another tiffin', 0.25),
+  cue(R.cycle - L, 'whoosh_soft', 'cut to Andheri station', 0.2),
+  cue(fr(F(26.63) + 6), 'click', 'the first tiffins go down on the platform', 0.25),
+  cue(fr(w('zameen', 'sorting') - 4), 'slide', 'tiffins hop between rows (sorting by colour)', 0.25),
+  cue(R.dhakkan - L, 'whoosh_soft', 'cut to the lid close-up', 0.2),
+  cue(fr(w('dhakkan', 'rang') - 2), 'pop_soft', 'the colour marks paint onto the lid', 0.25),
+  cue(fr(w('dhakkan', 'number') - 2), 'pop_soft', 'the numbers paint onto the lid', 0.25),
+  cue(fr(w('address', 'station') - 2), 'tick', 'label STATION pops', 0.25),
+  cue(fr(w('address', 'building') - 2), 'tick', 'label BUILDING pops', 0.25),
+  cue(fr(w('address', 'manzil') - 2), 'ding', 'label MANZIL pops - the address is complete', 0.25),
+  cue(R.train - L, 'whoosh', 'cut to the platform as the local rolls in', 0.3),
+  cue(fr(w('crates', 'crates') - 2), 'slide', 'the first crate slides in at the luggage door', 0.3),
+  cue(fr(w('crates', 'chadhaaye') + 20), 'thud', 'the second crate lands inside the luggage van', 0.3),
+  cue(fr(w('wazan', '60') - 2), 'pop', 'the 60 KG tag pops', 0.3),
+  cue(fr(w('wazan', 'uthaya') + 4), 'thud', 'the crate settles on his head', 0.3),
+  cue(R.church - L, 'whoosh_soft', 'cut to Churchgate', 0.2),
+  cue(fr(w('church', 'sorting') - 6), 'slide', 'tiffins hop between rows again', 0.25),
+  cue(R.daud - L, 'whoosh_soft', 'cut to the office street', 0.2),
+  cue(R.barah - L, 'whoosh_soft', 'cut to the office at 12:30', 0.2),
+  cue(fr(F(58.63) + 7), 'tick', 'the 12:30 clock pops', 0.3),
+  cue(fr(w('barah', 'Tiffin') - 2), 'pop_soft', 'the tiffin appears on the desk', 0.25),
+  cue(fr(w('barah', 'Garam') - 3), 'chime_up', 'the tiffin opens: hot food, steam', 0.2),
+  cue(R.haath - L, 'whoosh_soft', 'cut to the line of four dabbawalas', 0.2),
+  cue(fr(w('haath', 'din') + 4), 'swish', 'the tiffin passes to the next hand', 0.25),
+  cue(fr(w('galti', 'galti') - 2), 'pop', 'the GALTI? board pops', 0.3),
+  cue(R.padhe - L, 'whoosh_soft', 'cut back to the Andheri platform', 0.2),
+  cue(fr(w('padhe', 'computer') - 2), 'buzz_wrong', 'the crossed-out computer pops', 0.2),
+  cue(fr(w('bas', 'rang') - 2), 'pop', 'the colour icon pops (ticked)', 0.25),
+  cue(fr(w('bas', 'timetable') - 2), 'ding', 'the timetable icon pops (ticked)', 0.25),
+  cue(R.saal - L, 'whoosh', 'cut to the whole gang with crates on their heads', 0.25),
+  cue(fr(w('saal', '130') + 7), 'pop', 'the 130+ SAAL board pops', 0.3),
+  cue(R.shaam - L, 'whoosh_soft', 'cut to golden hour in the lane', 0.2),
+  cue(fr(w('shaam', 'haathon') - 4), 'swish', 'the empty tiffin goes back to maa', 0.25),
+  cue(fr(w('shaam', 'pahunch') - 2), 'chime_up', 'he waves goodbye at the door', 0.2),
+];
