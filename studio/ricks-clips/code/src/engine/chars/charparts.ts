@@ -30,7 +30,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'onoda' | 'taniguchi' | 'sensei' | 'suzuki' | 'sipahi1' | 'sipahi2' | 'sipahi3' | 'pinoy1' | 'pinoy2' | 'pinoy3'
   | 'dabba1' | 'dabba2' | 'dabba3' | 'dabba4' | 'maa' | 'babuji'
   | 'pilot1' | 'pilot2' | 'vigyani' | 'jaanch1' | 'jaanch2' | 'nauka'
-  | 'ramu' | 'aurat' | 'dhabewala';
+  | 'ramu' | 'aurat' | 'dhabewala'
+  | 'yuva' | 'dadi' | 'bachcha' | 'bachchi';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'topi' | 'dupatta';
@@ -95,6 +96,11 @@ export const LOOKS: Record<Who, Look> = {
   ramu: {skin: '#a06a46', hair: '#1e1612', hairStyle: 'part', outfit: 'vest', main: '#7a4a2a', second: '#d8c8a8', accent: '#c8432a', pants: '#3e4250', mustache: true, wide: 1.08, shoe: '#2a1d1a'},
   aurat: {skin: '#e8d8cc', hair: '#1e1612', hairStyle: 'part', hat: 'dupatta', hatCol: '#f6f6f2', outfit: 'kurta', main: '#f4f4f0', second: '#f4f4f0', accent: '#d8dce4', pants: '#eceae6', scale: 0.96, shoe: '#d8d4cc'},
   dhabewala: {skin: '#9a6644', hair: '#d8d4d0', hairStyle: 'part', outfit: 'kurta', main: '#d8c8a0', second: '#d8c8a0', accent: '#7a3b22', pants: '#ece6d8', jacket: '#6a4a3a', mustache: true, glasses: true, wide: 1.06, shoe: '#3a2620'},
+  // ---- Internet band: the hero (a young man in a T-shirt), a grandmother in a white saree, two kids ----
+  yuva: {skin: '#b98258', hair: '#1e1612', hairStyle: 'slick', outfit: 'vest', main: '#2f8a9a', second: '#f4f2ea', accent: '#f2b234', pants: '#2c3449', shoe: '#2a1d1a'},
+  dadi: {skin: '#b98a62', hair: '#e4e0dc', hairStyle: 'bun', outfit: 'saree', main: '#f4f2ea', second: '#c8a050', accent: '#c8a050', glasses: true, scale: 0.9, shoe: '#5a3a22'},
+  bachcha: {skin: '#b07a52', hair: '#1e1612', hairStyle: 'kid', outfit: 'kid', main: '#e8483a', second: '#2c3449', accent: '#f2b234', scale: 0.62, headK: 1.12, shoe: '#2a1d1a'},
+  bachchi: {skin: '#c08a62', hair: '#1e1612', hairStyle: 'bob', outfit: 'dress', main: '#f2b234', second: '#f4ead6', accent: '#e84a6a', dots: '#fff3c0', scale: 0.6, headK: 1.12, shoe: '#e84a6a'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -149,6 +155,10 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   jaanch2:    {w: 0.99, h: 0.99, jaw: -0.05, sq: 2.1, sk: -0.02, lean: 0.0, tilt: 0.0},
   nauka:      {w: 1.05, h: 0.97, jaw: 0.1, sq: 2.35, sk: 0.0, lean: 0.01, tilt: 0.0},
   ramu:       {w: 1.04, h: 0.98, jaw: 0.13, sq: 2.4, sk: -0.02, lean: 0.02, tilt: 0.0},
+  yuva:       {w: 1.0, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.03, lean: -0.012, tilt: 0.0},
+  dadi:       {w: 1.02, h: 0.96, jaw: 0.12, sq: 2.05, sk: -0.02, lean: 0.03, tilt: 0.0},
+  bachcha:    {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0.0},
+  bachchi:    {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.0, sk: -0.03, lean: 0.0, tilt: 0.0},
   aurat:      {w: 0.98, h: 1.0, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   dhabewala:  {w: 1.02, h: 0.98, jaw: 0.12, sq: 2.35, sk: 0.0, lean: 0.04, tilt: 0.0},
 };
@@ -849,6 +859,25 @@ export function basketTex(): PartTex {
     celBand(g, P, 0.03, -0.01);
     g.beginPath(); P(); inkS(g, 0.01);
     g.beginPath(); g.rect(-0.17, 0.12, 0.34, 0.03); fillInk(g, '#a8703a', 0.008);
+  });
+}
+/** INTERNET: items held upright in the right hand: a smartphone (back toward the viewer, screen glow on its edges),
+ *  a doctor's clipboard, a shopkeeper's notebook (the 'udhaar' copy) */
+export function itemTex(k: 'phone' | 'clip' | 'copy'): PartTex {
+  if (k === 'clip') return mk('item:clip', 0.26, 0.34, 0.13, 0.3, 900, (g) => {
+    const P = () => { g.beginPath(); g.roundRect(-0.1, -0.28, 0.2, 0.28, 0.012); };
+    P(); fillInk(g, '#a8703a', 0.009); g.beginPath(); g.rect(-0.085, -0.25, 0.17, 0.235); fillInk(g, '#fbf8f0', 0.006);
+    g.strokeStyle = 'rgba(60,70,110,.7)'; g.lineWidth = 0.007; for (let y = -0.215; y < -0.04; y += 0.03) { g.beginPath(); g.moveTo(-0.065, y); g.lineTo(0.03 + 0.03 * Math.sin(y * 90), y); g.stroke(); }
+    g.beginPath(); g.roundRect(-0.04, -0.295, 0.08, 0.035, 0.008); fillInk(g, '#9aa0a8', 0.006); });
+  if (k === 'copy') return mk('item:copy', 0.28, 0.26, 0.14, 0.22, 900, (g) => {
+    const P = () => { g.beginPath(); g.rect(-0.11, -0.2, 0.22, 0.2); };
+    P(); fillInk(g, '#c8432a', 0.009); g.beginPath(); g.rect(-0.095, -0.185, 0.19, 0.17); fillInk(g, '#f6efd8', 0.006);
+    g.strokeStyle = '#2a5f9a'; g.lineWidth = 0.005; for (let y = -0.16; y < -0.03; y += 0.025) { g.beginPath(); g.moveTo(-0.085, y); g.lineTo(0.085, y); g.stroke(); }
+    g.strokeStyle = 'rgba(36,23,38,.75)'; g.lineWidth = 0.007; for (let y = -0.155; y < -0.06; y += 0.025) { g.beginPath(); g.moveTo(-0.07, y - 0.004); g.lineTo(-0.01 + 0.04 * Math.sin(y * 70), y - 0.004); g.stroke(); } });
+  return mk('item:phone', 0.12, 0.2, 0.06, 0.175, 900, (g) => {
+    const P = () => { g.beginPath(); g.roundRect(-0.042, -0.155, 0.084, 0.155, 0.014); };
+    g.shadowColor = 'rgba(150,210,255,.9)'; g.shadowBlur = 14; P(); g.fillStyle = '#26303e'; g.fill(); g.shadowBlur = 0;
+    P(); inkS(g, 0.008); g.beginPath(); g.arc(-0.02, -0.13, 0.009, 0, 7); g.fillStyle = '#5a6a7e'; g.fill();
   });
 }
 export function sweatTex(): PartTex {
