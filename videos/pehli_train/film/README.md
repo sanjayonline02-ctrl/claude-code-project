@@ -6,7 +6,7 @@ Everything on screen is drawn in code (three.js in headless Chromium). The first
 2. `./build.sh <work>` bundles the page. `node shoot.cjs <work>/film/index.html <out> .5 list > <work>/shots.json` writes the shot list.
 3. `./render.sh <work> <work>/film_frames` draws frames 1085-15844 (24 fps, 1080p) with four browsers. Run it again to resume.
 4. `python audio.py vo <work>/shots.json <work>/mix.wav <out.wav>` builds the soundtrack.
-5. Copy hook frames 0-1084 next to the others and join with ffmpeg.
+5. `./join.sh <work> <out.wav> film.mp4 <work>/film_frames` adds the hook frames and encodes the video. `redo.sh` redraws single shots into another folder, which can be added after `film_frames`.
 
 To look at single moments: `node shoot.cjs <work>/film/index.html <out> .5 356,434` (seconds).
 
