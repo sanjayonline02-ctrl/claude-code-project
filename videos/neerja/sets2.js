@@ -24,11 +24,11 @@ export function night(t) {
     R.tint(O(760, 1306, 640, 22), 'rgba(8,12,24,.6)');
   }, { R: [40, 20, 10, 5, 2.5], T: 11, seed: 12 });
   const T = seg(t, 16.4, 19.2), h = TL.hits, cam = { x: lerp(640, 760, ss(T)), y: lerp(1010, 960, T), zoom: lerp(1.04, 1.22, ss(T)), rot: 0 };
-  const FL = [[h.shot1, 6, 1], [h.shot2, 11, .85], [h.shot3, 8, 1]], fI = FL.map(([a, , k]) => t < a ? 0 : k * Math.exp(-(t - a) / .085)), dark = ss(seg(t, h.out0, h.out1 + .1));
+  const FL = [[h.shot1, 6, 1], [h.shot2, 11, .85], [h.shot3, 8, 1]], fI = FL.map(([a, , k]) => t < a ? 0 : k * Math.exp(-(t - a) / .13)), dark = ss(seg(t, h.out0, h.out1 + .1));
   put(ng, { cam, light: (x, y, k) => { const a = lerp(.86, .52, dark); k[0] = a * .92; k[1] = a * .96; k[2] = a * 1.08; if (y > 680) for (let j = 0; j < 3; j++) if (fI[j] > .02) { const wx = WIN[FL[j][1]][0], d = ((x - wx) / 330) ** 2 + ((y - 880) / 300) ** 2, q = fI[j] * .75 / (1 + d * d); k[0] += q; k[1] += q * .86; k[2] += q * .6; } } });
   WIN.forEach(([x, y, w, hh], i) => { const off = lerp(h.out1, h.out0, clamp((x - 372) / 1060)), on = t < off ? 1 - (off - t < .07 ? .4 : 0) : 0; let f = 0; for (let j = 0; j < 3; j++) { const n = Math.abs(i - FL[j][1]); if (i < 17 && n < 3) f = Math.max(f, fI[j] * [1, .75, .35][n]); }
-    const v = Math.max(on, f); if (v < .03) return; const c = f > on ? [1, .96, .8] : [1, .78, .36], c2 = f > on ? [1, 1, .95] : [1, .9, .6];
-    S(x, y, Math.PI / 2, hh * 1.9, w * 1.8, c, { c2, alpha: clamp(v), seed: i + 1, skew: .1 });
+    const v = Math.max(on, f); if (v < .03) return; const c = f > on ? [1, .86, .5] : [1, .78, .36], c2 = f > on ? [1, .97, .8] : [1, .9, .6];
+    S(x, y, Math.PI / 2, hh * 1.9, w * 1.8, c, { c2, alpha: clamp(v * (f > on ? 1.7 : 1)), seed: i + 1, skew: .1 });
     for (let q = 0; q < 6; q++) { const yy = 1330 + q * 30 + hash(i * 7 + q) * 14, a = clamp(v) * (.55 - q * .08); if (i < 17 && a > .03) S(x + (hash(i * 3 + q) - .5) * 26, yy, 0, 44 + hash(q + i) * 26, 8, c, { alpha: a, seed: i * 9 + q, hgt: .7 }); } });
   flush({ cam }); return { expo: 1.06, spec: .22, vig: .3 };
 }
@@ -73,7 +73,7 @@ export function door(t) {
   let drawn = false;
   TL.people.forEach((a, i) => { const q = t - a; if (q < -.42 || q > 1.3) return; const p = si[i], s = p.s, up = ss(seg(q, -.42, -.05)), u = Math.pow(seg(q, .02, .95), 1.55), ex = Math.max(0, q - .95);
     const x = lerp(690, 606, up) * (q < 0 ? 1 : 0) + (q < 0 ? 0 : lerp(606, 1116, u) + ex * 760), y = q < 0 ? 1056 : lerp(1056, 1540, u) + ss(seg(ex, 0, .2)) * 14, r = q < 0 ? -.1 : lerp(-.1, .62, ss(seg(q, 0, .3))) * (1 - ss(seg(ex, 0, .22)));
-    put(p, { cam, run: 0, grey: 1, t, reveal: a + .12, revDur: .35, noUnder: true, M: M(x, y, s * 1.02, r), light: (X, Y, k) => { const g = ss(seg(q, .1, .5)); k[0] = lerp(1.0, 1.22, g); k[1] = lerp(1.04, 1.02, g); k[2] = lerp(1.2, .72, g); } });
+    put(p, { cam, run: 0, grey: .55, t, reveal: a + .12, revDur: .35, noUnder: true, M: M(x, y, s * 1.02, r), light: (X, Y, k) => { const g = ss(seg(q, .1, .5)); k[0] = lerp(1.0, 1.22, g); k[1] = lerp(1.04, 1.02, g); k[2] = lerp(1.2, .72, g); } });
     if (q > .1) for (let j = 0; j < 7; j++) { const uu = u - j * .045; if (uu < .02 || ex > .3) continue; S(lerp(606, 1116, uu) - 26 - j * 5, lerp(1056, 1540, uu) + 8 + (hash(i * 9 + j) - .5) * 40, .74, 46, 9, [1, .74, .28], { alpha: .5 * (1 - j / 7), seed: i * 11 + j }); } });
   flush({ cam }); arm();
   return { expo: 1.05, spec: .22, vig: .32 };
