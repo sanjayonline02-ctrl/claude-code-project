@@ -15,7 +15,7 @@ cd "$LIB"
 "$PY" core/audio/sampler.py --need "$HERE/mix.py"
 "$PY" "$HERE/mix.py"
 node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "$HERE/out/video.mp4"
-LEMO_COLOR=bt709 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/master.mp4" 24
+LEMO_COLOR=bt709 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/master.mp4" 24 0
 ffmpeg -y -loglevel error -i "$HERE/out/master.mp4" -c:v libx264 -preset medium -crf 19 -maxrate 14M -bufsize 28M -c:a copy -movflags +faststart "$HERE/neerja.mp4"
 ffmpeg -y -loglevel error -ss 30 -i "$HERE/neerja.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
 "$PY" - "$HERE" <<'P'
