@@ -87,7 +87,29 @@ horror story in hindi, hindi horror story, bhoot ki kahani, highway horror story
 
 ---
 
+## 5. CCTV ki Ladki (horror)
+**Video:** videos/cctv/cctv_final.mp4
+**Thumbnail:** thumb_5_cctv.jpg
+
+**Title options:**
+1. Raat 3 baje CCTV mein dikhi wo ladki… 😨
+2. Guard ne CCTV dekha… ladki uske peechhe khadi thi! 👻
+3. Mall ke CCTV camera 8 mein jo dikha, guard aaj tak nahi mila 😱
+
+**Description:**
+Raat ke 3 baje, shehar ka sabse bada mall poori tarah band. Andar sirf night guard Ramesh aur uske saamne 8 CCTV screen. Tabhi camera 1 mein lambe khule baalon waali ek ladki dikhi, camera ki taraf peeth karke. Phir camera 3, camera 5, camera 7… har camere mein wo Ramesh ke thoda aur paas thi. Usne guard room ki kundi laga di. Phir camera 8 par dekha… aur camera 8 guard room ke andar ka tha. Agli subah darwaaza andar se band tha, par andar koi nahi tha.
+(Ye ek kalpanik horror kahani hai.)
+Aap night shift mein CCTV dekhte hue akele reh paoge? Comment karo 👇
+
+**Hashtags:**
+#HorrorStory #HindiHorrorStory #CCTVHorror #BhootKiKahani #ScaryStory #DarawniKahani #GhostStory #AnimatedStory #HorrorShorts #Shorts #Reels #India
+
+**YouTube tags:**
+horror story in hindi, hindi horror story, cctv horror story, cctv mein bhoot, mall horror story, night guard horror story, security guard ki kahani, bhoot ki kahani, darawni kahani, scary story hindi, ghost story hindi, raat 3 baje ki kahani, horror animation hindi, animated horror story, horror shorts hindi
+
+---
+
 ### Upload tips
 - Thumbnail size 1080x1920 (vertical) hai. YouTube Shorts aur Instagram Reels dono ke cover ke liye sahi hai.
-- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
+- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
 - Description ki aakhri line ek sawaal hai, taaki log comment karein.

@@ -38,9 +38,9 @@ def base(path):
     im = ImageEnhance.Contrast(im).enhance(1.08); im = ImageEnhance.Color(im).enhance(1.15)
     return im
 
-def make(src, out, top, bottom, yb=1230):
+def make(src, out, top, bottom, yb=1230, yt=150):
     im = shade(base(src)); d = ImageDraw.Draw(im)
-    y = 150
+    y = yt
     for t, c, s, bx in top: y = line(d, y, t, c, s, bx)
     y = yb
     for t, c, s, bx in bottom: y = line(d, y, t, c, s, bx)
@@ -58,3 +58,6 @@ make('raw_05_blackbox_200.png', 'thumb_3_blackbox.jpg',
 make('raw_06_highway_470.png', 'thumb_4_highway.jpg',
      [('RAAT 2 BAJE', YEL, 170, None), ('HIGHWAY PAR LIFT', WHT, 110, None)],
      [('MAT DENA!', WHT, 140, RED), ('SEAT KHAALI THI...', WHT, 96, None)], yb=1300)
+make('raw_08_cctv_1905.png', 'thumb_5_cctv.jpg',
+     [('RAAT 3 BAJE', YEL, 170, None)],
+     [('CCTV MEIN DIKHI', WHT, 110, None), ('WO LADKI...', WHT, 140, RED)], yb=1250, yt=215)
