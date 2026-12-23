@@ -17,8 +17,8 @@ def cut(buf, a, b=None, fade=.03):                       # hard stop at a (short
 
 # ---------- voice ----------
 for v in TL['vo']:
-    a, sr = sf.read(f'{HERE}/voice/raw/{v["id"]}.wav'); a = soxr.resample(a, sr * .955, SR)       # a touch lower and slower: plain, close, unhurried
-    a = hp(a, 85); a = a + .35 * bp(a, 110, 260) - .25 * bp(a, 5200, 9000); a = norm(a, .9); a = compress(a, .18, 3.2); a = norm(a, .8)
+    a, sr = sf.read(f'{HERE}/voice/raw/{v["id"]}.wav'); a = soxr.resample(a, sr, SR)
+    a = hp(a, 70); a = norm(a, .9); a = compress(a, .16, 2.6); a = norm(a, .8)
     r = a[np.abs(a) > .03]; a *= .125 / np.sqrt((r ** 2).mean()); add(vo, a, v['t'], 1, 0)
 venv = maximum_filter1d(np.abs(vo).sum(1), int(.12 * SR)); venv = uniform_filter1d((venv > .015).astype(float), int(.16 * SR))
 vo = S.room(vo.astype(np.float32), size=.18, mix=.07)

@@ -94,45 +94,45 @@
    "caps": [
     [
      -0.3,
-     1.45,
+     1.78,
      "Gehlaur gaon, Bihar."
     ],
     [
-     1.45,
-     3.95,
+     1.78,
+     4.15,
      "Beech mein pahaad, us paar doctor."
     ]
    ]
   },
   {
    "id": "l2",
-   "t": 4.55,
+   "t": 4.7,
    "caps": [
     [
      0,
-     2.85,
+     2.7,
      "Falguni usi pahaad se giri."
     ]
    ]
   },
   {
    "id": "l3",
-   "t": 7.8,
+   "t": 7.9,
    "caps": [
     [
      0,
-     2.65,
+     2.55,
      "Ilaaj door tha. Wo nahi bachi."
     ]
    ]
   },
   {
    "id": "l4",
-   "t": 10.45,
+   "t": 10.6,
    "caps": [
     [
-     0.05,
-     3.7,
+     -0.05,
+     3.55,
      "Uske pati Dashrath ne hathauda uthaya."
     ]
    ]
@@ -183,11 +183,11 @@
   },
   {
    "id": "l7",
-   "t": 21.95,
+   "t": 22.0,
    "caps": [
     [
      0,
-     2.65,
+     2.6,
      "Aur ek din, pahaad haar gaya."
     ]
    ]

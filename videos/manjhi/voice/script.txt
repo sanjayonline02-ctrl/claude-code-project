@@ -1,0 +1,11 @@
+DASHRATH MANJHI
+Voice: Viraj - Mythological & Historical Storytelling Voice (ElevenLabs, bTQ95wUqqzrQbvYGBBR5), eleven_v4. Used: viraj/take2.mp3; lines 2 and 3 from viraj/take1.mp3
+
+[serious] गहलौर गाँव, बिहार। बीच में पहाड़, उस पार डॉक्टर। [pause]
+[sad] फाल्गुनी उसी पहाड़ से गिरी। [pause]
+[softly] इलाज दूर था। वो नहीं बची। [long pause]
+[deep voice] उसके पति दशरथ ने हथौड़ा उठाया। [pause]
+[serious] लोग हँसे। "पागल है!" [pause]
+[dramatically] एक साल। [pause] दस साल। [pause] बाईस साल। [long pause]
+[softly] और एक दिन, पहाड़ हार गया। [long pause]
+[warmly] अब यहाँ, रास्ता है।

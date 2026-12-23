@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the film: sh build.sh   (needs the Lemo-Opuscar library with its core and voice packages; LIB = its folder)
+# Rebuild the film: sh build.sh   (needs the Lemo-Opuscar library with its core packages; LIB = its folder)
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); LIB=${LIB:-$HOME/lemo-opuscar}; export LIB
 [ -f "$LIB/core/render/video.mjs" ] || { echo "set LIB to the Lemo-Opuscar folder"; exit 1; }
@@ -13,12 +13,7 @@ fi
 [ "$(uname)" = Linux ] && export LEMO_ANGLE=${LEMO_ANGLE:-swiftshader}
 cd "$LIB"
 "$PY" core/audio/sampler.py --need "$HERE/mix.py"
-"$PY" core/tts/tts.py "$HERE/voice/lines.json" "$HERE/voice/raw"
-"$PY" - "$HERE/voice/raw" <<'P'
-import sys, soundfile as sf                     # the three counts are spoken as one line, then split at its pauses
-d = sys.argv[1]; a, sr = sf.read(d + '/l6.wav')
-for n, (x, y) in dict(l6a=(0, .67), l6b=(.67, 1.41), l6c=(1.41, 9)).items(): sf.write(f'{d}/{n}.wav', a[int(x * sr):int(y * sr)], sr)
-P
+"$PY" "$HERE/voice/cut.py"
 "$PY" "$HERE/mix.py"
 node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "$HERE/out/video.mp4"
 LEMO_COLOR=bt709 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/master.mp4" 24 2
