@@ -14,6 +14,8 @@ Hindi/Hinglish animated story reels (1080x1920, 30 fps) made with Claude Code an
 
 Woodcut film (made with the Lemo-Opuscar library, not the studio): **Dashrath Manjhi**, 30 s, in `videos/manjhi`. Rebuild with `sh videos/manjhi/build.sh`.
 
+Oil-painting film (same library, impasto style): **Neerja Bhanot**, 31 s, in `videos/neerja`. Rebuild with `sh videos/neerja/build.sh`.
+
 Titles, descriptions, hashtags, tags and thumbnails for all 4: `videos/thumbs/titles_tags.md` and `videos/thumbs/thumb_*.jpg`.
 
 ## Layout

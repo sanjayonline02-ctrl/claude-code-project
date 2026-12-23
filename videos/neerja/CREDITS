@@ -1,0 +1,9 @@
+Neerja Bhanot - a 31-second film in impasto oil painting
+
+Picture   Painted entirely in code. No photographs, no generated images. Faces, clothes and the aircraft are imagined.
+          engine/: palette-knife renderer from Lemo-Opuscar, (c) 2026 SecondFirst Pty Ltd (LemoLab), MIT (engine/LICENSE-MIT.txt), adapted
+Voice     Recording supplied by the user (voice/neerja_vo.mp3)
+Music     Original score (mix.py). Samples: VS Chamber Orchestra: Community Edition and Versilian Community Sample Library, Versilian Studios, CC0
+Sound     All effects and ambience synthesised in code (mix.py)
+Type      EB Garamond, Georg Duffner and Octavio Pardo, SIL Open Font License 1.1 (fonts/OFL.txt)
+Facts     See FACTS.md

@@ -36,3 +36,10 @@ studio/ricks-clips/code/out/
 /videos/manjhi/voice/raw/
 /videos/manjhi/manjhi.mp4
 /videos/manjhi/**/__pycache__/
+
+# neerja (oil-painting film): same rule
+!/videos/neerja/**
+/videos/neerja/.tools/
+/videos/neerja/out/
+/videos/neerja/neerja.mp4
+/videos/neerja/**/__pycache__/
