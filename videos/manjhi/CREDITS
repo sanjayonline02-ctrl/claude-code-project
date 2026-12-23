@@ -1,0 +1,10 @@
+Dashrath Manjhi - a 30-second woodcut film
+
+Picture   Drawn entirely in code. No photographs, no generated images, no traced artwork.
+          engine/ and sculpt.js: woodcut engine from Lemo-Opuscar, (c) 2026 SecondFirst Pty Ltd (LemoLab), MIT (engine/LICENSE-MIT.txt)
+Voice     Kokoro-82M text to speech, voice hm_psi, by hexgrad, Apache-2.0
+Music     Original score (mix.py). Samples: VS Chamber Orchestra: Community Edition and Versilian Community Sample Library,
+          Versilian Studios, CC0. Plucked strings: physical modelling in code.
+Sound     All effects and ambience synthesised in code (mix.py).
+Type      IM Fell English, IM Fell English SC by Igino Marini, SIL Open Font License 1.1 (fonts/OFL-IMFell.txt)
+Facts     See FACTS.md

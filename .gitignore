@@ -28,3 +28,11 @@ studio/ricks-clips/code/out/
 *.log
 /build/
 /videos/*/build/
+
+# manjhi (woodcut film): its page, engine, fonts and texts are sources; the render, voice takes and private tools are not
+!/videos/manjhi/**
+/videos/manjhi/.tools/
+/videos/manjhi/out/
+/videos/manjhi/voice/raw/
+/videos/manjhi/manjhi.mp4
+/videos/manjhi/**/__pycache__/

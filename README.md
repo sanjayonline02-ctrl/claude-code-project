@@ -12,6 +12,8 @@ Hindi/Hinglish animated story reels (1080x1920, 30 fps) made with Claude Code an
 | 3 | Black Box | `studio/ricks-clips/code/src/videos/05_blackbox` | `videos/blackbox` |
 | 4 | Highway ki Lift (fictional horror, with a LIKE / SHARE / SUBSCRIBE end card) | `studio/ricks-clips/code/src/videos/06_highway` | `videos/highway` |
 
+Woodcut film (made with the Lemo-Opuscar library, not the studio): **Dashrath Manjhi**, 30 s, in `videos/manjhi`. Rebuild with `sh videos/manjhi/build.sh`.
+
 Titles, descriptions, hashtags, tags and thumbnails for all 4: `videos/thumbs/titles_tags.md` and `videos/thumbs/thumb_*.jpg`.
 
 ## Layout
