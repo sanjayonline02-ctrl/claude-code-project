@@ -16,7 +16,7 @@ export type PersonP = {
   talk?: boolean; view?: View | 'auto'; dir?: 1 | -1; look?: number; turn?: number; pace?: number; seed?: number;
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
   /** INTERNET: an item in the right hand: a phone, a doctor's clipboard, a shopkeeper's notebook */
-  item?: 'phone' | 'clip' | 'copy';
+  item?: 'phone' | 'clip' | 'copy' | 'walkie';
   /** seated on a chair (front: thighs foreshortened; side: thighs forward), hip at ~0.5 m */
   sit?: boolean;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
@@ -390,7 +390,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group>
       </group>
     </group>);
-  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, item?: 'phone' | 'clip' | 'copy') => {
+  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, item?: 'phone' | 'clip' | 'copy' | 'walkie') => {
     const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>

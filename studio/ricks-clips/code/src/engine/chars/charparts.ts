@@ -31,15 +31,16 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'dabba1' | 'dabba2' | 'dabba3' | 'dabba4' | 'maa' | 'babuji'
   | 'pilot1' | 'pilot2' | 'vigyani' | 'jaanch1' | 'jaanch2' | 'nauka'
   | 'ramu' | 'aurat' | 'dhabewala'
-  | 'yuva' | 'dadi' | 'bachcha' | 'bachchi';
+  | 'yuva' | 'dadi' | 'bachcha' | 'bachchi'
+  | 'ramesh' | 'ladki' | 'dinguard';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'topi' | 'dupatta';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'topi' | 'dupatta' | 'long';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'kurta' | 'saree';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; mustache?: boolean; jacket?: string; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; mustache?: boolean; jacket?: string; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string; nape?: number;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -101,6 +102,9 @@ export const LOOKS: Record<Who, Look> = {
   dadi: {skin: '#b98a62', hair: '#e4e0dc', hairStyle: 'bun', outfit: 'saree', main: '#f4f2ea', second: '#c8a050', accent: '#c8a050', glasses: true, scale: 0.9, shoe: '#5a3a22'},
   bachcha: {skin: '#b07a52', hair: '#1e1612', hairStyle: 'kid', outfit: 'kid', main: '#e8483a', second: '#2c3449', accent: '#f2b234', scale: 0.62, headK: 1.12, shoe: '#2a1d1a'},
   bachchi: {skin: '#c08a62', hair: '#1e1612', hairStyle: 'bob', outfit: 'dress', main: '#f2b234', second: '#f4ead6', accent: '#e84a6a', dots: '#fff3c0', scale: 0.6, headK: 1.12, shoe: '#e84a6a'},
+  ramesh: {skin: '#a8734e', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#26304a', outfit: 'suit', main: '#34405e', second: '#dfe4ee', accent: '#c8a040', pants: '#262e44', mustache: true, wide: 1.06, shoe: '#16161c', nape: 0.62},
+  ladki: {skin: '#ece6ea', hair: '#120e14', hairStyle: 'bob', hat: 'long', hatCol: '#120e14', outfit: 'kurta', main: '#e6e6ea', second: '#e6e6ea', accent: '#c8cad4', pants: '#d8d8e0', scale: 0.95, shoe: '#c8c8d0'},
+  dinguard: {skin: '#b98a62', hair: '#2a1f1a', hairStyle: 'slick', hat: 'cap', hatCol: '#26304a', outfit: 'suit', main: '#34405e', second: '#dfe4ee', accent: '#c8a040', pants: '#262e44', shoe: '#16161c', nape: 0.62},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -159,6 +163,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   dadi:       {w: 1.02, h: 0.96, jaw: 0.12, sq: 2.05, sk: -0.02, lean: 0.03, tilt: 0.0},
   bachcha:    {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0.0},
   bachchi:    {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.0, sk: -0.03, lean: 0.0, tilt: 0.0},
+  ramesh:     {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  ladki:      {w: 0.96, h: 1.02, jaw: -0.06, sq: 2.0, sk: 0.0, lean: 0.0, tilt: 0.0},
+  dinguard:   {w: 1.0, h: 1.0, jaw: 0.04, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},
   aurat:      {w: 0.98, h: 1.0, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   dhabewala:  {w: 1.02, h: 0.98, jaw: 0.12, sq: 2.35, sk: 0.0, lean: 0.04, tilt: 0.0},
 };
@@ -619,7 +626,7 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
     if (view === 'back') {
       if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
       else { // FACES: RC back of head = white ball under a dark hair CAP: lower edge at ear height with a pointed nape, crown whorl
-        const lo = L.hat ? 0.36 : 0.4;   // rounded hairline below the equator, short point at the nape (no up-notch -> no "mask")
+        const lo = L.nape ?? (L.hat ? 0.36 : 0.4);   // rounded hairline below the equator, short point at the nape (no up-notch -> no "mask")
         g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03);
         g.quadraticCurveTo(rx * 0.6, ry * (lo + 0.24), rx * 0.12, ry * (lo + 0.3)); g.lineTo(0, ry * (lo + 0.38)); g.lineTo(-rx * 0.12, ry * (lo + 0.3));
         g.quadraticCurveTo(-rx * 0.6, ry * (lo + 0.24), -rx * 1.0, ry * lo); }
@@ -662,6 +669,7 @@ export function headTex(who: Who, view: View): PartTex {
 export function hatTex(who: Who, view: View): PartTex | null {
   const L = LOOKS[who]; if (!L.hat) return null;
   if (L.hat === 'dupatta') return dupattaTex(who, view);
+  if (L.hat === 'long') return longHairTex(who, view);
   const k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, col = L.hatCol!, band = L.hatBand ?? INK, by0 = -ry * 0.58;
   const sd = view === 'side' ? 1 : 0;
   // SHAPE: hats sit askew (front: per-character tilt; side: brim snapped down at the front), brims are lenses with pointed,
@@ -863,7 +871,12 @@ export function basketTex(): PartTex {
 }
 /** INTERNET: items held upright in the right hand: a smartphone (back toward the viewer, screen glow on its edges),
  *  a doctor's clipboard, a shopkeeper's notebook (the 'udhaar' copy) */
-export function itemTex(k: 'phone' | 'clip' | 'copy'): PartTex {
+export function itemTex(k: 'phone' | 'clip' | 'copy' | 'walkie'): PartTex {
+  if (k === 'walkie') return mk('item:walkie', 0.12, 0.3, 0.06, 0.27, 900, (g) => {   // CCTV: guard's wireless set (antenna up)
+    g.beginPath(); g.roundRect(0.012, -0.265, 0.014, 0.11, 0.006); fillInk(g, '#2a2a30', 0.006);
+    g.beginPath(); g.roundRect(-0.038, -0.165, 0.076, 0.165, 0.012); fillInk(g, '#26262c', 0.009);
+    g.beginPath(); g.roundRect(-0.026, -0.15, 0.052, 0.05, 0.006); fillInk(g, '#8fd0a8', 0.005);
+    g.strokeStyle = 'rgba(200,200,210,.5)'; g.lineWidth = 0.005; for (let y = -0.085; y < -0.02; y += 0.014) { g.beginPath(); g.moveTo(-0.022, y); g.lineTo(0.022, y); g.stroke(); } });
   if (k === 'clip') return mk('item:clip', 0.26, 0.34, 0.13, 0.3, 900, (g) => {
     const P = () => { g.beginPath(); g.roundRect(-0.1, -0.28, 0.2, 0.28, 0.012); };
     P(); fillInk(g, '#a8703a', 0.009); g.beginPath(); g.rect(-0.085, -0.25, 0.17, 0.235); fillInk(g, '#fbf8f0', 0.006);
@@ -889,6 +902,39 @@ export function sweatTex(): PartTex {
 
 /** HIGHWAY: a white dupatta pulled over the head like a hood: the face inside is a dark void (no eyes, no mouth - covers the
  *  face parts, which sit under the hat in z); the cloth falls over the shoulders. Anchor = head centre. */
+/** long open hair (CCTV ki ladki): hangs to mid-back; front view frames the face (evenodd hole, the face layer shows through) */
+function longHairTex(who: Who, view: View): PartTex {
+  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, col = L.hatCol ?? L.hair, ST = 'rgba(160,150,190,.35)';
+  return mk(`hat:${who}:${view}`, rx * 3.2, ry * 3.8, rx * 1.6, ry * 1.6, 1100, (g) => {
+    const strand = (pts: [number, number][]) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i + 1 < pts.length; i += 2) g.quadraticCurveTo(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]); g.lineWidth = 0.007; g.strokeStyle = ST; g.stroke(); };
+    if (view === 'front') {
+      g.beginPath(); g.moveTo(0, -ry * 1.1);
+      g.bezierCurveTo(rx * 0.95, -ry * 1.14, rx * 1.2, -ry * 0.5, rx * 1.12, ry * 0.4); g.quadraticCurveTo(rx * 1.1, ry * 1.2, rx * 1.3, ry * 1.85); g.quadraticCurveTo(rx * 1.05, ry * 1.95, rx * 0.8, ry * 1.8);
+      g.quadraticCurveTo(rx * 0.86, ry * 1.2, rx * 0.72, ry * 0.75); g.lineTo(-rx * 0.72, ry * 0.75);
+      g.quadraticCurveTo(-rx * 0.86, ry * 1.2, -rx * 0.8, ry * 1.8); g.quadraticCurveTo(-rx * 1.05, ry * 1.95, -rx * 1.3, ry * 1.85);
+      g.quadraticCurveTo(-rx * 1.1, ry * 1.2, -rx * 1.12, ry * 0.4); g.bezierCurveTo(-rx * 1.2, -ry * 0.5, -rx * 0.95, -ry * 1.14, 0, -ry * 1.1); g.closePath();
+      g.moveTo(rx * 0.76, ry * 0.2); g.ellipse(0, ry * 0.2, rx * 0.76, ry * 0.86, 0, 0, Math.PI * 2, true);   // face hole (reverse winding)
+      g.fillStyle = col; g.fill('evenodd'); g.lineWidth = 0.012; g.strokeStyle = '#241726'; g.stroke();
+      // a centre parting and strands down both sides
+      strand([[0, -ry * 1.05], [0, -ry * 0.8], [0, -ry * 0.66]]);
+      for (const s of [-1, 1]) { strand([[s * rx * 0.4, -ry * 0.95], [s * rx * 0.95, -ry * 0.4], [s * rx * 0.95, ry * 0.6], [s * rx * 0.98, ry * 1.3], [s * rx * 1.05, ry * 1.8]]);
+        strand([[s * rx * 0.15, -ry * 0.9], [s * rx * 0.7, -ry * 0.5], [s * rx * 0.84, ry * 0.2]]); }
+    } else if (view === 'side') {
+      g.beginPath(); g.moveTo(rx * 0.75, -ry * 0.85);
+      g.bezierCurveTo(rx * 0.3, -ry * 1.25, -rx * 1.15, -ry * 1.15, -rx * 1.18, -ry * 0.1); g.quadraticCurveTo(-rx * 1.3, ry * 1.2, -rx * 1.4, ry * 2.1);
+      g.quadraticCurveTo(-rx * 0.6, ry * 2.0, -rx * 0.05, ry * 1.9); g.quadraticCurveTo(-rx * 0.1, ry * 1.0, -rx * 0.05, ry * 0.5); g.quadraticCurveTo(rx * 0.1, -ry * 0.3, rx * 0.4, -ry * 0.55);
+      g.quadraticCurveTo(rx * 0.65, -ry * 0.6, rx * 0.75, -ry * 0.85); g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 0.012; g.strokeStyle = '#241726'; g.stroke();
+      strand([[rx * 0.3, -ry * 1.0], [-rx * 0.6, -ry * 0.8], [-rx * 0.8, ry * 0.4], [-rx * 0.95, ry * 1.4], [-rx * 1.1, ry * 2.0]]);
+      strand([[-rx * 0.2, -ry * 0.4], [-rx * 0.45, ry * 0.8], [-rx * 0.5, ry * 1.85]]);
+    } else {
+      g.beginPath(); g.moveTo(0, -ry * 1.12); g.bezierCurveTo(rx * 1.0, -ry * 1.14, rx * 1.2, -ry * 0.5, rx * 1.12, ry * 0.4); g.quadraticCurveTo(rx * 1.02, ry * 1.1, rx * 0.95, ry * 1.72);
+      g.lineTo(rx * 0.7, ry * 1.6); g.lineTo(rx * 0.45, ry * 1.8); g.lineTo(rx * 0.15, ry * 1.62); g.lineTo(-rx * 0.15, ry * 1.82); g.lineTo(-rx * 0.45, ry * 1.6); g.lineTo(-rx * 0.7, ry * 1.78);
+      g.lineTo(-rx * 0.95, ry * 1.65); g.quadraticCurveTo(-rx * 1.02, ry * 1.1, -rx * 1.12, ry * 0.4); g.bezierCurveTo(-rx * 1.2, -ry * 0.5, -rx * 1.0, -ry * 1.14, 0, -ry * 1.12); g.closePath();
+      g.fillStyle = col; g.fill(); g.lineWidth = 0.012; g.strokeStyle = '#241726'; g.stroke();
+      for (const x of [-0.75, -0.4, -0.1, 0.2, 0.5, 0.8]) strand([[x * rx * 0.6, -ry * 0.95], [x * rx * 1.05, -ry * 0.2], [x * rx * 1.0, ry * 0.6], [x * rx * 0.95, ry * 1.1], [x * rx * 0.9, ry * 1.6]]);
+    }
+  });
+}
 function dupattaTex(who: Who, view: View): PartTex {
   const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, col = L.hatCol ?? '#f6f6f2', VOID = '#100c16', FOLD = 'rgba(120,130,160,.55)';
   return mk(`hat:${who}:${view}`, rx * 3.2, ry * 3.6, rx * 1.6, ry * 1.6, 1100, (g) => {

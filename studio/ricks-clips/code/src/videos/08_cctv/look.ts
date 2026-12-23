@@ -1,0 +1,10 @@
+// LOOK - "CCTV ki ladki": night in a closed mall (blue night rig, MOOD 1) with practical tube lights and the monitor glow from
+// the kit; the next morning (beats subah..mila) is day (MOOD 0). The CCTV feeds add the 'cctv' stage extra (grey, grain, OSD).
+import type {Tod} from '../../engine/look/look';
+import {SHOT_REAL as R} from './timeline';
+export const TOD: [number, Tod][] = [[0, 'day']];
+export const INTERIOR = {shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
+  lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]};
+/** night mood 0..1 (0 = none): night everywhere except the next morning */
+export const MOOD = (f: number) => (f >= Math.round(R.subah * 30) && f < Math.round(R.harraat * 30) ? 0 : 1);
+export const STORE_FX = false;

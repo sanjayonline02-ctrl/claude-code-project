@@ -169,6 +169,33 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   );
 };
 
+// ---------- CCTV feed overlay (stage extras: 'cctv', 'camN', 'osd:HH:MM:SS', 'glitch', 'static') ----------
+const CctvOsd: React.FC<{f: number; extra: string[]; width: number; height: number}> = ({f, extra, width, height}) => {
+  const k = width / 1080, cam = (extra.find((e) => /^cam\d$/.test(e)) ?? 'cam1').slice(3), osd = (extra.find((e) => e.startsWith('osd:')) ?? 'osd:03:00:00').slice(4);
+  const glitch = extra.includes('glitch'), stat = extra.includes('static'), rec = Math.floor(f / 15) % 2 === 0;
+  const font = {fontFamily: 'Menlo, "DejaVu Sans Mono", monospace', fontWeight: 700, color: '#f4f6f0', textShadow: `0 0 ${4 * k}px rgba(0,0,0,.9), ${2 * k}px ${2 * k}px 0 rgba(0,0,0,.7)`} as const;
+  const bands = glitch || stat ? Array.from({length: 7}, (_, i) => { const r = Math.abs(Math.sin(f * 12.9898 + i * 78.233) * 43758.5453) % 1; return {y: r * height, h: (4 + 30 * ((r * 7) % 1)) * k, o: 0.25 + 0.5 * ((r * 13) % 1)}; }) : [];
+  return (<AbsoluteFill style={{pointerEvents: 'none'}}>
+    <AbsoluteFill style={{background: 'rgba(90,200,120,.10)', mixBlendMode: 'overlay'}} />
+    <AbsoluteFill style={{background: 'repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0px, rgba(0,0,0,.16) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 5px)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)'}} />
+    <svg width={width} height={height} style={{position: 'absolute', inset: 0, opacity: stat ? 1 : 0.16, mixBlendMode: stat ? 'normal' : 'overlay'}}>
+      <filter id={'n' + (f % 4)}><feTurbulence type="fractalNoise" baseFrequency={0.85} numOctaves={2} seed={f % 97} /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="100%" height="100%" filter={`url(#n${f % 4})`} />
+    </svg>
+    {bands.map((b, i) => <div key={i} style={{position: 'absolute', left: 0, right: 0, top: b.y, height: b.h, background: `rgba(230,236,230,${b.o})`, mixBlendMode: 'screen'}} />)}
+    <div style={{...font, position: 'absolute', left: 60 * k, top: 120 * k, fontSize: 58 * k, letterSpacing: 2 * k}}>CAM {cam.padStart(2, '0')}</div>
+    <div style={{...font, position: 'absolute', right: 60 * k, top: 124 * k, fontSize: 50 * k, display: 'flex', alignItems: 'center', gap: 14 * k}}>
+      <span style={{display: 'inline-block', width: 30 * k, height: 30 * k, borderRadius: '50%', background: rec ? '#ff3b30' : 'transparent', boxShadow: rec ? `0 0 ${10 * k}px #ff3b30` : 'none'}} />REC</div>
+    <div style={{...font, position: 'absolute', left: 60 * k, bottom: 150 * k, fontSize: 44 * k}}>24-12-2026</div>
+    <div style={{...font, position: 'absolute', right: 60 * k, bottom: 150 * k, fontSize: 44 * k}}>{osd}</div>
+    {[[40, 90, 1, 1], [1040, 90, -1, 1], [40, 1830, 1, -1], [1040, 1830, -1, -1]].map(([x, y, sx, sy], i) =>
+      <div key={'c' + i} style={{position: 'absolute', left: (sx > 0 ? x : x - 60) * k, top: (sy > 0 ? y : y - 60) * k, width: 60 * k, height: 60 * k,
+        borderLeft: sx > 0 ? `${5 * k}px solid rgba(244,246,240,.85)` : undefined, borderRight: sx < 0 ? `${5 * k}px solid rgba(244,246,240,.85)` : undefined,
+        borderTop: sy > 0 ? `${5 * k}px solid rgba(244,246,240,.85)` : undefined, borderBottom: sy < 0 ? `${5 * k}px solid rgba(244,246,240,.85)` : undefined}} />)}
+  </AbsoluteFill>);
+};
+
 // ---------- main ----------
 const fontsReady = typeof document !== 'undefined' ? document.fonts.load('400 80px "Archivo Black"').then(() => document.fonts.ready) : Promise.resolve();
 /** the composition every video renders (story = @story) */
@@ -192,7 +219,8 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       {voice && AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
       {AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
       <SfxTrack />
-      <div style={{position: 'absolute', inset: 0, filter: [cc.blur > 0.5 ? `blur(${cc.blur}px)` : '', st.extra.includes('sepia') ? 'sepia(0.45) saturate(0.85) contrast(1.04)' : ''].join(' ').trim() || undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : undefined}}>
+      <div style={{position: 'absolute', inset: 0, filter: [cc.blur > 0.5 ? `blur(${cc.blur}px)` : '', st.extra.includes('sepia') ? 'sepia(0.45) saturate(0.85) contrast(1.04)' : '', st.extra.includes('cctv') ? 'grayscale(1) contrast(1.22) brightness(1.08)' : ''].join(' ').trim() || undefined,
+        transform: [cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : '', st.extra.includes('glitch') ? `translateX(${((f * 37) % 13 - 6) * width / 1080 * 3}px)` : ''].join(' ').trim() || undefined}}>
       <ThreeCanvas width={width} height={height} shadows="percentage" gl={{antialias: false}} camera={{fov: 38, near: 0.05, far: 450}}>
         <color attach="background" args={[bg]} />
         {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
@@ -207,6 +235,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </div>
       {st.extra.includes('underwater') && <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(120,220,240,.30) 0%, rgba(30,120,180,.38) 45%, rgba(10,50,110,.5) 100%)', mixBlendMode: 'multiply'}} />}
       {st.extra.includes('underwater') && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% -10%, rgba(200,250,255,.35) 0%, rgba(200,250,255,0) 60%)', mixBlendMode: 'screen'}} />}
+      {st.extra.includes('cctv') && <CctvOsd f={f} extra={st.extra} width={width} height={height} />}
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       {(getInputProps() as any).caps !== false && <Caption f={f} width={width} height={height} />}
     </AbsoluteFill>
