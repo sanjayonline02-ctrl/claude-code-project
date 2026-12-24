@@ -1,0 +1,5 @@
+Sketch film kit (pen, people, props, scenery, graphics, map, scripts): made for Sanjay with Claude Code. Free for the owner to use, change and share.
+The three looks follow styles 19, 3 and 98 of Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar (see references/lemo-opuscar/CREDIT.md).
+three.js: MIT (template/engine). Fonts Caveat, Kalam, Barlow Condensed, IBM Plex Mono: SIL Open Font License (template/fonts).
+Sound effects and music: generated with ElevenLabs on the owner's account; its terms apply.
+Map ground, downloaded when used: Terrain Tiles (Mapzen/Tilezen, AWS Open Data); SRTM/GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1 from NOAA.

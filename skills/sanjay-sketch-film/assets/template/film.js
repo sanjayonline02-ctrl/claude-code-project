@@ -1,0 +1,16 @@
+// STARTER: a 15 s sample about the Salt March (1930) that shows the three looks. Replace the shots with your own story. (relief.* is this sample's map; relief.py replaces it.)
+import { start, CREAM, DARK, NIGHT, RED } from './engine.js'; import { C, lin, io, out, back, mix } from './pen.js';
+import { person, head } from './person.js'; import * as N from './scenery.js'; import * as P from './props.js'; import { GRID3 } from './graphics.js';
+const stick = S => S.line('M0,40 L6,-10 M0,0 L-8,190', 3.4, C.leather), LEADER = { dress: 'shawl', hairdo: 'bald', hair: '#8b8378', tache: true, glasses: true, skin: '#C98F63' }, MARCHER = i => ({ dress: 'kurta', hat: 'topi', hairdo: 'short', tache: i % 2, top: [C.white, '#EFE3CB'][i % 2], skin: [C.skin, C.skinD][i % 2] });
+await start({
+  // 1. pencil sketch: things draw themselves, a hand-made page
+  start(t, k) { const { S, H } = k; k.shake = 1.2 * k.pulse(t, H.stamp, 8); k.cam(t, 540, 740, mix(1, 1.07, k.p)); S.grp('sky', lin(t, -.4, .9), () => { N.band(S); N.sun(S, 850, 330); N.birds(S, 180, 350); }); S.grp('hut', lin(t, -.9, .9), () => { N.palm(S, 170, 1290, 1.5, t); N.hut(S, 800, 1290, 1.5); }); N.shadow(S, 480, 1330, 240);
+    S.at(480, 1330, 1.65, () => S.grp('leader', lin(t, -.6, 1.3), () => person(S, { ...LEADER, mood: 'calm', holdR: stick, R: [.5, .2], L: [.3, .2] }))); if (t > H.stamp - .14) P.stamp(S, 540, 330, 'नमक पर टैक्स', lin(t, H.stamp - .14, H.stamp + .04), -.12, '#C8452F', 120); return { vig: .18 }; },
+  // 2. split-screen with a countdown
+  split(t, k) { const { S, H } = k; k.cells(t, GRID3, H.cells, [(w, h) => { k.ground(-480, 480, h / 2 - 40); for (let i = 0; i < 6; i++) S.at(-500 + ((i * 190 + t * 90) % 1140), h / 2 - 44, .86, () => person(S, i == 5 ? { ...LEADER, walk: t * 8, holdR: stick, R: [.5, .2] } : { ...MARCHER(i), walk: t * 8 + i })); }, (w, h) => { S.at(0, 40, 1.9, () => head(S, { ...LEADER, mood: 'happy' })); }]);
+    k.ui(() => { [['CAM 1', 'पदयात्रा'], ['CAM 2', 'गाँधी जी']].forEach(([c, n], i) => t > H.cells[i] + .08 && k.chip(GRID3[i][0] + 12, GRID3[i][1] + 12, c, n)); if (t > H.cells[2]) k.clockCell(GRID3[2], mix(24, 0, io(lin(t, H.cells[2] + .4, k.b))), { total: 24, label: 'दांडी तक' }); }); return { paper: DARK, vig: .1 }; },
+  // 3. the 3D map
+  map(t, k) { const w = k.mapShot(t, { stops: [['sabarmati', 'साबरमती', '12 मार्च'], ['bharuch', 'भरूच', ''], ['dandi', 'दांडी', '6 अप्रैल']], name: 'दांडी मार्च', sprite: S => person(S, { ...LEADER, walk: t * 9, holdR: stick, R: [.5, .2] }), size: .5 }); k.ui(() => k.clock(756, 30, mix(24, 0, w), { total: 24 })); return null; },
+  // 4. the hero ending
+  end(t, k) { const { S, H } = k; k.shake = k.pulse(t, H.title, 6); k.whip(t); k.cam(t, k.whip(t), 760, mix(1.06, .98, k.p)); k.rays(540, 760, '#F1C04F', .34, 1700 * io(lin(t, k.a, k.a + .8)), t * .05); N.sea(S, t, 1020); N.floor(S, 1260); S.at(540, 1370, 1.75, () => S.grp('hero', lin(t, k.a - .5, k.a + .6), () => person(S, { ...LEADER, mood: 'happy', R: [2.3, .5], L: [.3, .2], holdR: S => S.shape('M-24,0 C-20,-30 -6,-36 2,-40 C14,-34 22,-24 26,0Z', C.white, {}) }))); k.petals(t, { y0: 200, y1: 1200 }); k.ui(() => k.title(t, H.title, 'दांडी मार्च', '1930')); return { vig: .2, flash: .35 * k.pulse(t, H.title) }; },
+});
