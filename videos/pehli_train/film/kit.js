@@ -44,7 +44,7 @@ export class Puffs{constructor(n){this.n=n;const g=new THREE.InstancedBufferGeom
   begin(){this.k=0;this.l=[];}
   add(x,y,z,s,op,lum=.5,sd=0,hot=0){if(op>.004)this.l.push([x,y,z,s,op,lum,sd,hot]);}
   end(){const c=cam.position,l=this.l;for(const p of l)p[8]=(p[0]-c.x)**2+(p[1]-c.y)**2+(p[2]-c.z)**2;l.sort((a,b)=>b[8]-a[8]);const n=Math.min(this.n,l.length);for(let i=0;i<n;i++){const p=l[l.length-n+i];this.a.set([p[0],p[1],p[2],p[3]],i*4);this.b.set([p[4],p[5],p[6],p[7]],i*4);}this.g.instanceCount=n;this.A.needsUpdate=this.Bb.needsUpdate=true;this.o.visible=n>0;this.m.uniforms.sv.value.copy(U.sun.value).transformDirection(cam.matrixWorldInverse);}}
-export const puffs=new Puffs(900);
+export const puffs=new Puffs(3500);
 // steam from a moving chimney: X(t) gives the engine position in time
 export function chimney(X,t,o={}){const {rate=15,life=5,up=1.7,x=2.82,y=5.2,z=0,op=.5,lum=.5,size=.7,grow=2.0,wind=[0,0,.35],hot=0,chug=0,sx=1}=o;const n=Math.floor(rate*life),k0=Math.floor(t*rate);for(let i=0;i<n;i++){const k=k0-i,te=k/rate,age=t-te;if(age<0||age>life||te<(o.from??-1e9))continue;const h=((Math.sin(k*127.1)*43758.5)%1+1)%1,h2=((Math.sin(k*311.7)*24634.6)%1+1)%1;const e=Math.pow(age,.62);const cg=chug?.45+.75*Math.pow(Math.max(0,Math.sin(te*chug*6.283)),2):1;puffs.add(X(te)+x*sx+(h-.5)*.35*(1+age)+wind[0]*age,(o.y0||0)+y+up*e*1.5+(h2-.5)*.3*age,z+(h2-.5)*.4*(1+age*.8)+wind[2]*age,(size+grow*e)*(.8+.5*h),op*cg*Math.min(1,age*6)*Math.pow(1-age/life,1.1),lum*(.8+.4*h2),k,hot*Math.exp(-age*2.4));}}
 // ---- flames and lamps (they stay golden in the black and white parts)

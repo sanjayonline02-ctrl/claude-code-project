@@ -19,10 +19,13 @@ studio/ricks-clips/code/out/
 !/videos/**/*.sh
 !/videos/**/*.mp3
 !/videos/**/*.md
-# this film is drawn in code, so its page and scene files are sources too
+# these films are drawn in code, so their pages and scene files are sources too
 !/videos/pehli_train/**/*.js
 !/videos/pehli_train/**/*.cjs
 !/videos/pehli_train/**/*.html
+!/videos/bombay_dhamaka/**/*.js
+!/videos/bombay_dhamaka/**/*.cjs
+!/videos/bombay_dhamaka/**/*.html
 !/videos/thumbs/thumb_*.jpg
 /videos/**/bundle*/
 /videos/**/frames*/
