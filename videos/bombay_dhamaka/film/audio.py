@@ -1,4 +1,4 @@
-"""Whole soundtrack of the 1944 film. Only the voice is a recording; every other sound is made here.
+"""Whole soundtrack of the 1944 film. The voice and the sounds in sfx/ come from ElevenLabs; the music and the small sounds are made here.
 usage: audio.py <voice dir> <timeline.json> <out.wav>"""
 import sys,json,numpy as np,soundfile as sf
 VD,TJ,OUT=sys.argv[1:4]
@@ -44,6 +44,21 @@ def pressf(L):
     return o
 A={'crowd':loop(lambda L:voices(L,40,95,230,5.5,.5)),'panic':loop(lambda L:voices(L,46,180,420,3.2,.10,(600,900),(1100,1700),3400)),'wind':loop(lambda L:np.stack([bp(noise(L),90,620)*(.35+.65*smooth(L,.45)) for _ in(0,1)],1)),
  'fire':loop(st(fire)),'night':loop(st(night)),'birds':loop(st(birds)),'water':loop(st(waterf)),'sea':loop(st(seaf)),'hose':loop(st(hosef)),'gulls':loop(st(gullf)),'motor':loop(st(motorf)),'press':loop(st(pressf)),'hush':loop(lambda L:voices(L,9,100,210,6.5,.3,(500,800),(1400,2200),4200)),'room':loop(st(lambda L:bp(noise(L),50,240)))}
+# ---------- recorded-style effects (sfx/*.mp3), each brought to the level of the made sound it replaces
+import os
+SD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfx')
+def smp(name):
+    x=load(f'{SD}/{name}.mp3',1.0);x=(x if x.ndim==1 else x.mean(1)).astype(float);i=int(np.argmax(np.abs(x)>.08*np.abs(x).max()));return x[max(0,i-220):]
+S={k:smp(k) for k in('blast','glass','crash','debris','horn','firebell','groan','falling','steam','paper','toll','match','radio')}
+def loud(x):
+    y=bp(x if x.ndim==1 else x.mean(1),120,9000);w=SR//10;e=np.array([rms(y[i:i+w]) for i in range(0,max(1,len(y)-w),w)]);return np.sqrt(np.mean(np.sort(e)[-max(1,len(e)//3):]**2))+1e-9
+def like(x,ref):return x*(loud(ref)/loud(x))
+def speed(x,k):n=int(len(x)/k);return np.interp(np.arange(n)*k,np.arange(len(x)),x)
+def cut(x,d,fo=.35):
+    n=min(len(x),int(d*SR));x=x[:n].copy();f=min(n,int(fo*SR));x[-f:]*=np.linspace(1,0,f)**1.5;return x
+def ring(x,f=.5):f=int(f*SR);w=np.linspace(0,1,f)**.5;y=x[:-f].copy();y[:f]=y[:f]*w+x[-f:]*w[::-1];return y
+for k in('fire','sea','crowd','panic','hose','gulls','motor','press','wind','water'):
+    x=load(f'{SD}/{k}.mp3',1.0);x=ring((x if x.ndim==1 else x.mean(1)).astype(float));x*=loud(A[k])/loud(x);p=int(.011*SR);A[k]=np.stack([x,.72*x+.28*np.roll(x,p)],1).astype(np.float32)
 AM=Z()
 def bed(name,a,b,g,fi=.3,fo=.3):
     a-=fi/2;b=min(b+fo/2,DUR);n=int((b-a)*SR);x=np.take(A[name],np.arange(n)+R.integers(0,Ln),axis=0,mode='wrap')*g;f,h=int(fi*SR),int(fo*SR);w=np.ones(n);w[:f]=np.linspace(0,1,f);w[-h:]*=np.linspace(1,0,h);k=int(a*SR)
@@ -109,7 +124,29 @@ def sizzle(d):n=int(d*SR);t=np.arange(n)/n;c=np.zeros(n);i=R.integers(0,n,int(d*
 def heart(d=.7):n=int(d*SR);t=np.arange(n)/SR;f=lambda a:np.sin(2*np.pi*46*np.clip(t-a,0,None))*np.exp(-np.clip(t-a,0,None)*16)*(t>=a);return f(0)+.7*f(.24)
 def riser(d):n=int(d*SR);t=np.arange(n)/n;return (bp(noise(n),300,2500)*.4+bp(noise(n),2500,9000)*.35*t)*t**2.4+np.sin(2*np.pi*np.cumsum(60+130*t**2)/SR)*.5*t**2
 def pop(t):P(thud(420),t,.5);P(bell(1318.5,1.0),t+.03,.14)
+# the same calls as before, now with the recorded-style sounds
+_blast,_glass,_fall,_debris,_horn,_hand,_static,_groan,_paper,_bell,_feet=blast,glass,falling,debris,horn,handbell,static,groan,paper,bell,feet
+def lay(a,b):n=max(len(a),len(b));o=np.zeros(n);o[:len(a)]+=a;o[:len(b)]+=b;return o
+def blast(d=9,big=1):r=_blast(d,big);return lay(.95*like(cut(S['blast'],d,1.5),r),.62*r)
+def glass(m=60,d=1.3):return like(speed(S['glass'],R.uniform(.88,1.06)),_glass(m,d))
+def falling(d):
+    r=_fall(d);n=len(r);x=speed(S['falling'],len(S['falling'])/n if d>2 else 1.0)[:n];x=np.pad(x,(0,n-len(x)));t=np.arange(n)/n;return lay(like(x*(.15+.85*t**1.2)*np.clip((1-t)/.02,0,1),r)*.9,.35*r)
+def debris(d,m,lo=300,hi=2600):r=_debris(d,m,lo,hi);return r if m<60 else lay(like(cut(speed(S['debris'],R.uniform(.92,1.08)),d+.5),r),.3*r)
+def horn(d,fs=(82,110,138.6)):r=_horn(d,fs);return r if fs[0]>200 else like(speed(S['horn'],fs[0]/92*min(1.15,2.2/d)),r)
+def handbell(d,f=1180,r=11.0):z=_hand(d,f,r);x=S['firebell'];return like(cut(np.concatenate([x[:int(4.4*SR)]]*2) if d>4.4 else x,d+.4,.5),z)
+def static(d,f0=600,f1=2600):r=_static(d,f0,f1);x=ring(S['radio'][:int(5.4*SR)],.3);return like(cut(np.concatenate([x]*(int(d*SR)//len(x)+1)),d,.15),r)
+def groan(d,f):return like(cut(speed(S['groan'],(f/46)**.5),d+.8,.8),_groan(d,f))
+def paper(d):x=S['paper'];return like(cut(x[int(.95*SR):] if d<.5 else x[int(.55*SR):],max(d,.45),.12),_paper(d))
+def bell(f,d):r=_bell(f,d);return lay(like(S['toll'],r),.35*r) if f==196 else r
+BT=ring(load(f'{SD}/boots.mp3',1.0).reshape(-1,1).mean(1) if load(f'{SD}/boots.mp3',1.0).ndim==1 else load(f'{SD}/boots.mp3',1.0).mean(1));BT=BT/loud(BT)
+def feet(t0,t1,men,g,cyc=1.0,j=.09):
+    if men<6:return _feet(t0,t1,men,g,cyc,j)
+    _feet(t0,t1,men,g*.6,cyc,j);n=int((t1-t0)*SR)
+    for p in(-.5,.5):x=np.take(BT,np.arange(n)+R.integers(0,len(BT)),mode='wrap')*np.clip(np.minimum(np.arange(n),n-np.arange(n))/(.25*SR),0,1);P(x*loud(STEP[0])*.8,max(0,t0),g,p)
 # 1. the falling gold
+P(like(S['crash'],debris(2.4,170)),s(1,18.05),1.15)
+for n_,x_ in((5,45.6),(5,51.3),(6,52.2)):P(like(S['steam'],hiss(2.4)),s(n_,x_),.45)
+for x_ in(47.6,53.8):P(like(S['match'],sizzle(1.6)),s(8,x_),.9)
 clock(.3,s(1,10.3),.16);P(rumble(2.4),s(1,10.6),.55);P(rattle(2.3),s(1,10.7),.34,.1);P(boom(34,3.4),s(1,12.7),.95);P(debris(1.4,40),s(1,13.2),.35);w1=s(1,18.05);P(falling(w1-s(1,13.8)),s(1,13.8),.62,.35);P(cannon(),w1-.02,1.15);P(boom(40,3),w1,1.0);P(debris(2.4,170),w1+.03,1.0,-.1);P(debris(2.6,60,900,4000),w1+.6,.35,.3);P(thud(120),w1+.33,.9,.3);P(ping(620),w1+.34,.55,.3)
 P(rumble(2.2,0),s(1,20)+.2,.3);[P(thud(R.uniform(300,700)),s(1,20)+R.uniform(.3,3.4),.10,R.uniform(-.7,.7)) for _ in range(9)];P(shimmer(74),s(1,21.8)-.35,.26);P(shimmer(78,3.6),s(1,27.4),.42);P(whoosh(1.6),s(1,31.7)-.9,.35);P(boom(44,2.4),s(1,31.9),.7);P(shimmer(86,3),s(1,33.0),.20)
 for i in range(6):P(falling(1.3),s(1,34.3)+i*.5,.20,R.uniform(-.8,.8));P(boom(R.uniform(38,60),1.6),s(1,34.3)+1.3+i*.5,.42,R.uniform(-.7,.7))
