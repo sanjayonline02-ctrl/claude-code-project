@@ -308,7 +308,7 @@ import pyloudnorm as pyl
 Mt=pyl.Meter(SR);L=lambda x:Mt.integrated_loudness(x)
 to=lambda x,l:x*np.float32(10**((l-L(x))/20))
 VO=to(VO,-15.0);d=np.sqrt(bp((VO.mean(1))**2,None,3,1).clip(0));duck=(1-.38*np.clip(d/.08,0,1)).astype(np.float32)[:,None]
-AM=to(AM,-33)*duck;FX=to(FX,-23.5)*(1-(1-duck)*.8)
+AM=to(AM,-29.5)*duck;FX=to(FX,-21.0)*(1-(1-duck)*.8)
 sp=np.sqrt(bp((VO.mean(1))**2,None,1.6,1).clip(0));sp=np.clip(sp/.07,0,1).astype(np.float32)[:,None];MU=to(MU,-18.8);mid=np.stack([bp(MU[:,i],900,4200,1) for i in(0,1)],1).astype(np.float32);MU=(MU-.42*sp*mid)*(1-.40*sp)
 for n,x in[('voice',VO),('ambience',AM),('effects',FX),('music',MU)]:print(f'{n:9s}{L(x):7.1f} LUFS  peak {20*np.log10(np.abs(x).max()):.1f} dB')
 b=VO.mean(1);talk=np.repeat(np.sqrt((b[:N//4410*4410].reshape(-1,4410)**2).mean(1))>.02,4410);k=len(talk)
