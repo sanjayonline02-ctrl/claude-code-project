@@ -48,3 +48,4 @@ studio/ricks-clips/code/out/
 !/videos/lakshmibai/**
 /videos/lakshmibai/out/
 /videos/lakshmibai/**/__pycache__/
+/videos/lakshmibai/*.mp4

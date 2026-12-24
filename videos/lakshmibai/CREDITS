@@ -1,5 +1,11 @@
-Rani Lakshmibai - character sheet
-Drawing   Made entirely in code (sketch.js, rani.js). Face, clothes and horse are imagined, not a likeness from a portrait.
+Rani Lakshmibai - a 48-second film, and its character sheet
+
+Picture   Drawn entirely in code. No photographs, no generated images. Faces, clothes, horses and forts are imagined, not likenesses.
 Style     A mix of three styles from Lemo-Opuscar by Lemomo (LemoLab): Tablet Sketch Explainer, Live Countdown Split-screen, 3D Map Explainer
 Map       Relief from Terrain Tiles on AWS (Mapzen; SRTM and other open elevation data): https://registry.opendata.aws/terrain-tiles/
+          Drawn with three.js, MIT (engine/LICENSE-three.txt)
+Voice     ElevenLabs, one take, in the user's own cloned voice (voice/rani_vo.mp3)
+Music     Generated with ElevenLabs, edited to the picture in mix.py (audio/music.mp3)
+Sound     Effects generated with ElevenLabs, placed and mixed in mix.py (audio/)
 Type      Caveat, Kalam, Barlow Condensed, IBM Plex Mono: SIL Open Font License 1.1 (fonts/)
+Facts     See FACTS.md
