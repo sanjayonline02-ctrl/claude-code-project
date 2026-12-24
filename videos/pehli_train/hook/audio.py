@@ -86,12 +86,21 @@ t=28.0;k=0  # ostinato grows with the map
 while t<32.85:put(mu,pluck([50,57,53,57,50,58,55,58][k%8]-12*(k%2==0),.9),t,.10+.13*(t-28)/4.9,.35*(-1)**k);t+=.205;k+=1
 # the rope theme, the same four notes should return at the end of the film
 for t,m,g in[(1.0,62,.20),(1.75,65,.18),(2.5,64,.17),(3.6,57,.20),(37.15,62,.30),(38.05,65,.28),(38.95,64,.28),(40.1,57,.32),(41.5,62,.30),(42.3,65,.28),(43.1,69,.30),(44.0,62,.26)]:put(mu,pluck(m),t,g,.1);put(mu,pluck(m-12),t+.012,g*.4,-.2)
+sys.path.insert(0,__file__.rsplit('/',2)[0]+'/film' if '/' in __file__ else '../film')
+from strings import section,tanpura
+def put2(x,t,g):i=int(t*SR);x=x[:N-i];mu[i:i+len(x)]+=x*g
+for t,d,ns,g in[(2.6,6.2,(62,65,69),.13),(9.0,4.3,(62,65,70),.17),(13.4,4.2,(61,64,69),.15),(19.4,1.9,(62,65,69),.20),(21.3,1.7,(65,69,72),.21),(23.0,1.7,(64,69,72),.21),(24.7,3.2,(62,65,70),.20),(28.0,1.7,(62,67,70),.19),(29.7,1.6,(61,64,69),.21),(31.3,1.5,(62,65,70),.25),(32.9,1.3,(62,69,74),.34),(34.3,2.7,(62,65,69),.18),(37.1,3.7,(62,65,69),.20),(40.9,1.9,(60,64,67),.19),(42.8,2.6,(62,65,69),.20)]:
+    for m in ns:put2(section(m,d,.7),max(0,t-.25),g)
+t=.6;k=0
+while t<41.5:
+    if not 13.2<t<19.3 and not 29.3<t<31.2:put(mu,tanpura([57,62,62,50][k%4]),t,.075,(-.3,.1,.3,-.1)[k%4])
+    t+=.92 if k%4<3 else 1.25;k+=1
 MU=wet(mu,HALL,1.1)*mute
 import pyloudnorm as pl
 M=pl.Meter(SR);L=lambda x:M.integrated_loudness(x)
 def to(x,l):return x*10**((l-L(x))/20)
 VO=to(VO,-15.0);duck=np.sqrt(bp((VO.mean(1))**2,None,3,1).clip(0));duck=1-.38*np.clip(duck/.08,0,1)
-bed=to(street+wind*.6,-34)*duck[:,None];FX=to(FX,-27)*(1-(1-duck)*.7)[:,None];MU=to(MU,-28.5)*duck[:,None]
+bed=to(street+wind*.6,-34)*duck[:,None];FX=to(FX,-27)*(1-(1-duck)*.7)[:,None];sp=np.clip(np.sqrt(bp((VO.mean(1))**2,None,1.6,1).clip(0))/.07,0,1)[:,None];MU=to(MU,-20.5);mid=np.stack([bp(MU[:,i],900,4200,1) for i in(0,1)],1);MU=(MU-.42*sp*mid)*(1-.40*sp)
 mix=VO+bed+FX+MU;mix*=env([(0,0),(.05,1),(44.6,1),(46,0)])[:,None]
 mix*=10**((-14.6-L(mix))/20);c=.84;ab=np.abs(mix);mix=np.where(ab>.6,np.sign(mix)*(.6+(c-.6)*np.tanh((ab-.6)/(c-.6))),mix)
 sf.write(sys.argv[2],mix,SR,subtype='PCM_24')

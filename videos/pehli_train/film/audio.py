@@ -3,6 +3,7 @@ usage: audio.py <voice dir> <shots.json> <hook mix.wav> <out.wav>"""
 import sys,json,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,oaconvolve,lfilter
 VD,SJ,HM,OUT=sys.argv[1:5]
+from strings import section,tanpura
 J=json.load(open(SJ));SHOT={s['id']:s for s in J['shots']};DUR=J['dur'];SR=44100;N=int(SR*DUR);R=np.random.default_rng(11);T0=45.0
 TEMPO=1.05;LEN={2:61.04,3:69.63,4:69.68,5:61.52,6:94.4,7:59.12,8:95.84,9:61.52,10:26.16};GAP={2:5.9,3:1.3,4:1.3,5:1.7,6:1.7,7:2.3,8:3.2,9:4.6}
 INS={4:[(26.6,.9),(56.5,1.5)],6:[(39.45,1.5),(41.6,1.6),(44.6,.8),(89.2,.7)],8:[(31.5,.5),(67.6,1.9),(74.55,1.5),(91.3,.4)]}
@@ -222,11 +223,11 @@ PC={};DH=[dhol(1),dhol(0)]
 def pl(m):
     if m not in PC:PC[m]=pluck(m)
     return PC[m]
-MU=Z();CH={'Dm':(38,[50,53,57]),'Bb':(34,[50,53,58]),'F':(41,[53,57,60]),'C':(36,[52,55,60]),'Gm':(43,[50,55,58]),'A':(33,[49,52,57]),'D':(38,[50,54,57]),'G':(43,[50,55,59]),'Eb':(39,[51,55,58]),'D5':(38,[50,57]),'Am':(33,[48,52,57]),'Bm':(35,[50,54,59])}
+MU=Z();TN=Z();SEQ=[];CH={'Dm':(38,[50,53,57]),'Bb':(34,[50,53,58]),'F':(41,[53,57,60]),'C':(36,[52,55,60]),'Gm':(43,[50,55,58]),'A':(33,[49,52,57]),'D':(38,[50,54,57]),'G':(43,[50,55,59]),'Eb':(39,[51,55,58]),'D5':(38,[50,57]),'Am':(33,[48,52,57]),'Bm':(35,[50,54,59])}
 def seq(items,end):
     items=[(at(n,x) if n else x,*r) for n,x,*r in items]+[(end,)]
     for (t,c,pat,g),nx in zip([i for i in items if len(i)>1],items[1:]):
-        d=nx[0]-t;root,ns=CH[c]
+        d=nx[0]-t;root,ns=CH[c];SEQ.append((t,d,c,pat,g))
         if 'd' in pat:put(MU,cello(root,d,.3,.9,.45),t-.15,g*.62)
         if 'p' in pat:
             for i,m in enumerate(ns):put(MU,cello(m,d,1,.8,.42),t-.1,g*.30,(-.45,.0,.45)[i%3])
@@ -265,13 +266,26 @@ seq([(8,72.96,'Dm','p',.75),(8,78.0,'Bb','p',.7),(8,83.0,'Gm','p',.55),(8,86.0,'
 seq([(9,2.0,'Dm','d',.7),(9,5.6,'Bb','d',.7),(9,9.1,'Gm','dp',.8),(9,13.0,'Dm','dp',.8),(9,15.9,'Bb','dp',.8),(9,18.7,'A','dp',.8),(9,22.7,'Dm','dph',1.05),(9,26.1,'Bb','dph',1.0),(9,29.6,'C','dph',1.1),(9,32.2,'F','dphO',1.15),(9,36.3,'C','dphO',1.05),(9,40.0,'Bb','dpo',.95),(9,44.1,'Gm','tp',.8),(9,49.6,'F','dpo',.9),(9,53.4,'Dm','d',.7),(9,56.2,'Gm','dp',.75),(9,58.7,'Bb','dph',.95),(0,at(9,61.52)+.1,'C','dph',1.15),(0,at(9,61.52)+2.0,'A','dphO',1.25),(10,-.9,'D','dph',1.35),(10,3.3,'G','dpo',.9),(10,9.0,'D','o',.8),(10,13.3,'G','o',.8),(10,16.8,'Bm','o',.8),(10,20.4,'G','po',.85),(10,23.5,'D','dph',1.0),(0,at(10,26.16)+.8,'G','dph',1.1),(0,at(10,26.16)+4.0,'D','dph',1.15)],DUR-1.6)
 theme(S('9.1')+.5,.42);theme(at(9,18.8),.36);theme(at(9,56.3),.34);theme(at(10,26.16)+1.0,.42,1);theme(at(10,26.16)+4.6,.34,1,12)
 tune(at(9,40.2),[(0,69,1.2),(1.3,72,.5),(1.85,70,.5),(2.4,69,1.8)],.12);tune(at(10,3.6),[(0,69,1.2),(1.3,71,.5),(1.85,74,1.8)],.11)
+# string section on every chord, one octave above the cellos; tanpura (Pa Sa Sa Sa) where the harmony allows a D drone
+for t,d,c,pat,g in SEQ:
+    up=[m+12 for m in CH[c][1]];big='h' in pat;q=.30 if big else .22 if 'p' in pat else .15
+    for m in up:put(MU,section(m,d,1.0 if big else .55),t-.25,g*q)
+    if big:put(MU,section(up[-1]+12,d,.8),t-.2,g*.13)
+u=T0+.6;k=0
+while u<DUR-6:
+    c=next((c for t,d,c,_,_ in SEQ if t-.05<=u<t+d),None)
+    if c in('Dm','D','Bb','F','Gm','G'):put(TN,tanpura([57,62,62,50][k%4]),u,.5 if k%4 else .6,(-.3,.1,.3,-.1)[k%4])
+    u+=.92 if k%4<3 else 1.25;k+=1
+MU+=TN*(.16*rms(MU[np.abs(MU)>1e-4])/rms(TN[np.abs(TN)>1e-4])*2.2)
 MU=wet(MU,HALL,1.0);MU[k0:k1]=0;f=int(.9*SR);MU[k0-f:k0]*=np.linspace(1,0,f)[:,None]
 # ---------- mix
 import pyloudnorm as pyl
 Mt=pyl.Meter(SR);L=lambda x:Mt.integrated_loudness(x[int(46*SR):])
 to=lambda x,l:x*np.float32(10**((l-L(x))/20))
 VO=to(VO,-15.0);d=np.sqrt(bp((VO.mean(1))**2,None,3,1).clip(0));duck=(1-.38*np.clip(d/.08,0,1)).astype(np.float32)[:,None]
-AM=to(AM,-33)*duck;FX=to(FX,-26)*(1-(1-duck)*.7);MU=to(MU,-26.5)*duck
+AM=to(AM,-33)*duck;FX=to(FX,-26)*(1-(1-duck)*.7)
+# music: clearly audible, about 9 dB under the voice, stepping back mostly in the range that carries the words
+sp=np.sqrt(bp((VO.mean(1))**2,None,1.6,1).clip(0));sp=np.clip(sp/.07,0,1).astype(np.float32)[:,None];MU=to(MU,-20.0);mid=np.stack([bp(MU[:,i],900,4200,1) for i in(0,1)],1).astype(np.float32);MU=(MU-.42*sp*mid)*(1-.40*sp)
 for n,x in[('voice',VO),('ambience',AM),('effects',FX),('music',MU)]:print(f'{n:9s}{L(x):7.1f} LUFS  peak {20*np.log10(np.abs(x).max()):.1f} dB')
 mix=VO+AM+FX+MU;mix*=np.float32(10**((-14.6-L(mix))/20));c=.84;ab=np.abs(mix);mix=np.where(ab>.6,np.sign(mix)*(.6+(c-.6)*np.tanh((ab-.6)/(c-.6))),mix)
 tt=np.arange(N)/SR;mix*=np.interp(tt,[45.0,45.4,DUR-2.0,DUR-.05],[0,1,1,0])[:,None]
