@@ -236,6 +236,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       {st.extra.includes('underwater') && <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(120,220,240,.30) 0%, rgba(30,120,180,.38) 45%, rgba(10,50,110,.5) 100%)', mixBlendMode: 'multiply'}} />}
       {st.extra.includes('underwater') && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% -10%, rgba(200,250,255,.35) 0%, rgba(200,250,255,0) 60%)', mixBlendMode: 'screen'}} />}
       {st.extra.includes('cctv') && <CctvOsd f={f} extra={st.extra} width={width} height={height} />}
+      {(() => { const d = st.extra.find((e) => e.startsWith('dark:')); return d ? <AbsoluteFill style={{backgroundColor: '#04050a', opacity: Math.min(1, Math.max(0, parseFloat(d.slice(5))))}} /> : null; })()}   {/* TRAIN: the coach lights go out */}
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       {(getInputProps() as any).caps !== false && <Caption f={f} width={width} height={height} />}
     </AbsoluteFill>

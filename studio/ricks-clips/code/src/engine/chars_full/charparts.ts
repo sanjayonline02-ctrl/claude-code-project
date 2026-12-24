@@ -32,7 +32,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'pilot1' | 'pilot2' | 'vigyani' | 'jaanch1' | 'jaanch2' | 'nauka'
   | 'ramu' | 'aurat' | 'dhabewala'
   | 'yuva' | 'dadi' | 'bachcha' | 'bachchi'
-  | 'ramesh' | 'ladki' | 'dinguard';
+  | 'ramesh' | 'ladki' | 'dinguard'
+  | 'ravi' | 'hamshakal';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'topi' | 'dupatta' | 'long';
@@ -105,6 +106,9 @@ export const LOOKS: Record<Who, Look> = {
   ramesh: {skin: '#a8734e', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#26304a', outfit: 'suit', main: '#34405e', second: '#dfe4ee', accent: '#c8a040', pants: '#262e44', mustache: true, wide: 1.06, shoe: '#16161c', nape: 0.62},
   ladki: {skin: '#ece6ea', hair: '#120e14', hairStyle: 'bob', hat: 'long', hatCol: '#120e14', outfit: 'kurta', main: '#e6e6ea', second: '#e6e6ea', accent: '#c8cad4', pants: '#d8d8e0', scale: 0.95, shoe: '#c8c8d0'},
   dinguard: {skin: '#b98a62', hair: '#2a1f1a', hairStyle: 'slick', hat: 'cap', hatCol: '#26304a', outfit: 'suit', main: '#34405e', second: '#dfe4ee', accent: '#c8a040', pants: '#262e44', shoe: '#16161c', nape: 0.62},
+  // ---- Aakhri local train (2026) - Ravi and the man behind the newspaper (his own face, a dead grey) ----
+  ravi: {skin: '#b98258', hair: '#1a1410', hairStyle: 'part', outfit: 'vest', main: '#3f6f8a', second: '#eef0ea', accent: '#e8e4dc', pants: '#2c3449', shoe: '#2a1d1a'},
+  hamshakal: {skin: '#9a9690', hair: '#1a1410', hairStyle: 'part', outfit: 'suit', main: '#3e3a36', second: '#c8c6be', accent: '#5a5650', pants: '#2a2826', shoe: '#16161a'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -166,6 +170,8 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   ramesh:     {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   ladki:      {w: 0.96, h: 1.02, jaw: -0.06, sq: 2.0, sk: 0.0, lean: 0.0, tilt: 0.0},
   dinguard:   {w: 1.0, h: 1.0, jaw: 0.04, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},
+  ravi:       {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},
+  hamshakal:  {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},
   aurat:      {w: 0.98, h: 1.0, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   dhabewala:  {w: 1.02, h: 0.98, jaw: 0.12, sq: 2.35, sk: 0.0, lean: 0.04, tilt: 0.0},
 };
