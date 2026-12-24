@@ -1,4 +1,4 @@
-# Thumbnails (1080x1920 vertical covers for Shorts / Reels) from caption-free stills of the 3 videos.
+# Thumbnails (1080x1920 vertical covers for Shorts / Reels) from caption-free stills of the videos.
 # Big bold Roman-Hindi text with a thick black outline, kept inside the safe zone (top 9-30 %, middle-low 62-76 %;
 # the bottom ~20 % and the right edge are covered by the app UI).
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
@@ -61,3 +61,6 @@ make('raw_06_highway_470.png', 'thumb_4_highway.jpg',
 make('raw_08_cctv_1905.png', 'thumb_5_cctv.jpg',
      [('RAAT 3 BAJE', YEL, 170, None)],
      [('CCTV MEIN DIKHI', WHT, 110, None), ('WO LADKI...', WHT, 140, RED)], yb=1250, yt=215)
+make('raw_09_train_1890.png', 'thumb_6_train.jpg',
+     [('RAAT 12:40', YEL, 170, None)],
+     [('AKHBAAR MEIN', WHT, 110, None), ('MERI HI MAUT!', WHT, 130, RED)], yb=1250, yt=130)

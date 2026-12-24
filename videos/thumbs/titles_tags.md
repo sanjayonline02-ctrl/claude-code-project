@@ -109,7 +109,29 @@ horror story in hindi, hindi horror story, cctv horror story, cctv mein bhoot, m
 
 ---
 
+## 6. Aakhri Local Train (horror)
+**Video:** videos/train/train_final.mp4
+**Thumbnail:** thumb_6_train.jpg
+
+**Title options:**
+1. Raat 12:40 ki aakhri local mein mat baithna… 😨
+2. Saamne waale ke akhbaar mein meri hi maut ki khabar thi! 👻
+3. Aakhri local ka wo aadmi jo akhbaar mein chehra chhupaata hai 😱
+
+**Description:**
+Raat ke 12 bajkar 40 minute. Aakhri local train ke aakhri dibbe mein sirf do log: Ravi, aur saamne waali seat par akhbaar mein chehra chhupaaye ek aadmi. Har station par light jaati hai, aur har baar wo aadmi Ravi ke thoda aur paas hota hai. Phir Ravi ki nazar akhbaar par padti hai. Taareekh aaj ki hai, khabar hai "Aakhri local mein ek yaatri ki maut"… aur neeche tasveer Ravi ki hai. Train rukti nahi. Aur jab akhbaar neeche hota hai, uske peechhe Ravi ka apna chehra hai.
+(Ye ek kalpanik horror kahani hai.)
+Aap raat ki aakhri local mein akele safar karoge? Comment karo 👇
+
+**Hashtags:**
+#HorrorStory #HindiHorrorStory #LocalTrainHorror #BhootKiKahani #ScaryStory #DarawniKahani #GhostStory #AnimatedStory #HorrorShorts #Shorts #Reels #India
+
+**YouTube tags:**
+horror story in hindi, hindi horror story, local train horror story, aakhri local train, mumbai local horror, train horror story hindi, last train horror story, akhbaar wala bhoot, bhoot ki kahani, darawni kahani, scary story hindi, ghost story hindi, raat 12 baje ki kahani, horror animation hindi, animated horror story, horror shorts hindi
+
+---
+
 ### Upload tips
 - Thumbnail size 1080x1920 (vertical) hai. YouTube Shorts aur Instagram Reels dono ke cover ke liye sahi hai.
-- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
+- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV / Aakhri local) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
 - Description ki aakhri line ek sawaal hai, taaki log comment karein.
