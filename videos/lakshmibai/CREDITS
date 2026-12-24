@@ -1,0 +1,5 @@
+Rani Lakshmibai - character sheet
+Drawing   Made entirely in code (sketch.js, rani.js). Face, clothes and horse are imagined, not a likeness from a portrait.
+Style     A mix of three styles from Lemo-Opuscar by Lemomo (LemoLab): Tablet Sketch Explainer, Live Countdown Split-screen, 3D Map Explainer
+Map       Relief from Terrain Tiles on AWS (Mapzen; SRTM and other open elevation data): https://registry.opendata.aws/terrain-tiles/
+Type      Caveat, Kalam, Barlow Condensed, IBM Plex Mono: SIL Open Font License 1.1 (fonts/)

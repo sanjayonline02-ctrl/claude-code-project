@@ -43,3 +43,8 @@ studio/ricks-clips/code/out/
 /videos/neerja/out/
 /videos/neerja/neerja.mp4
 /videos/neerja/**/__pycache__/
+
+# lakshmibai (sketch + split-screen + map): sources and the finished sheet
+!/videos/lakshmibai/**
+/videos/lakshmibai/out/
+/videos/lakshmibai/**/__pycache__/

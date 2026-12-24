@@ -1,0 +1,5 @@
+// node shot.cjs out.png : serves this folder and saves the sheet at full size
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+(async () => { const T = { '.html': 'text/html', '.js': 'text/javascript' }, sv = http.createServer((q, r) => { const f = path.join(__dirname, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, '127.0.0.1');
+  await new Promise(r => sv.once('listening', r)); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 2280 } }); p.on('pageerror', e => console.log('ERROR', e.message)); await p.goto(`http://127.0.0.1:${sv.address().port}/sheet.html`);
+  await p.waitForFunction(() => document.title == 'READY', null, { timeout: 60000 }); const u = await p.evaluate(() => document.getElementById('c').toDataURL('image/png')); fs.writeFileSync(process.argv[2], Buffer.from(u.split(',')[1], 'base64')); await b.close(); sv.close(); })().catch(e => { console.log(e.message); process.exit(1); });
