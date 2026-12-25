@@ -31,3 +31,4 @@ studio/ricks-clips/code/out/
 
 # gaon-toons build output
 /studio/gaon-toons/out/
+__pycache__/
