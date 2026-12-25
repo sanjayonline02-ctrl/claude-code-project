@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Thumbnail</title><style>@font-face{font-family:Kalam;src:url(../fonts/Kalam-Bold.ttf);font-weight:700}@font-face{font-family:Caveat;src:url(../fonts/Caveat.ttf);font-weight:400 700}body{margin:0;background:#000}canvas{position:absolute;left:0;top:0}</style><canvas id="gl"></canvas><canvas id="ui"></canvas>
+<script type="module">
+// Thumbnail of the film: ?m=v (1080x1920, Shorts) or ?m=h (1920x1080, saved at 1280x720)
+import { Pen, Paper, C } from '../pen.js'; import { head } from '../person.js'; import * as A from '../cast.js'; import { moon } from '../scenery.js';
+const v = new URLSearchParams(location.search).get('m') != 'h', W = v ? 1080 : 1920, H = v ? 1920 : 1080, $ = i => document.getElementById(i);
+await Promise.all([document.fonts.load('700 40px Kalam', 'झक़ैदीग़ायब'), document.fonts.load('700 40px Caveat', 'A')]);
+const S = new Pen(W, H, 1), paper = new Paper($('gl'), W, H, 1), ui = $('ui'); ui.width = W; ui.height = H; const u = ui.getContext('2d');
+S.begin(1); S.cam(0, 0, 1, 0, 0, 0);
+const cx = v ? 540 : 1400, cy = v ? 680 : 540, z = v ? .92 : .8; for (let i = 0; i < 22; i++) { const g = i / 22 * Math.PI * 2 + .1, w = .062, r = 2400; S.flat(`M${cx},${cy} L${cx + r * Math.cos(g - w)},${cy + r * Math.sin(g - w)} L${cx + r * Math.cos(g + w)},${cy + r * Math.sin(g + w)}Z`, '#40558F', .6); }
+// guards who have seen nothing, asleep on his feet
+S.lw = 3.2; for (const [x, y, k, i] of v ? [[965, 1270, 1.72, 2]] : [[1835, 1170, 1.55, 2]]) S.at(x, y, k, () => A.guard(S, { mood: 'calm', blink: 1, skin: i % 2 ? C.skin : C.skinD, beard: i % 2 }));
+S.dot(cx, cy, 455 * z, '#F1C04F', { w: 1.6 }); S.dot(cx, cy, 380 * z, '#FFDF7A', { line: null });
+S.lw = 4.2; S.at(cx, v ? 1290 : 1120, 1, () => { const B = 3.0 * z; S.at(0, 0, B, () => A.pitara(S, { open: 1, sweets: 1, lidAt: [-118, -300, -.95] })); S.at(20 * z, -745 * z, 2.75 * z, () => { S.shape('M-128,160 C-110,140 -86,130 -30,116 L30,116 C86,130 110,140 128,160Z', '#E58A3C', { sh: 'M30,110 L160,130 L160,170 L70,170Z', shc: '#5a3b34' }); head(S, { ...A.SHIV, mood: 'happy' }); }); S.at(0, 0, B, () => A.pitara(S, { body: 1 })); });
+paper.draw(S, { paper: [44, 58, 104], vig: .34 });
+const word = (t, x, y, size, col, al = 'center', r = -.035) => { u.save(); u.translate(x, y); u.rotate(r); u.textAlign = al; u.lineJoin = 'round'; u.font = `700 ${size}px Kalam`; u.strokeStyle = '#0B1024'; u.lineWidth = size * .17; u.strokeText(t, 0, size * .035); u.fillStyle = col; u.fillText(t, 0, 0); u.restore(); };
+if (v) { word('क़ैदी', 540, 1480, 310, '#FFD23F'); word('ग़ायब!', 540, 1745, 290, '#FFF9EC'); }
+else { word('क़ैदी', 60, 490, 380, '#FFD23F', 'left'); word('ग़ायब!', 60, 850, 325, '#FFF9EC', 'left'); }
+window.READY = true;
+</script>
