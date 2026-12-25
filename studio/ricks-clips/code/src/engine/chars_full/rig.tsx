@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hail' | 'phone' | 'call' | 'type';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hail' | 'phone' | 'call' | 'type' | 'maang';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -213,6 +213,11 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   lookSide: (c) => { const p = idle(c), d = c.dir; p.turn = 0.4 * d; p.look = 0.9 * d; p.hd = -0.05 * d + 0.02 * Math.sin(c.t * 1.3); return p; },
+  maang: (c) => {   // SINDOOR: right fingertips at the hair parting (filling / wiping / touching the maang), head bowed a little
+    const p = idle(c), e = sm(c.lf / 9);
+    p.aR = blendArm(p.aR, [2.7, 2.25, 0], e); p.hR = 'point'; p.aL = blendArm(p.aL, armIK(-0.12, 0.2, 1), e);
+    p.hd = 0.05 * e + 0.012 * Math.sin(c.f * 0.2); p.lookY = 0.006; return p;
+  },
   think: (c) => {
     const p = idle(c), e = sm(c.lf / 8);
     p.aR = blendArm(p.aR, armIK(0.04, SK.NECK + SK.HC - SK.RY * 0.92, 1), e); p.aL = blendArm(p.aL, armIK(-0.13, 0.17, 1), e);
