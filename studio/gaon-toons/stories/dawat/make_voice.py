@@ -47,6 +47,9 @@ G = []
 for sp, n, pit in XS:
     for i, l in enumerate([l for l in L if l['sp'] == sp]): l.update(tempo=1.04, pit=pit or ([(1.0, 's'), (.97, 'p')] if i < 2 else [(1.24, 's'), (1.34, 'p')])); G.append(l)
 for l, c in zip(G, cut('X', [q['text'] for q in G])): l['src'] = c
+for i, j, t in (('G1', 'G2', 7.95), ('F3', 'F4', 10.75)):      # cuts that the automatic search put on the wrong side of a word
+    p, q = (next(l for l in L if l['id'] == k) for k in (i, j)); p['src'] = (*p['src'][:2], t); q['src'] = (q['src'][0], t, q['src'][2])
+ADJ = {'K21': .08}                                             # extra gap before a line, keeps later scenes in place
 ENDS = {'F8': 24.94}                                 # stop this line early (seconds in the take)
 def make(l):
     tk, a, b = l['src']; b = ENDS.get(l['id'], b)
@@ -77,6 +80,7 @@ for sc in scenes:
     for k, i in enumerate(idx):
         l = L[i]; g = next((float(d[1:]) for d in l['dir'] if re.fullmatch(r'g[\d.]+', d)), None); prev = L[i - 1]['sp'] if k else None
         t += .22 + (g or 0) if not k else (g if g is not None else .16 if prev == l['sp'] else .24)
+        t += ADJ.get(l['id'], 0)
         O.append(dict(id=l['id'], sp=l['sp'], sc=sc, t0=round(t, 3), t1=round(t + len(X[i]) / SR, 3), dir=l['dir'], m=mouths(X[i]), text=re.sub(r'\[.*?\]\s*', '', l['text']))); tr.append((t, X[i]))
         for d in l['dir']:
             if d[0] == '#': beats[d[1:]] = round(t, 3)
