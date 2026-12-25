@@ -1,0 +1,2 @@
+// node make.js <out.jpg>: puts the Hindi title strip on the painted picture (1920x1080)
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto('file://' + __dirname + '/title.html'); await p.evaluate(() => document.fonts.ready); console.log(await p.evaluate(() => JSON.stringify(document.querySelector('span').getBoundingClientRect()))); await p.screenshot({ path: process.argv[2], type: 'jpeg', quality: 92 }); await b.close(); })();
