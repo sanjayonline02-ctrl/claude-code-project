@@ -67,7 +67,7 @@ const MOUTH = {     // drawn at (40,-46)
 function mouth(c, m, mood, lip, x = 38, y = -45) {
   c.save(); c.translate(x, y);
   if (!m) { const k = mood === 'happy' ? 17 : mood === 'sad' ? -9 : mood === 'angry' ? -7 : 2; if (lip) { part(c, P(`M -18 0 C -8 -9 -2 -8 2 -5 C 7 -9 14 -7 21 0 C 12 ${8 + k * .5} -8 ${10 + k * .5} -18 0 Z`), lip, 0, { lw: 0 }); line(c, `M -20 ${-k * .3} Q 1 ${k} 22 ${-k * .3}`, 3); } else line(c, `M ${-20 - (k > 9 ? 6 : 0)} ${-k * .5} Q 1 ${k} ${22 + (k > 9 ? 6 : 0)} ${-k * .5}`, 4.5, '#7c2f26'); }
-  else { const p = P(MOUTH[m]); if (lip) { c.strokeStyle = lip; c.lineWidth = 9; c.lineJoin = 'round'; c.stroke(p); } c.fillStyle = '#6e1620'; c.fill(p); c.save(); c.clip(p); if (m !== 4) { c.fillStyle = '#fff'; c.fillRect(-32, -16, 64, m === 1 ? 9 : m === 5 ? 20 : 13); } c.fillStyle = '#e2626a'; c.beginPath(); c.ellipse(2, m === 3 ? 21 : 15, 17, 9, 0, 0, TAU); c.fill(); c.restore(); if (!lip) line(c, p, 3.4); }
+  else { const p = P(MOUTH[m]); if (lip) { c.strokeStyle = lip; c.lineWidth = 9; c.lineJoin = 'round'; c.stroke(p); } c.fillStyle = '#6e1620'; c.fill(p); c.save(); c.clip(p); if (m !== 4) { c.fillStyle = '#fff'; c.fillRect(-32, -16, 64, m === 1 ? 9 : m === 5 ? 20 : 13); } if (c.GAP && m !== 4) { c.fillStyle = '#4a0d14'; c.fillRect(1, -16, 13, m === 1 ? 9 : 14); } c.fillStyle = '#e2626a'; c.beginPath(); c.ellipse(2, m === 3 ? 21 : 15, 17, 9, 0, 0, TAU); c.fill(); c.restore(); if (!lip) line(c, p, 3.4); }
   c.restore();
 }
 function eyes(c, f, ch) {
@@ -112,8 +112,8 @@ function head(c, f, ch) {
   if (ch.earring) { c.fillStyle = '#ffcf33'; c.beginPath(); c.arc(-82, -86, 9, 0, TAU); c.fill(); line(c, 'M -73 -86 a 9 9 0 1 0 -18 0 a 9 9 0 1 0 18 0', 2.5); }
   if (ch.beard) part(c, P('M -64 -110 C -60 -50 -34 22 30 26 C 74 22 86 -44 88 -96 C 80 -74 70 -70 60 -72 C 40 -80 20 -78 6 -66 C -20 -62 -46 -78 -64 -110 Z'), ch.beard, ch.beard2, { dx: -6, dy: -8 });
   eyes(c, f, ch);
-  line(c, ch.kid ? 'M 46 -104 C 54 -98 54 -90 46 -88 C 42 -87 38 -89 36 -91' : ch.female ? 'M 44 -120 C 50 -108 56 -96 52 -90 C 48 -86 42 -86 38 -88' : 'M 40 -128 C 50 -112 62 -96 58 -86 C 53 -78 40 -78 32 -82', ch.female ? 3 : 3.6);
-  mouth(c, f.m || 0, f.mood === 'happy' || f.eye === 'smile' ? 'happy' : f.mood, ch.lip, 38, ch.mouthY || -43);
+  if (ch.nose) { part(c, P('M 40 -130 C 52 -114 74 -100 72 -86 C 70 -72 46 -74 34 -82'), ch.skin, 0, { lw: 0 }); line(c, 'M 40 -130 C 52 -114 74 -100 72 -86 C 70 -72 46 -74 34 -82', 3.8); } else line(c, ch.kid ? 'M 46 -104 C 54 -98 54 -90 46 -88 C 42 -87 38 -89 36 -91' : ch.female ? 'M 44 -120 C 50 -108 56 -96 52 -90 C 48 -86 42 -86 38 -88' : 'M 40 -128 C 50 -112 62 -96 58 -86 C 53 -78 40 -78 32 -82', ch.female ? 3 : 3.6);
+  c.GAP = f.gap; mouth(c, f.m || 0, f.mood === 'happy' || f.eye === 'smile' ? 'happy' : f.mood, ch.lip, 38, ch.mouthY || -43);
   const mu = ch.mus; if (mu === 'thin') { c.fillStyle = hc; c.fill(P('M 40 -72 C 22 -78 2 -68 -10 -54 C 6 -58 24 -58 40 -62 C 54 -58 66 -58 78 -56 C 70 -68 56 -78 40 -72 Z')); }
   if (mu === 'thick') part(c, P('M 40 -74 C 20 -84 -6 -70 -20 -44 C -2 -52 22 -50 40 -58 C 54 -50 70 -52 86 -46 C 78 -70 60 -84 40 -74 Z'), hc, h2, { dx: 0, dy: 6, lw: 3 });
   if (mu === 'curl') { part(c, P('M 40 -76 C 16 -90 -8 -66 -26 -58 C -44 -52 -54 -62 -48 -76 C -62 -70 -64 -48 -46 -40 C -22 -30 14 -50 40 -56 C 58 -50 74 -44 92 -52 C 108 -62 104 -82 94 -86 C 98 -74 92 -66 84 -68 C 68 -74 58 -86 40 -76 Z'), hc, h2, { dx: 0, dy: 7, lw: 3 }); }
@@ -123,7 +123,11 @@ function head(c, f, ch) {
   if (ch.bindi) { c.fillStyle = '#d8232a'; c.beginPath(); c.arc(40, -172, 7, 0, TAU); c.fill(); }
   if (ch.tilak) { c.fillStyle = '#d8232a'; c.fill(P('M 35 -206 L 47 -206 L 43 -168 L 39 -168 Z')); }
   if (ch.glass) { line(c, 'M -34 -138 a 34 31 0 1 0 68 0 a 34 31 0 1 0 -68 0 M 42 -139 a 25 29 0 1 0 50 0 a 25 29 0 1 0 -50 0 M 34 -142 Q 38 -148 42 -142 M -34 -142 L -70 -134', 7, INK); line(c, 'M -34 -138 a 34 31 0 1 0 68 0 a 34 31 0 1 0 -68 0 M 42 -139 a 25 29 0 1 0 50 0 a 25 29 0 1 0 -50 0 M 34 -142 Q 38 -148 42 -142 M -34 -142 L -70 -134', 3.4, '#e6b437'); }
+  if (ch.mask) { c.save(); c.globalCompositeOperation = 'source-over'; const m = P('M -74 -170 C -20 -182 50 -182 92 -168 L 90 -112 C 60 -98 48 -104 38 -118 C 20 -98 -30 -96 -72 -116 Z M -27 -136 a 29 21 0 1 0 58 0 a 29 21 0 1 0 -58 0 M 45 -138 a 21 20 0 1 0 42 0 a 21 20 0 1 0 -42 0'); c.fillStyle = '#17151c'; c.fill(m, 'evenodd'); c.restore(); }
+  if (ch.nath) { line(c, 'M 42 -88 a 12 13 0 1 0 12 -4', 3.6, '#e8b020'); }
   if (ch.hat) HATS[ch.hat](c, ch);
+  if (ch.sehra) for (let i = 0; i < 0; i++) ;
+  if (f.soot) { c.save(); c.globalAlpha *= .72; c.fillStyle = '#2b2522'; [[-26, -84, 24, 13, .3], [66, -70, 16, 10, -.4], [18, -196, 26, 9, .1], [10, -22, 20, 9, 0], [56, -112, 8, 14, .4]].forEach(([x, y, a, b, r]) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, TAU); c.fill(); c.beginPath(); c.ellipse(x + a, y + b * .6, a * .4, b * .4, r, 0, TAU); c.fill(); }); c.restore(); }
   if (f.tear) { const k = f.tear % 1; c.globalAlpha *= 1 - k * k; part(c, P(`M -4 ${-112 + k * 62} c -9 15 -5 22 1 22 c 7 0 9 -8 -1 -22 Z`), '#9fdcff', 0, { lw: 2.5 }); c.globalAlpha /= (1 - k * k) || 1; }
   c.restore();
 }
@@ -135,7 +139,7 @@ const HATS = {
     line(c, 'M -84 -262 C -30 -286 60 -262 102 -214 M -56 -294 C 4 -300 72 -278 100 -236 M -96 -196 C -40 -230 60 -226 104 -188', 2.8);
   },
   topi(c, ch) { part(c, P('M -90 -196 C -94 -234 -84 -276 -70 -290 C -20 -304 58 -302 84 -284 C 98 -262 100 -230 96 -200 C 60 -218 -40 -220 -90 -196 Z'), ch.hatC, ch.hatC2); line(c, 'M -88 -212 C -40 -234 60 -232 97 -214', 7, ch.hatB || '#d9a321'); line(c, 'M -70 -290 C -20 -276 50 -276 84 -284', 2.6); },
-  pallu(c, ch, back) { part(c, P('M -70 -104 C -92 -150 -98 -230 -40 -272 C 0 -296 62 -290 84 -256 C 60 -262 34 -252 20 -240 C -20 -222 -46 -186 -50 -130 C -54 -90 -70 -50 -84 -20 L -172 -4 C -178 -90 -150 -210 -100 -250 Z'), ch.hatC, ch.hatC2, { dx: 6, dy: -6 }); line(c, 'M 84 -256 C 60 -262 34 -252 20 -240 C -20 -222 -46 -186 -50 -130 C -54 -90 -70 -50 -84 -20', 8, ch.hatB || '#ffd23e'); },
+  pallu(c, ch, back) { part(c, P('M 84 -256 C 60 -262 34 -252 20 -240 C -20 -222 -46 -186 -50 -130 C -52 -90 -58 -50 -54 16 L -128 40 C -118 -60 -134 -186 -92 -244 C -48 -302 52 -304 84 -256 Z'), ch.hatC, ch.hatC2, { dx: 7, dy: -5 }); line(c, 'M 84 -256 C 60 -262 34 -252 20 -240 C -20 -222 -46 -186 -50 -130 C -52 -90 -58 -50 -54 16', 9, ch.hatB || '#ffd23e'); line(c, 'M -98 -150 C -90 -90 -96 -30 -92 24 M -74 -190 C -78 -120 -78 -40 -74 14', 2.4); },
   gamcha(c, ch) { part(c, P('M -94 -186 C -98 -222 -70 -254 6 -258 C 80 -256 102 -220 98 -186 C 60 -214 -40 -216 -94 -186 Z'), ch.hatC, ch.hatC2, { dy: -6 }); line(c, 'M -92 -206 C -40 -236 50 -234 97 -204', 3); },
 };
 // ---------- bodies
@@ -146,6 +150,7 @@ const TORSO = {
     line(c, 'M -84 -500 C -60 -480 -40 -478 -22 -482 M 80 -470 C 66 -458 50 -454 40 -456 M -70 -360 C -66 -390 -62 -410 -54 -430 M 62 -352 C 62 -384 58 -410 50 -436', 2.6);
     if (!back) { part(c, P('M -6 -704 L 34 -704 L 30 -586 L 10 -586 Z'), ch.top, ch.top2, { lw: 3 }); c.fillStyle = '#fff'; [-676, -646, -616].forEach(y => { c.beginPath(); c.arc(19, y, 4.6, 0, TAU); c.fill(); line(c, `M 23.6 ${y} a 4.6 4.6 0 1 0 -9.2 0 a 4.6 4.6 0 1 0 9.2 0`, 1.8); }); }
   },
+  patch(c, x, y, w, h, col, r = 0) { c.save(); c.translate(x, y); c.rotate(r); part(c, P(`M ${-w} ${-h} L ${w} ${-h + 4} L ${w - 3} ${h} L ${-w + 3} ${h - 3} Z`), col, 0, { lw: 3 }); c.setLineDash([7, 6]); line(c, `M ${-w + 7} ${-h + 7} L ${w - 7} ${-h + 10} L ${w - 9} ${h - 7} L ${-w + 9} ${h - 9} Z`, 2.2, '#fff6dd'); c.setLineDash([]); c.restore(); },
   scarf(c, ch) {      // gamcha round the neck
     const L = P('M -54 -722 C -72 -690 -76 -640 -74 -590 L -78 -474 L -30 -470 L -24 -590 C -24 -640 -16 -680 4 -700 C -10 -716 -30 -724 -54 -722 Z'), R = P('M 54 -722 C 74 -690 76 -640 72 -590 L 78 -512 L 38 -506 L 30 -590 C 32 -640 22 -680 4 -700 C 18 -716 36 -724 54 -722 Z');
     part(c, L, ch.scarf, ch.scarf2); checks(c, L, ch.scarfL); line(c, L, 4); part(c, R, ch.scarf, ch.scarf2); checks(c, R, ch.scarfL); line(c, R, 4);
@@ -161,14 +166,14 @@ const TORSO = {
     part(c, P('M 12 -574 h 26 v 26 l -13 12 l -13 -12 Z'), '#ffcf33', '#d89a14', { lw: 3, dx: -4 });
   },
   saree(c, ch, back) {
-    part(c, P('M -92 -440 C -104 -300 -122 -140 -128 -22 C -60 0 66 0 128 -22 C 120 -150 100 -310 88 -440 Z'), ch.sari, ch.sari2);      // skirt
+    if (!SIT) { part(c, P('M -92 -440 C -104 -300 -122 -140 -128 -22 C -60 0 66 0 128 -22 C 120 -150 100 -310 88 -440 Z'), ch.sari, ch.sari2);      // skirt
     line(c, 'M -128 -26 C -60 -4 66 -4 128 -26', 17, INK); line(c, 'M -127 -28 C -60 -6 66 -6 127 -28', 12, ch.border);
-    line(c, 'M 20 -430 C 16 -300 14 -150 10 -34 M 38 -430 C 40 -300 42 -150 44 -34 M 56 -426 C 64 -300 72 -160 78 -40 M -50 -400 C -66 -270 -74 -160 -80 -40', 2.6);
+    line(c, 'M 20 -430 C 16 -300 14 -150 10 -34 M 38 -430 C 40 -300 42 -150 44 -34 M 56 -426 C 64 -300 72 -160 78 -40 M -50 -400 C -66 -270 -74 -160 -80 -40', 2.6); }
     part(c, P('M -46 -716 C -76 -710 -92 -690 -90 -656 C -84 -600 -78 -560 -78 -520 L -92 -436 C -40 -420 40 -420 90 -436 L 72 -520 C 80 -570 88 -610 88 -656 C 86 -690 70 -710 46 -716 C 24 -694 -20 -694 -46 -716 Z'), ch.top, ch.top2);
     if (!back) { part(c, P('M -78 -530 C -40 -516 40 -516 74 -530 L 82 -486 C 40 -470 -40 -470 -84 -486 Z'), ch.skin, ch.skin2, { lw: 3 }); }
     part(c, P(back ? 'M -60 -716 C -90 -640 -100 -460 -84 -360 L 90 -420 C 70 -520 30 -640 6 -712 Z' : 'M -48 -718 C -84 -712 -98 -690 -96 -650 C -92 -600 -74 -540 -96 -430 C -30 -400 50 -410 92 -444 C 92 -470 84 -500 76 -520 C 40 -560 10 -640 0 -700 Z'), ch.sari, ch.sari2);
     line(c, back ? 'M 6 -712 C 30 -640 70 -520 90 -420' : 'M 0 -700 C 10 -640 40 -560 76 -520 C 84 -500 92 -470 92 -444', 14, INK); line(c, back ? 'M 6 -712 C 30 -640 70 -520 90 -420' : 'M 0 -700 C 10 -640 40 -560 76 -520 C 84 -500 92 -470 92 -444', 9, ch.border);
-    c.fillStyle = ch.border; [[-62, -650], [-40, -590], [-60, -520], [-20, -520], [10, -470], [-50, -454], [-92, -330], [-30, -320], [-100, -210], [-40, -190], [-104, -90], [-50, -80], [94, -200], [96, -100]].forEach(([x, y]) => { for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x + 6 * Math.cos(i * 1.257), y + 6 * Math.sin(i * 1.257), 3, 0, TAU); c.fill(); } });
+    c.fillStyle = ch.border; [[-62, -650], [-40, -590], [-60, -520], [-20, -520], [10, -470], [-50, -454], ...(SIT ? [] : [[-92, -330], [-30, -320], [-100, -210], [-40, -190], [-104, -90], [-50, -80], [94, -200], [96, -100]])].forEach(([x, y]) => { for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x + 6 * Math.cos(i * 1.257), y + 6 * Math.sin(i * 1.257), 3, 0, TAU); c.fill(); } });
     if (!back && ch.mangal) { line(c, 'M -30 -708 C -14 -650 14 -640 24 -640 C 36 -642 46 -664 46 -706', 5); c.fillStyle = '#ffcf33'; c.beginPath(); c.arc(22, -634, 9, 0, TAU); c.fill(); line(c, 'M 31 -634 a 9 9 0 1 0 -18 0 a 9 9 0 1 0 18 0', 2.4); }
   },
   shirt(c, ch, back) {
@@ -178,22 +183,27 @@ const TORSO = {
     line(c, 'M -84 -480 C -60 -462 -46 -460 -30 -464 M 80 -450 C 66 -440 54 -438 44 -440', 2.6);
   },
   frock(c, ch) {
+    if (SIT) { c.save(); c.beginPath(); c.rect(-300, -900, 600, 900 - 262); c.clip(); }
     part(c, P('M -46 -716 C -76 -710 -90 -690 -88 -656 L -80 -500 C -110 -420 -140 -320 -156 -230 C -70 -206 80 -206 160 -230 C 140 -330 110 -420 82 -500 L 88 -656 C 86 -690 70 -710 46 -716 C 24 -700 -24 -700 -46 -716 Z'), ch.top, ch.top2);
-    line(c, 'M -82 -502 C -40 -488 40 -488 84 -502', 18, INK); line(c, 'M -82 -502 C -40 -488 40 -488 84 -502', 12, ch.stripe || '#fff'); line(c, 'M -40 -480 C -56 -400 -70 -310 -78 -230 M 10 -484 L 6 -222 M 52 -480 C 66 -400 76 -310 84 -226', 2.6);
+    line(c, 'M -82 -502 C -40 -488 40 -488 84 -502', 18, INK); line(c, 'M -82 -502 C -40 -488 40 -488 84 -502', 12, ch.stripe || '#fff'); line(c, 'M -40 -480 C -56 -400 -70 -310 -78 -230 M 10 -484 L 6 -222 M 52 -480 C 66 -400 76 -310 84 -226', 2.6); if (SIT) c.restore();
   },
 };
 const NEUTRAL = { near: { a: -.08, b: .12, h: 'relax' }, far: { a: .1, b: .14, h: 'relax' }, legs: [{ a: -.07, k: .02 }, { a: .1, k: .02 }] };
 // pose: near/far arms, legs, bob, lean, face {mood,m,blink,gx,gy,tilt,eye,back,tear}
+let SIT = false;
 function character(c, ch, p = {}) {
   const f = p.face || {}, back = f.back, near = p.near || NEUTRAL.near, far = p.far || NEUTRAL.far, legs = p.legs || NEUTRAL.legs, sx = ch.shX || 80, sy = -668;
-  c.save(); c.translate(0, (p.bob || 0));
-  if (ch.body !== 'saree') { const hy = -352, hx = ch.hipX || 40; if (ch.body === 'frock') { c.save(); } leg(c, [hx, hy], legs[1], ch, true); leg(c, [-hx, hy], legs[0], ch); if (ch.body === 'frock') c.restore(); }
+  c.save(); c.translate(0, (p.bob || 0) + (p.sit ? 268 : 0)); SIT = !!p.sit;
+  if (p.sit) { const lp = ch.lap || (ch.body === 'saree' ? ch.sari : ch.body === 'frock' ? ch.top : ch.bot), l2 = ch.body === 'saree' ? ch.sari2 : ch.body === 'frock' ? ch.top2 : ch.bot2; p.lapDraw = () => { const k = ch.body === 'seth' ? 1.2 : 1; c.save(); c.translate(0, -268); c.scale(k, 1); part(c, P('M -186 -34 C -200 -92 -110 -128 0 -118 C 110 -128 200 -92 186 -34 C 180 4 120 8 40 0 L -40 0 C -120 8 -180 4 -186 -34 Z'), lp, l2); line(c, 'M -150 -84 C -80 -64 -20 -40 40 -4 M 150 -84 C 110 -70 60 -52 22 -28', 3); if (ch.border) { line(c, 'M -178 -14 C -110 10 110 10 178 -14', 12); line(c, 'M -178 -14 C -110 10 110 10 178 -14', 7, ch.border); } c.restore(); }; }
+  else if (ch.body !== 'saree') { const hy = -352, hx = ch.hipX || 40; if (ch.body === 'frock') { c.save(); } leg(c, [hx, hy], legs[1], ch, true); leg(c, [-hx, hy], legs[0], ch); if (ch.body === 'frock') c.restore(); }
   else { part(c, P('M 20 -26 L 84 -26 C 96 -10 92 2 80 3 L 24 3 Z'), ch.skin, ch.skin2, { lw: 3.5 }); part(c, P('M -70 -26 L -8 -26 C 6 -10 4 2 -8 3 L -66 3 Z'), ch.skin, ch.skin2, { lw: 3.5 }); }
   c.save(); c.translate(0, -352); c.rotate(p.lean || 0); c.translate(0, 352);
   if (!p.farFront) arm(c, [sx, sy], far, ch, 'far');
   const nk = P('M -30 -742 L -34 -700 C -20 -676 34 -676 44 -700 L 40 -742 Z'); part(c, nk, ch.skin2, 0, { lw: 4 });
   TORSO[ch.body](c, ch, back); if (ch.body !== 'seth' && !back) { part(c, P('M -28 -722 L -30 -708 C -14 -684 28 -684 40 -708 L 38 -722 Z'), ch.skin, ch.skin2, { lw: 0 }); line(c, 'M -30 -708 C -14 -684 28 -684 40 -708', 3.4); }
   if (ch.scarf && !back) TORSO.scarf(c, ch);
+  if (ch.extra && !back) ch.extra(c, p);
+  if (p.sit) p.lapDraw();
   if (p.farFront) arm(c, [sx, sy], far, ch, 'far');
   if (p.mid) p.mid(c);
   c.save(); c.translate(4 + (f.hx || 0), -722 + (f.hy || 0)); head(c, f, ch); c.restore();
