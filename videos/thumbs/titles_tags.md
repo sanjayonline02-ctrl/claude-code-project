@@ -129,9 +129,29 @@ Aap raat ki aakhri local mein akele safar karoge? Comment karo 👇
 **YouTube tags:**
 horror story in hindi, hindi horror story, local train horror story, aakhri local train, mumbai local horror, train horror story hindi, last train horror story, akhbaar wala bhoot, bhoot ki kahani, darawni kahani, scary story hindi, ghost story hindi, raat 12 baje ki kahani, horror animation hindi, animated horror story, horror shorts hindi
 
+## 7. Sindoor wala gaon (horror)
+**Video:** videos/sindoor/sindoor_final.mp4
+**Thumbnail:** thumb_7_sindoor.jpg
+
+**Title options:**
+1. Is gaon mein koi suhaagan sindoor nahi lagaati… 😨
+2. Sindoor mat lagaana, wo aa jaayegi! 👻
+3. Aaine mein Kavya ke peechhe khadi thi ek dulhan 😱
+
+**Description:**
+Kesharpur gaon mein koi bhi suhaagan sindoor nahi lagaati. Aur jo lagaati hai, wo agli subah nahi milti. Nayi bahu Kavya ne saas ki baat par hans kar usi raat apni maang laal sindoor se bhar li. Theek 12 baje aangan se payal ki aawaz aayi, darwaaze par teen baar dastak hui… "Didi, thoda sindoor mujhe bhi de do." Aaine mein dekha to uske theek peechhe laal joda pehne ek dulhan khadi thi, jiski khaali maang se khoon tapak raha tha. Agli subah Kavya ki maang phir se bhari thi. Par wo sindoor nahi tha.
+(Ye ek kalpanik horror kahani hai. Kesharpur ek kalpanik gaon hai.)
+Kya aap Kesharpur jaane ki himmat karoge? Comment karo 👇
+
+**Hashtags:**
+#HorrorStory #HindiHorrorStory #SindoorWalaGaon #BhootKiKahani #ChudailKiKahani #DarawniKahani #GhostStory #AnimatedStory #HorrorShorts #Shorts #Reels #India
+
+**YouTube tags:**
+horror story in hindi, hindi horror story, sindoor wala gaon, sindoor horror story, gaon ki bhootiya kahani, dulhan ka bhoot, chudail ki kahani, bhoot ki kahani, darawni kahani, scary story hindi, ghost story hindi, raat 12 baje ki kahani, village horror story hindi, horror animation hindi, animated horror story, horror shorts hindi
+
 ---
 
 ### Upload tips
 - Thumbnail size 1080x1920 (vertical) hai. YouTube Shorts aur Instagram Reels dono ke cover ke liye sahi hai.
-- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV / Aakhri local) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
+- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV / Aakhri local / Sindoor) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
 - Description ki aakhri line ek sawaal hai, taaki log comment karein.

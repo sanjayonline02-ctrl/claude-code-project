@@ -64,3 +64,6 @@ make('raw_08_cctv_1905.png', 'thumb_5_cctv.jpg',
 make('raw_09_train_1890.png', 'thumb_6_train.jpg',
      [('RAAT 12:40', YEL, 170, None)],
      [('AKHBAAR MEIN', WHT, 110, None), ('MERI HI MAUT!', WHT, 130, RED)], yb=1250, yt=130)
+make('raw_10_sindoor_1065.png', 'thumb_7_sindoor.jpg',
+     [('SINDOOR', YEL, 190, None), ('MAT LAGAANA!', WHT, 120, None)],
+     [('WO AA', WHT, 120, None), ('JAAYEGI...', WHT, 140, RED)], yb=1260, yt=110)
