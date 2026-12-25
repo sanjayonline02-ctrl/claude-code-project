@@ -1,0 +1,11 @@
+Shivaji Maharaj: the escape from Agra - a 66-second film
+
+Picture   Drawn entirely in code. No photographs, no generated images. Faces, clothes, rooms and horses are imagined, not likenesses.
+Style     A mix of three styles from Lemo-Opuscar by Lemomo (LemoLab): Tablet Sketch Explainer, Live Countdown Split-screen, 3D Map Explainer
+Map       Terrain Tiles (Mapzen/Tilezen, on AWS Open Data); SRTM/GMTED2010 data courtesy of the U.S. Geological Survey; ETOPO1 from NOAA
+          Drawn with three.js, MIT (engine/)
+Voice     ElevenLabs, one take, in the user's own voice (voice/voice.mp3)
+Music     Generated with ElevenLabs for this film, edited to the picture in mix.py (audio/score.mp3)
+Sound     Effects generated with ElevenLabs, placed and mixed in mix.py (audio/)
+Type      Caveat, Kalam, Barlow Condensed, IBM Plex Mono: SIL Open Font License 1.1 (fonts/)
+Facts     See FACTS.md

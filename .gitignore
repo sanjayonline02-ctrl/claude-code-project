@@ -49,3 +49,11 @@ studio/ricks-clips/code/out/
 /videos/lakshmibai/out/
 /videos/lakshmibai/**/__pycache__/
 /videos/lakshmibai/*.mp4
+
+# shivaji (sketch + split-screen + map): sources
+!/videos/shivaji/**
+/videos/shivaji/out/
+/videos/shivaji/**/__pycache__/
+/videos/shivaji/*.mp4
+/videos/shivaji/voice/voice_raw.mp3
+/videos/shivaji/audio/music.mp3
