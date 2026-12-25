@@ -13,3 +13,16 @@ Build (from this folder):
     node engine/render.js out/kulfi sheet 1,5,20 out/look.jpg     # quick look at any seconds
     node engine/render.js out/kulfi 0 1802 4          # all frames (about 45 s)
     ffmpeg -framerate 30 -i out/kulfi/f/%05d.jpg -i out/kulfi/mix.wav -c:v libx264 -preset veryfast -crf 20 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:a aac -b:a 192k -movflags +faststart -shortest out/kulfi/video.mp4
+
+Long story (`stories/dawat`, "Kanjoos Seth ki Dawat", 15:10, 205 lines, 47 scenes), driven by the script instead of hand-set keyframes:
+
+    # words per take first: engine/asr.py, then engine/asr_fill.py (fills spans whisper skips)
+    python3 stories/dawat/make_voice.py out/dawat      # the cut list, ADJ and ENDS inside fix cuts that fall on the wrong word
+    python3 engine/check_voice.py out/dawat 0 1        # reads every line back and compares it with the script
+    python3 stories/dawat/make_audio.py out/dawat
+    engine/film.sh dawat out/dawat                     # one-minute chunks -> out/dawat/seg/NN.mp4 (about 1 min each); add two numbers to redo some
+    node engine/thumb.js dawat out/dawat               # thumb_A.jpg, thumb_B.jpg
+    # join seg/*.mp4 with ffmpeg concat + mix.wav; keep the file under 400 MB for sending in chat (crf 22)
+
+- `script.txt` is the script plus directions (pose | camera), `engine/director.js` turns it into acting, cameras and inserts
+- `youtube.txt` title, description and tags
