@@ -28,3 +28,6 @@ studio/ricks-clips/code/out/
 *.log
 /build/
 /videos/*/build/
+
+# gaon-toons build output
+/studio/gaon-toons/out/

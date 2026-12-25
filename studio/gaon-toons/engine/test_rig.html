@@ -1,0 +1,9 @@
+<canvas id=c width=1920 height=1080></canvas><script src="rig.js"></script><script src="../stories/kulfi/cast.js"></script><script>
+const c = document.getElementById('c').getContext('2d'); c.fillStyle = '#e9d6ae'; c.fillRect(0, 0, 1920, 1080);
+const put = (n, x, y, s, p, fl) => { c.save(); c.translate(x, y); c.scale(fl ? -s : s, s); character(c, CAST[n], p); c.restore(); };
+put('gopal', 170, 1050, .98, { face: { mood: 'happy', m: 3 }, far: { a: .75, b: .9, h: 'palm' } });
+put('radha', 520, 1050, .95, { face: { mood: 'happy', m: 2 }, near: { a: .5, b: 1.75, h: 'point' } });
+put('seth', 960, 1050, .98, { face: { mood: 'angry', m: 3 }, far: { a: 1.1, b: .35, h: 'point' } });
+put('gopal', 1330, 520, .48, { legs: walkLegs(1.2), face: { mood: 'sad', m: 0 } }); put('gopal', 1530, 520, .48, { legs: walkLegs(2.6), face: { mood: 'shock', m: 4 } }); put('seth', 1760, 520, .48, { face: { mood: 'shock', m: 4 } }, 1);
+put('boy', 1270, 1050, .32, { face: { mood: 'happy', eye: 'smile' } }); put('girl', 1390, 1050, .32, { face: { mood: 'happy', m: 2 } }); put('chacha', 1500, 1050, .46, {}); put('chachi', 1630, 1050, .45, {}); put('yuva', 1740, 1050, .46, { face: { back: 1 } }); put('ramu', 1860, 1050, .46, { face: { mood: 'calm' } });
+</script>

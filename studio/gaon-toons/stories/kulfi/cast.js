@@ -1,0 +1,14 @@
+// Cast of "Gopal kulfi wala" (all original designs)
+const SK = { skin: '#d79a6c', skin2: '#bd7d52' }, SKL = { skin: '#edbd95', skin2: '#d79c74' }, SKD = { skin: '#b87750', skin2: '#9c5f3c' };
+const CAST = {
+  gopal: { ...SK, body: 'kurta', top: '#f5b52b', top2: '#dd9414', sleeve: .62, cuff: '#c97f0c', bot: '#fbf8f0', bot2: '#d9d4c8', botL: '#8d877b', scarf: '#d92f36', scarf2: '#b01f2a', scarfL: '#ffe9e2', hair: 'man', hat: 'pagdi', hatC: '#ef6a1f', hatC2: '#c94d0f', mus: 'thin', cheek: '#e0653f' },
+  radha: { ...SKL, body: 'saree', female: 1, top: '#1f7fb8', top2: '#15618f', sleeve: .6, cuff: '#ffd23e', sari: '#e83f7a', sari2: '#c42860', border: '#ffd23e', hair: 'lady', bindi: 1, sindoor: 1, earring: 1, lip: '#d3283f', bangles: 1, mangal: 1, armR: .84, shX: 74, cheek: '#ee6a6a', browW: 6 },
+  seth: { ...SKL, skin: '#e8b083', skin2: '#cf9164', body: 'seth', top: '#fff6e2', top2: '#e3d3b2', vest: '#7d1f4b', vest2: '#5f1237', sleeve: 1.72, sleeveC: '#fff6e2', sleeveC2: '#e3d3b2', cuff: '#d9a321', bot: '#fdfdfb', bot2: '#d8d6d0', botL: '#8d877b', shoe: '#5b2c17', shoe2: '#421d0d', hair: 'side', hairC: '#4a4443', hairC2: '#6b6463', hairL: '#8c8583', browC: '#37302f', browW: 11, mus: 'curl', glass: 1, tilak: 1, hat: 'topi', hatC: '#23212b', hatC2: '#100f16', watch: 1, armR: 1.14, shX: 110, hipX: 52, legR: [66, 50, 38], headS: 1.08, wrinkle: 1,
+    face: 'M -76 -170 C -84 -112 -80 -62 -54 -30 C -30 -4 10 6 42 2 C 72 -2 88 -36 92 -80 C 95 -112 94 -156 88 -192 C 78 -238 -60 -240 -76 -170 Z' },
+  ramu: { ...SKD, body: 'shirt', top: '#2fa3a0', top2: '#1f8280', sleeve: .7, bot: '#5b4a8a', bot2: '#443569', legBare: .97, hair: 'man', mus: 'thin' },
+  chacha: { ...SK, body: 'kurta', top: '#f3efe6', top2: '#d3ccbd', sleeve: 1.6, bot: '#ffffff', bot2: '#d5d2ca', botL: '#8d877b', hair: 'old', hairC: '#eeeae2', hairC2: '#cfc8bd', beard: '#f4f1ea', beard2: '#cfc8bd', mus: 'white', hat: 'pagdi', hatC: '#e8473f', hatC2: '#bd2c27', browC: '#d9d3c7', wrinkle: 1 },
+  chachi: { ...SKL, body: 'saree', female: 1, top: '#f08a24', top2: '#cf6d10', sleeve: .6, sari: '#25935a', sari2: '#187043', border: '#ffb52e', hair: 'lady', bindi: 1, sindoor: 1, earring: 1, lip: '#c0303f', bangles: 1, armR: .84, shX: 74, browW: 6 },
+  yuva: { ...SK, body: 'shirt', top: '#4d8ee8', top2: '#3270c4', sleeve: .7, bot: '#6d5a48', bot2: '#524232', legBare: .97, hair: 'side' },
+  boy: { kid: 1, ...SK, body: 'shirt', top: '#ffffff', top2: '#dcdcdc', stripe: '#e8483c', sleeve: .6, bot: '#2f62b5', bot2: '#234b8e', legBare: .3, hair: 'boy', headS: 1.5, eyeS: 1.18, cheek: '#ea6a55', armR: .9, browW: 6 },
+  girl: { kid: 1, ...SKL, body: 'frock', top: '#8b52d6', top2: '#6d3ab3', stripe: '#ffd23e', sleeve: .45, bot: '#edbd95', bot2: '#d79c74', legBare: .2, legR: [26, 25, 24], hair: 'lady', pigtail: 1, headS: 1.5, eyeS: 1.18, cheek: '#f07a78', armR: .8, lip: '#d8566a', browW: 5 },
+};
