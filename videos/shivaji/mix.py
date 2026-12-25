@@ -4,8 +4,8 @@ M = Mix(os.path.dirname(os.path.abspath(__file__))); H = M.H; A = {k: v[0] for k
 M.voice('voice/voice.mp3')
 # score: 1 = night, court, prison, baskets · 2 = whispering strings, chase and the big hit on the coronation · 3 = the last chord on the title
 S = 'audio/score.mp3'
-M.music(S, [(0, 0), (9, 0), (13, -1), (15.9, 0), (17.2, 1.5), (19, 0), (22.3, 0), (22.7, -5), (25, -4), (25.5, 0), (31, 0), (33.2, -3), (33.75, -40), (34, -90)], cuts=[(15.95, H['roar']), (H['bars'] + .05, H['bars'] + .5)])
-at = 35.4; M.music(S, [(at, -30), (at + .4, 3), (43, 4), (45.4, 1), (46, 0), (52, -1), (57, 0), (58, -1), (60.2, -8), (60.45, -90)], start=at, src=55.9, repeat=(74.98, 1.152), cuts=[(H['alarm'] - .25, H['alarm'])])
+M.music(S, [(0, 0), (9, -1), (13, -2), (15.9, 0), (17.2, 1.5), (19, -1.5), (22.3, -1.5), (22.7, -6), (25, -5), (25.5, -2.5), (31, -2.5), (33.2, -4), (33.75, -40), (34, -90)], cuts=[(15.95, H['roar']), (H['bars'] + .05, H['bars'] + .5)])
+at = 35.4; M.music(S, [(at, -30), (at + .4, 3), (43, 4), (45.4, 1), (46, 0), (52, -1), (55.2, -1.5), (56.6, 0), (57, 0), (58, -1), (60.2, -8), (60.45, -90)], start=at, src=55.9, repeat=(74.98, 1.152), cuts=[(H['alarm'] - .25, H['alarm'])])
 M.music(S, [(0, -90), (61.7, -90), (61.9, -14), (62.8, -3), (62.95, 0), (66.5, 0)], start=H['title'] - 1.2, src=76.02 - 1.2)
 # 1 night, 2 gone
 M.bed('torch', 0, 2.5, -13); M.fx('guards', .15, -5, .1, b=2.6); M.low('cannon', .03, -9); M.whoosh(A['gone'] + .05, -14); M.fx('draw', H['pull'] + .05, -13); M.whoosh(H['pull'] + .1, -11, k=.8); M.low('cannon', H['gone'], -4); M.fx('door', H['gone'], -9)
@@ -20,7 +20,7 @@ M.fx('door', H['bars'], -1); M.low('door', H['bars'], -4)
 # 8 sick, 9 baskets, 10 check, 11 yawn
 M.whoosh(A['sick'] + .05, -16); M.pencil(22.4, 24.2, -19); M.whoosh(A['carry'] + .05, -14)
 for t, p in ((25.5, -.4), (26.9, .1), (28., .4)): M.fx('basket', t, -7, p, b=2.6)
-M.whoosh(A['check'] + .05, -14); M.fx('basket', H['open'] - .15, -4, b=1.8); M.fx('stamp', H['open'] + .1, -14, a=.33, b=.7, cut=500); M.whoosh(A['yawn'] + .05, -14); M.fx('yawn', H['yawn'] - .35, -5, -.1); M.fx('basket', 31.5, -11, .4, b=2.)
+M.whoosh(A['check'] + .05, -14); M.fx('basket', H['open'] - .15, -4, b=1.8); M.fx('stamp', H['open'] + .1, -14, a=.33, b=.7, cut=500); M.whoosh(A['yawn'] + .05, -14); M.fx('yawn', H['yawn'] - .4, -10, -.1); M.fx('basket', 31.5, -11, .4, b=2.)
 # 12 dusk, 13 in the baskets: almost nothing but breath and heart
 M.bed('torch', A['dusk'], E['dusk'], -14); M.fx('basket', 34.0, -8, -.2, b=2.2, k=1.15); M.fx('heart', A['inside'] + .15, -3, b=3.6, k=1, fo=.4); M.low('heart', A['inside'] + .15, -7, 1); M.fx('basket', 36.3, -12, .2, b=2.5, k=1.3)
 for t in (H['seen1'], H['seen2']): M.low('stamp', t, -8); M.fx('bell', t, -22)
