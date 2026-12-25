@@ -22,6 +22,8 @@ Long story (`stories/dawat`, "Kanjoos Seth ki Dawat", 15:10, 205 lines, 47 scene
     python3 stories/dawat/make_audio.py out/dawat
     engine/film.sh dawat out/dawat                     # one-minute chunks -> out/dawat/seg/NN.mp4 (about 1 min each); add two numbers to redo some
     node engine/thumb.js dawat out/dawat               # thumb_A.jpg, thumb_B.jpg
+
+"Mochi ka Sone ka Joota" (`stories/mochi`, 10:11, 116 lines, 32 scenes) works the same way with a separate ElevenLabs voice per character (`voice/*.mp3`) and ElevenLabs effects (`sfx/*.mp3`). In its script `p<sec>` adds silence after a line and `~Hx1` is a line added later (take `Hx.mp3`). The painted thumbnail is in `thumb_painted/`.
     # join seg/*.mp4 with ffmpeg concat + mix.wav; keep the file under 400 MB for sending in chat (crf 22)
 
 - `script.txt` is the script plus directions (pose | camera), `engine/director.js` turns it into acting, cameras and inserts

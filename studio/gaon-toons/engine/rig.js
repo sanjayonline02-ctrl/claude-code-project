@@ -42,6 +42,7 @@ function arm(c, S, A, ch, side) {      // A = {a: raise, b: bend, h: hand, r: ha
   c.save(); c.translate(W[0], W[1]); c.rotate(-w + (A.r || 0)); c.scale(th * 1.04, th * 1.04); hand(c, A.h || 'relax', ch.skin, ch.skin2, A.hold); c.restore();
   if (ch.bangles) for (let i = 0; i < 4; i++) { const k = .74 + i * .05, x = lerp(E[0], W[0], k), y = lerp(E[1], W[1], k), nx = Math.cos(w), ny = -Math.sin(w); line(c, `M ${x - nx * 19} ${y - ny * 19} L ${x + nx * 19} ${y + ny * 19}`, 8); line(c, `M ${x - nx * 18} ${y - ny * 18} L ${x + nx * 18} ${y + ny * 18}`, 5, i % 2 ? '#ffd23e' : '#e23a5a'); }
   if (ch.watch && side === 'far') { const x = lerp(E[0], W[0], .86), y = lerp(E[1], W[1], .86), nx = Math.cos(w), ny = -Math.sin(w); line(c, `M ${x - nx * 18} ${y - ny * 18} L ${x + nx * 18} ${y + ny * 18}`, 13); line(c, `M ${x - nx * 17} ${y - ny * 17} L ${x + nx * 17} ${y + ny * 17}`, 8, '#f2b824'); }
+  if (ch.ribbon && side === 'far') { const x = lerp(E[0], W[0], .84), y = lerp(E[1], W[1], .84), nx = Math.cos(w), ny = -Math.sin(w); line(c, `M ${x - nx * 19} ${y - ny * 19} L ${x + nx * 19} ${y + ny * 19}`, 18); line(c, `M ${x - nx * 18} ${y - ny * 18} L ${x + nx * 18} ${y + ny * 18}`, 12, ch.ribbon); c.save(); c.translate(x - nx * 16, y - ny * 16); part(c, P('M 0 0 C -30 -26 -44 -12 -34 0 C -44 14 -28 26 0 0 M 0 0 L -30 40 L -14 44 L 4 4'), ch.ribbon, 0, { lw: 4 }); c.restore(); }
   const sl = ch.sleeve; if (sl > 0) {
     let pts, rad; if (sl <= 1) { const M = [lerp(S[0], E[0], sl), lerp(S[1], E[1], sl)]; pts = [S, M]; rad = [36 * th, 33 * th]; } else { const k = sl - 1, M = [lerp(E[0], W[0], k), lerp(E[1], W[1], k)]; pts = [S, E, M]; rad = [36 * th, 32 * th, 26 * th]; }
     limb(c, pts, rad, ch.sleeveC || ch.top, ch.sleeveC2 || ch.top2);
@@ -54,7 +55,7 @@ function leg(c, H, L, ch, far) {      // L = {a: thigh, k: knee bend back, f: fo
   const K = [H[0] + T * Math.sin(a), H[1] + T * Math.cos(a)], F = [K[0] + S * Math.sin(w), K[1] + S * Math.cos(w)], bare = ch.legBare ?? .82;
   c.save(); c.translate(F[0], F[1]); c.rotate(-w * .5 + (L.f || 0));      // foot
   if (ch.shoe) part(c, P('M -22 -10 C -28 6 -30 20 -24 27 L 52 27 C 60 20 50 6 30 2 C 16 -2 16 -8 18 -14 Z'), ch.shoe, ch.shoe2, { lw: 4 });
-  else { part(c, P('M -17 -10 C -26 6 -28 18 -20 23 L 50 23 C 58 15 46 6 28 2 C 16 -2 15 -8 16 -14 Z'), ch.skin, ch.skin2, { lw: 4 }); part(c, P('M -25 19 L 55 19 C 60 24 58 29 52 29 L -20 29 C -27 28 -28 23 -25 19 Z'), ch.sandal || '#6b3a1e', 0, { lw: 3 }); line(c, 'M 14 20 C 16 8 26 4 38 8', 8, INK); line(c, 'M 14 20 C 16 8 26 4 38 8', 4.5, ch.sandal || '#6b3a1e'); }
+  else { part(c, P('M -17 -10 C -26 6 -28 18 -20 23 L 50 23 C 58 15 46 6 28 2 C 16 -2 15 -8 16 -14 Z'), ch.skin, ch.skin2, { lw: 4 }); if (ch.bare) line(c, 'M 30 10 L 34 18 M 39 10 L 43 18 M 21 8 L 25 16', 2.6, ch.skin2); else { part(c, P('M -25 19 L 55 19 C 60 24 58 29 52 29 L -20 29 C -27 28 -28 23 -25 19 Z'), ch.sandal || '#6b3a1e', 0, { lw: 3 }); line(c, 'M 14 20 C 16 8 26 4 38 8', 8, INK); line(c, 'M 14 20 C 16 8 26 4 38 8', 4.5, ch.sandal || '#6b3a1e'); } }
   c.restore();
   const M = [lerp(K[0], F[0], bare), lerp(K[1], F[1], bare)];
   limb(c, [K, F], [24, 17], ch.skin, ch.skin2); const r = ch.legR || [58, 46, 36];
@@ -103,7 +104,7 @@ function head(c, f, ch) {
   }
   const hc = ch.hairC || '#1c1210', h2 = ch.hairC2 || '#372720';
   if (ch.female) { part(c, P('M -150 -118 a 44 46 0 1 0 88 -6 a 44 46 0 1 0 -88 6 Z'), hc, h2, { dx: 7, dy: 7 }); line(c, 'M -140 -136 C -122 -122 -104 -108 -76 -110', 2.5, '#5a4238'); }
-  if (ch.pigtail) { part(c, P('M -78 -176 C -150 -200 -170 -120 -140 -66 C -128 -84 -120 -86 -108 -84 C -116 -120 -104 -140 -74 -146 Z'), hc, h2, { dx: 7, dy: 6 }); part(c, P('M -92 -178 l -20 -16 l 2 30 l -14 14 l 32 -4 Z'), '#ff4f7b', 0, { lw: 3 }); }
+  if (ch.pigtail) { part(c, P('M -78 -176 C -150 -200 -170 -120 -140 -66 C -128 -84 -120 -86 -108 -84 C -116 -120 -104 -140 -74 -146 Z'), hc, h2, { dx: 7, dy: 6 }); if (ch.pigtail !== 2) part(c, P('M -92 -178 l -20 -16 l 2 30 l -14 14 l 32 -4 Z'), '#ff4f7b', 0, { lw: 3 }); }
   const face = P(ch.face || 'M -72 -170 C -76 -112 -66 -66 -44 -40 C -24 -18 8 -8 36 -10 C 60 -13 78 -42 85 -84 C 90 -112 92 -156 86 -192 C 76 -238 -58 -240 -72 -170 Z');
   part(c, face, sk, s2, { dx: 9, dy: -4 });
   if (ch.cheek) { c.globalAlpha *= .35; c.fillStyle = ch.cheek; c.beginPath(); c.ellipse(-22, -86, 20, 13, 0, 0, TAU); c.ellipse(76, -88, 9, 11, 0, 0, TAU); c.fill(); c.globalAlpha /= .35; }
