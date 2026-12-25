@@ -1,0 +1,6 @@
+// node thumb.js <story> <out_dir>  -> thumb_A.jpg, thumb_B.jpg (1920x1080)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const S = path.join(__dirname, '../stories', process.argv[2]), out = process.argv[3];
+(async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage(); p.on('pageerror', e => { console.log('ERR', e.message); process.exitCode = 1; }); await p.goto('file://' + path.join(__dirname, 'render.html')); await p.addScriptTag({ path: path.join(S, 'thumb.js') });
+  const im = Object.fromEntries(fs.readdirSync(S + '/bg').map(f => [f.replace('.jpg', ''), 'data:image/jpeg;base64,' + fs.readFileSync(S + '/bg/' + f).toString('base64')]));
+  const r = await p.evaluate(async im => { TL = { lines: [] }; for (const k in im) { const i = new Image(); i.src = im[k]; await i.decode(); BG[k] = i; } await document.fonts.load('800 40px Baloo', 'क'); await document.fonts.load('800 40px Baloo', '1'); const o = {}; for (const k in THUMBS) { const v = document.createElement('canvas'); v.width = W; v.height = H; THUMBS[k](v.getContext('2d')); o[k] = v.toDataURL('image/jpeg', .93); } return o; }, im);
+  for (const k in r) fs.writeFileSync(path.join(out, `thumb_${k}.jpg`), Buffer.from(r[k].split(',')[1], 'base64')); await b.close(); })();
