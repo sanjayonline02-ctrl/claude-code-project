@@ -35,3 +35,6 @@ studio/ricks-clips/code/out/
 *.log
 /build/
 /videos/*/build/
+!/videos/pyramid_short/**/*.js
+!/videos/pyramid_short/**/*.cjs
+!/videos/pyramid_short/**/*.html
