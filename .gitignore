@@ -57,3 +57,17 @@ studio/ricks-clips/code/out/
 /videos/shivaji/*.mp4
 /videos/shivaji/voice/voice_raw.mp3
 /videos/shivaji/audio/music.mp3
+
+# sanjeevani (sketch + split-screen + map, seven voices): sources
+!/videos/sanjeevani/**
+/videos/sanjeevani/out/
+/videos/sanjeevani/**/__pycache__/
+/videos/sanjeevani/*.mp4
+# each actor's raw take (voice.mp3 is the joined track)
+/videos/sanjeevani/voice/hanuman.mp3
+/videos/sanjeevani/voice/narrator.mp3
+/videos/sanjeevani/voice/ram.mp3
+/videos/sanjeevani/voice/sushen.mp3
+/videos/sanjeevani/voice/lakshman.mp3
+/videos/sanjeevani/voice/meghnad.mp3
+/videos/sanjeevani/voice/kalnemi.mp3
