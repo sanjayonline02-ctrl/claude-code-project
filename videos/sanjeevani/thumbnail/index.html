@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Thumbnail</title><style>@font-face{font-family:Kalam;src:url(../fonts/Kalam-Bold.ttf);font-weight:700}body{margin:0;background:#000}canvas{position:absolute;left:0;top:0}</style><canvas id="gl"></canvas><canvas id="ui"></canvas>
+<script type="module">
+// Thumbnail of the film: ?m=v (1080x1920, Shorts) or ?m=h (1920x1080, saved at 1280x720)
+import { Pen, Paper, C } from '../pen.js'; import * as A from '../cast.js';
+const v = new URLSearchParams(location.search).get('m') != 'h', W = v ? 1080 : 1920, H = v ? 1920 : 1080, $ = i => document.getElementById(i);
+await document.fonts.load('700 40px Kalam', 'पूरा पहाड़!');
+const S = new Pen(W, H, 1), paper = new Paper($('gl'), W, H, 1), ui = $('ui'); ui.width = W; ui.height = H; const u = ui.getContext('2d');
+S.begin(1); S.cam(0, 0, 1, 0, 0, 0);
+const P = v ? { x: 375, y: 2520, s: 3.25, m: 1.1, r: [2.93, .06, 1.04] } : { x: 1180, y: 2100, s: 2.9, m: .77, r: [2.93, .06, 1] }, hx = P.x + P.s * (71 + 159 * P.r[2] * .19), hy = P.y - P.s * (398 + 159 * P.r[2] * .98), my = hy + 26 - 40 * P.m, cy = my - 230 * P.m;
+for (let i = 0; i < 22; i++) { const g = i / 22 * Math.PI * 2 + .1, w = .062, r = 2400; S.flat(`M${hx},${cy} L${hx + r * Math.cos(g - w)},${cy + r * Math.sin(g - w)} L${hx + r * Math.cos(g + w)},${cy + r * Math.sin(g + w)}Z`, '#40558F', .6); }
+S.dot(hx, cy, 400 * P.m, '#F1C04F', { w: 1.6 }); S.dot(hx, cy, 340 * P.m, '#FFDF7A', { line: null });
+S.lw = 3.4; S.at(hx - 14, my, P.m, () => A.mountain(S, 1.2, { loose: 1 }));
+S.lw = 4.2; S.at(P.x, P.y, P.s, () => A.hanuman(S, 1, { mood: 'happy', noTail: 1, headSize: 1.32, L: [.4, .1], R: P.r }));
+paper.draw(S, { paper: [44, 58, 104], vig: .3 });
+const word = (t, x, y, size, col, al = 'center', r = -.035) => { u.save(); u.translate(x, y); u.rotate(r); u.textAlign = al; u.lineJoin = 'round'; u.font = `700 ${size}px Kalam`; u.strokeStyle = '#0B1024'; u.lineWidth = size * .17; u.strokeText(t, 0, size * .035); u.fillStyle = col; u.fillText(t, 0, 0); u.restore(); };
+if (v) { word('पहाड़!', 540, 1785, 310, '#FFF9EC'); word('पूरा', 500, 1455, 290, '#FFD23F'); }
+else { word('पहाड़!', 60, 870, 360, '#FFF9EC', 'left'); word('पूरा', 70, 440, 370, '#FFD23F', 'left'); }
+window.READY = true;
+</script>
