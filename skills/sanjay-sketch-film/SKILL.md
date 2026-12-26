@@ -20,6 +20,7 @@ Three looks, mixed in one film:
 - Answer in the user's own words: simple Hinglish or Hindi, short, no technical terms.
 - Write the script first and wait for a yes. After that make everything without more questions.
 - Voice is always "Sanjay sahu", the user's own cloned voice, in **one take**, unless the user names another or sends a recording.
+- Every finished film is **60 to 75 seconds** long and always has all three: the Sanjay sahu voice, sound effects, and background music made for that story (all from ElevenLabs). About 150-170 Hindi words fit.
 - The user cares about good sound effects and music as much as pictures.
 - Do not make AI images or AI video without asking: those cost far more credits. Voice, music and effects need no question. Never repeat a generation just to retry, because each one is charged.
 
