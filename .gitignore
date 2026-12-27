@@ -38,3 +38,6 @@ studio/ricks-clips/code/out/
 !/videos/pyramid_short/**/*.js
 !/videos/pyramid_short/**/*.cjs
 !/videos/pyramid_short/**/*.html
+!/videos/paira_short/**/*.js
+!/videos/paira_short/**/*.cjs
+!/videos/paira_short/**/*.html
