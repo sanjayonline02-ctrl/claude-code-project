@@ -1,0 +1,298 @@
+{
+ "duration": 30.733333333333334,
+ "shots": [
+  [
+   "do",
+   0
+  ],
+  [
+   "phone",
+   1.342
+  ],
+  [
+   "aankh",
+   2.442
+  ],
+  [
+   "asli",
+   3.367
+  ],
+  [
+   "poocha",
+   4.476
+  ],
+  [
+   "pyaar",
+   5.369
+  ],
+  [
+   "chup",
+   7.437
+  ],
+  [
+   "den",
+   8.275
+  ],
+  [
+   "police",
+   9.755
+  ],
+  [
+   "ai",
+   11.749
+  ],
+  [
+   "reel",
+   13.02
+  ],
+  [
+   "kaato",
+   14.641
+  ],
+  [
+   "save",
+   16.211
+  ],
+  [
+   "milaya",
+   17.878
+  ],
+  [
+   "dial",
+   18.229
+  ],
+  [
+   "hota",
+   20.564
+  ],
+  [
+   "office",
+   22.204
+  ],
+  [
+   "uthaya",
+   24.064
+  ],
+  [
+   "papa",
+   24.885
+  ],
+  [
+   "papa2",
+   26.089
+  ]
+ ],
+ "cues": [
+  {
+   "name": "night",
+   "t": 0,
+   "gain": 0.22,
+   "why": "room at night",
+   "bed": 1
+  },
+  {
+   "name": "hit",
+   "t": 0,
+   "gain": 0.7,
+   "why": "two of the same boy",
+   "dur": 1.6
+  },
+  {
+   "name": "static",
+   "t": 1.342,
+   "gain": 0.4,
+   "why": "phone line"
+  },
+  {
+   "name": "heart",
+   "t": 2.442,
+   "gain": 0.8,
+   "why": "her eyes",
+   "dur": 1.4
+  },
+  {
+   "name": "whoosh",
+   "t": 3.267,
+   "gain": 0.5,
+   "why": "back to the two boys"
+  },
+  {
+   "name": "riser",
+   "t": 6.075,
+   "gain": 0.55,
+   "why": "waiting for the answer",
+   "dur": 2.4
+  },
+  {
+   "name": "static",
+   "t": 8.245,
+   "gain": 0.6,
+   "why": "the voice wavers"
+  },
+  {
+   "name": "morph",
+   "t": 9.555,
+   "gain": 1.1,
+   "why": "the voice breaks into a man"
+  },
+  {
+   "name": "hit",
+   "t": 9.755,
+   "gain": 1,
+   "why": "it is him"
+  },
+  {
+   "name": "whoosh",
+   "t": 11.649,
+   "gain": 0.5,
+   "why": "his screen"
+  },
+  {
+   "name": "key",
+   "t": 12.368,
+   "gain": 1,
+   "why": "NAKLI stamp"
+  },
+  {
+   "name": "whoosh",
+   "t": 12.94,
+   "gain": 0.4,
+   "why": "the reel"
+  },
+  {
+   "name": "whoosh",
+   "t": 14.541,
+   "gain": 0.5,
+   "why": "the rule"
+  },
+  {
+   "name": "hangup",
+   "t": 15.914,
+   "gain": 1.2,
+   "why": "KAATO"
+  },
+  {
+   "name": "whoosh",
+   "t": 16.131,
+   "gain": 0.4,
+   "why": "second rule"
+  },
+  {
+   "name": "key",
+   "t": 17.817,
+   "gain": 0.9,
+   "why": "CALL pressed"
+  },
+  {
+   "name": "vibrate",
+   "t": 17.878,
+   "gain": 0.9,
+   "why": "his real phone rings",
+   "dur": 0.7
+  },
+  {
+   "name": "key",
+   "t": 19.147,
+   "gain": 0.9,
+   "why": "1930 digit 1"
+  },
+  {
+   "name": "key",
+   "t": 19.307,
+   "gain": 0.9,
+   "why": "1930 digit 2"
+  },
+  {
+   "name": "key",
+   "t": 19.467,
+   "gain": 0.9,
+   "why": "1930 digit 3"
+  },
+  {
+   "name": "key",
+   "t": 19.627,
+   "gain": 0.9,
+   "why": "1930 digit 4"
+  },
+  {
+   "name": "key",
+   "t": 20.144,
+   "gain": 1,
+   "why": "CALL pressed"
+  },
+  {
+   "name": "whoosh",
+   "t": 20.464,
+   "gain": 0.4,
+   "why": "home"
+  },
+  {
+   "name": "ring",
+   "t": 22.204,
+   "gain": 0.8,
+   "why": "papa's phone",
+   "dur": 1.81
+  },
+  {
+   "name": "vibrate",
+   "t": 22.921,
+   "gain": 0.7,
+   "why": "on the desk"
+  },
+  {
+   "name": "static",
+   "t": 24.064,
+   "gain": 0.5,
+   "why": "phone line"
+  },
+  {
+   "name": "heart",
+   "t": 24.885,
+   "gain": 1,
+   "why": "papa",
+   "dur": 1.4
+  },
+  {
+   "name": "hit",
+   "t": 27.706,
+   "gain": 0.8,
+   "why": "end card"
+  },
+  {
+   "name": "whoosh",
+   "t": 28.226,
+   "gain": 0.5,
+   "why": "LIKE"
+  },
+  {
+   "name": "whoosh",
+   "t": 28.526,
+   "gain": 0.5,
+   "why": "SHARE"
+  },
+  {
+   "name": "whoosh",
+   "t": 28.826,
+   "gain": 0.55,
+   "why": "SUBSCRIBE"
+  },
+  {
+   "name": "vibrate",
+   "t": 29.626,
+   "gain": 0.8,
+   "why": "LOOP: another phone rings"
+  }
+ ],
+ "muffle": [],
+ "music": {
+  "silence": [
+   9.535,
+   9.755
+  ],
+  "sting": 9.755,
+  "turn": 14.641,
+  "run": 26.476000000000003,
+  "end": 27.726000000000003,
+  "voiceEnd": 27.706000000000003
+ }
+}
