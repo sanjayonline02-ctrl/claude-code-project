@@ -1,0 +1,246 @@
+{
+ "duration": 30.1,
+ "shots": [
+  [
+   "cut",
+   0
+  ],
+  [
+   "akele",
+   1.791
+  ],
+  [
+   "pov",
+   2.835
+  ],
+  [
+   "peep1",
+   3.685
+  ],
+  [
+   "clock",
+   7.277
+  ],
+  [
+   "doubt",
+   8.658
+  ],
+  [
+   "mana",
+   9.428
+  ],
+  [
+   "peep2",
+   11.003
+  ],
+  [
+   "kundi",
+   12.808
+  ],
+  [
+   "dark",
+   14.056
+  ],
+  [
+   "ungli",
+   15.623
+  ],
+  [
+   "reveal",
+   16.835
+  ],
+  [
+   "band",
+   19.446
+  ],
+  [
+   "bolo",
+   20.596
+  ],
+  [
+   "call",
+   23.003
+  ],
+  [
+   "bhaag",
+   24.41
+  ],
+  [
+   "parcel",
+   25.198
+  ]
+ ],
+ "cues": [
+  {
+   "name": "doorbell",
+   "t": 0.12,
+   "gain": 1,
+   "why": "finger on the bell"
+  },
+  {
+   "name": "whoosh_soft",
+   "t": 3.585,
+   "gain": 0.7,
+   "why": "into the peephole"
+  },
+  {
+   "name": "pop",
+   "t": 1.791,
+   "gain": 0.7,
+   "why": "sticker pops in"
+  },
+  {
+   "name": "pop",
+   "t": 3.785,
+   "gain": 0.6,
+   "why": "meter pops in"
+  },
+  {
+   "name": "tick",
+   "t": 7.377,
+   "gain": 1,
+   "why": "clock second hand"
+  },
+  {
+   "name": "tick",
+   "t": 7.877,
+   "gain": 1,
+   "why": "clock second hand"
+  },
+  {
+   "name": "tick",
+   "t": 8.377,
+   "gain": 0.9,
+   "why": "clock second hand"
+  },
+  {
+   "name": "whoosh_soft",
+   "t": 10.903,
+   "gain": 0.6,
+   "why": "back into the peephole"
+  },
+  {
+   "name": "slide",
+   "t": 13.817,
+   "gain": 1,
+   "why": "bolt starts to slide"
+  },
+  {
+   "name": "thud",
+   "t": 14.909,
+   "gain": 1.1,
+   "why": "finger covers the hole: black"
+  },
+  {
+   "name": "stinger",
+   "t": 18.137,
+   "gain": 1.25,
+   "why": "two men revealed"
+  },
+  {
+   "name": "latch",
+   "t": 20.285,
+   "gain": 1.5,
+   "why": "bolt slams shut"
+  },
+  {
+   "name": "stamp",
+   "t": 20.385,
+   "gain": 0.8,
+   "why": "BAND RAKHO stamp"
+  },
+  {
+   "name": "click",
+   "t": 21.644,
+   "gain": 1,
+   "why": "lamp switched on"
+  },
+  {
+   "name": "tick",
+   "t": 23.319,
+   "gain": 1.2,
+   "why": "key 1 lights up"
+  },
+  {
+   "name": "tick",
+   "t": 23.539,
+   "gain": 1,
+   "why": "key 1"
+  },
+  {
+   "name": "tick",
+   "t": 23.739,
+   "gain": 1,
+   "why": "key 2"
+  },
+  {
+   "name": "ding",
+   "t": 24.167,
+   "gain": 0.6,
+   "why": "call"
+  },
+  {
+   "name": "run",
+   "t": 24.41,
+   "gain": 1.2,
+   "why": "three men run"
+  },
+  {
+   "name": "thud",
+   "t": 24.71,
+   "gain": 0.9,
+   "why": "parcel drops"
+  },
+  {
+   "name": "paper",
+   "t": 25.947,
+   "gain": 1,
+   "why": "flaps open"
+  },
+  {
+   "name": "doorbell",
+   "t": 27.231,
+   "gain": 1,
+   "why": "LOOP: the bell rings again"
+  },
+  {
+   "name": "pop",
+   "t": 27.661,
+   "gain": 0.6,
+   "why": "LIKE"
+  },
+  {
+   "name": "pop",
+   "t": 27.961,
+   "gain": 0.6,
+   "why": "SHARE"
+  },
+  {
+   "name": "pop",
+   "t": 28.261,
+   "gain": 0.7,
+   "why": "SUBSCRIBE"
+  }
+ ],
+ "muffle": [
+  [
+   5.402,
+   7.271999999999999
+  ],
+  [
+   11.013000000000002,
+   12.795
+  ]
+ ],
+ "music": {
+  "silence": [
+   14.929,
+   15.623
+  ],
+  "sting": 18.177,
+  "turn": 19.496,
+  "run": 24.41,
+  "end": 27.111,
+  "voiceEnd": 27.091
+ }
+}

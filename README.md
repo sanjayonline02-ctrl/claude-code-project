@@ -24,6 +24,8 @@ Titles, descriptions, hashtags, tags and thumbnails for all 4: `videos/thumbs/ti
 - `videos/<reel>/` - per-reel sources: voiceover script, ElevenLabs voice takes (`*.mp3`), word timings (`asr.json`),
   sound-effect cue lists, the music generator (`music/make_music.py`), and for Highway the end-card generator.
 - `videos/thumbs/` - thumbnail script, final thumbnails, titles and tags.
+- `skills/kya-karoge-shorts/` - "Kya karoge?" choice shorts: format rules, reference analysis, its own small 3D toon engine and
+  the finished demo `example/doorbell` ("Raat 1 baje doorbell: khologe?", 30 s).
 - `skills/voice-cleanup/` - small skill to trim pauses and normalise a voice recording.
 
 ## Not in git
