@@ -78,3 +78,11 @@ studio/ricks-clips/code/out/
 /videos/cylinder/**/__pycache__/
 /videos/cylinder/*.mp4
 /videos/cylinder/voice/voice_raw.mp3
+
+# phone (wet phone hack): sources
+!/videos/phone/**
+/videos/phone/out/
+/videos/phone/**/__pycache__/
+/videos/phone/*.mp4
+/videos/phone/voice/voice_raw.mp3
+/videos/phone/voice/hook_raw.mp3
