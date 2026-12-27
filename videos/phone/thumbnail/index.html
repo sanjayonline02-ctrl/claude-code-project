@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Thumbnail</title><style>@font-face{font-family:Kalam;src:url(../fonts/Kalam-Bold.ttf);font-weight:700}body{margin:0;background:#000}canvas{position:absolute;left:0;top:0}</style><canvas id="gl"></canvas><canvas id="ui"></canvas>
+<script type="module">
+// Thumbnail of the film: ?m=v (1080x1920, Shorts) or ?m=h (1920x1080, saved at 1280x720)
+import { Pen, Paper, C } from '../pen.js'; import * as A from '../cast.js';
+const v = new URLSearchParams(location.search).get('m') != 'h', W = v ? 1080 : 1920, H = v ? 1920 : 1080, $ = i => document.getElementById(i);
+await document.fonts.load('700 40px Kalam', 'चावल में मत डालो!');
+const S = new Pen(W, H, 1), paper = new Paper($('gl'), W, H, 1), ui = $('ui'); ui.width = W; ui.height = H; const u = ui.getContext('2d');
+S.begin(1); S.cam(0, 0, 1, 0, 0, 0);
+const B = v ? { x: 540, y: 1440, s: 1.95 } : { x: 1400, y: 760, s: 1.75 }, M = v ? { x: 540, y: 1080, s: 1.72 } : { x: 1400, y: 410, s: 1.55 };
+for (let i = 0; i < 20; i++) { const g = i / 20 * Math.PI * 2 + .1, w = .08, r = 2600; S.flat(`M${M.x},${M.y} L${M.x + r * Math.cos(g - w)},${M.y + r * Math.sin(g - w)} L${M.x + r * Math.cos(g + w)},${M.y + r * Math.sin(g + w)}Z`, '#8C9BF0', .5); }
+S.lw = 3.4; S.at(B.x, B.y, B.s, () => A.bowl(S, 0));
+S.at(M.x, M.y, M.s, () => A.mob(S, 1.12, { face: 'shock', look: v ? 0 : -.8, arms: [2.45, 2.45] }), { r: -.06 });
+// drops flying off the wet phone
+for (const [x, y, s] of [[-190, -190, 3], [-235, -60, 2.2], [195, -200, 2.6], [240, -90, 3.2], [-170, -262, 2]]) S.shape(A.tear(M.x + x * M.s, M.y + y * M.s, s), '#9FE0F2', { w: 1 });
+S.at(B.x, B.y, B.s, () => A.bowl(S, 1));
+paper.draw(S, { paper: [70, 84, 190], vig: .24 });
+// the red cross on the bowl
+const X = B.x, Y = B.y + (v ? 100 : 62) * B.s, q = (v ? 215 : 145); u.lineCap = 'round'; for (const [w, c] of [[118, '#FFF9EC'], [76, '#E01E1E']]) { u.lineWidth = w * (v ? 1 : .86); u.strokeStyle = c; u.beginPath(); u.moveTo(X - q, Y - q); u.lineTo(X + q, Y + q); u.moveTo(X + q, Y - q); u.lineTo(X - q, Y + q); u.stroke(); }
+const word = (t, x, y, size, col, al = 'center', r = -.035) => { u.save(); u.translate(x, y); u.rotate(r); u.textAlign = al; u.lineJoin = 'round'; u.font = `700 ${size}px Kalam`; u.strokeStyle = '#14122E'; u.lineWidth = size * .17; u.strokeText(t, 0, size * .035); u.fillStyle = col; u.fillText(t, 0, 0); u.restore(); };
+if (v) { word('चावल में', 540, 320, 215, '#FFF9EC'); word('मत डालो!', 528, 575, 226, '#FFD23F'); }
+else { word('चावल में', 70, 320, 248, '#FFF9EC', 'left'); word('मत', 70, 645, 330, '#FFD23F', 'left'); word('डालो!', 70, 990, 330, '#FFD23F', 'left'); }
+window.READY = true;
+</script>
