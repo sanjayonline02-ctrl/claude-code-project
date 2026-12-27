@@ -71,3 +71,10 @@ studio/ricks-clips/code/out/
 /videos/sanjeevani/voice/lakshman.mp3
 /videos/sanjeevani/voice/meghnad.mp3
 /videos/sanjeevani/voice/kalnemi.mp3
+
+# cylinder (gas level hack): sources
+!/videos/cylinder/**
+/videos/cylinder/out/
+/videos/cylinder/**/__pycache__/
+/videos/cylinder/*.mp4
+/videos/cylinder/voice/voice_raw.mp3
