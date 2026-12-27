@@ -10,8 +10,8 @@ export const headAt=o=>{const l=o.lean||0,n=o.nod||0,h=o.hip??.88,s=sin(l),c=cos
 const gait=(ph,st,lift)=>q=>{q=((ph+q)%1+1)%1;if(q<.6){const t=q/.6;return[st*(1-2*t)*.9,.03+max(0,t-.75)*.2];}const t=(q-.6)/.4;return[-st*.9+st*1.8*t,.05+lift*sin(PI*t)];};
 const fem=v=>v%3===1;
 Object.assign(KIND,{
- // asleep on the back (laid down by the shot), hands on the belly
- lie:(v,ph)=>({P:hum({dress:'kurta',hat:'hair',hip:.97,lean:0,feet:[[.06,.05,-.11],[.06,.05,.11]],hands:[[.26,1.18,-.05],[.26,1.14,.07]],elb:[[.1,-.6,-1],[.1,-.6,1]]}),pal:P(v,{m:CL[0]})}),
+ // asleep on the back (laid down by the shot), arms under the blanket
+ lie:(v,ph)=>({P:hum({dress:'kurta',hat:'hair',hip:.97,lean:0,feet:[[.06,.05,-.11],[.06,.05,.11]],hands:[[.04,.93,-.17],[.04,.93,.17]],elb:[[-.3,-.6,-.35],[-.3,-.6,.35]]}),pal:P(v,{m:CL[0]})}),
  // resting with the hands behind the head
  lie2:(v,ph)=>({P:hum({dress:'kurta',hat:'hair',hip:.97,lean:0,feet:[[.06,.05,-.12],[.06,.05,.08]],hands:[[-.09,1.65,-.12],[-.09,1.65,.12]],elb:[[.1,.3,-1],[.1,.3,1]]}),pal:P(v,{m:CL[1]})}),
  // cutting paddy with a sickle: one hand holds the stalks, the other pulls the blade
