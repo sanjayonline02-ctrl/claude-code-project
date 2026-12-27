@@ -30,7 +30,12 @@ for a, b in J['muffle']:                # lines spoken from the other side of th
     i, j = int(a * SR), int(b * SR); s = V[i:j].copy(); m = band(s, 180, 1500); m *= rms(s) / rms(m) * .92; f = int(.012 * SR); r = np.ones(j - i); r[:f] = np.linspace(0, 1, f); r[-f:] = np.linspace(1, 0, f); V[i:j] = s * (1 - r) + (m * .88 + s * .12) * r
 S = np.zeros(N)
 for c in J['cues']:
-    x = SYN[c['name']]() if c['name'] in SYN else rd(f"{HERE}/../sfx/{c['name']}.wav"); put(S, x / rms(x) * vr * .30 * c['gain'], c['t'])
+    own = [p for p in (f"{d}/sfx/{c['name']}.{x}" for x in ('mp3', 'wav')) if os.path.exists(p)]      # the story's own effects win over the library
+    x = rd(own[0]) if own else SYN[c['name']]() if c['name'] in SYN else rd(f"{HERE}/../sfx/{c['name']}.wav")
+    if own and not c.get('bed'): h = np.flatnonzero(np.abs(x) > np.abs(x).max() * .04); x = x[max(0, h[0] - 96):]     # generated effects can start with silence
+    if c.get('bed'): f = int(.25 * SR); y = np.zeros(N + len(x)); r = np.linspace(0, 1, f); x[:f] *= r; x[-f:] *= r[::-1]; [put(y, x, k * (len(x) - f) / SR) for k in range(N // (len(x) - f) + 1)]; x = y[:N]     # room tone, whole length
+    if c.get('dur'): x = x[:int(c['dur'] * SR)]; f = min(len(x), int(.15 * SR)); x[-f:] *= np.linspace(1, 0, f)
+    put(S, x / rms(x) * vr * .30 * c['gain'], c['t'])
 # music: low pulse + ticking 16ths in D minor, silence when the hole goes black, hit on the reveal, driving after the turn
 M = J['music']; T = np.arange(N) / SR; mus = np.zeros(N); note = lambda m: 440 * 2 ** ((m - 69) / 12); q = 60 / 112 / 2
 curve = lambda P: np.interp(T, *zip(*P)); a, b = M['silence']

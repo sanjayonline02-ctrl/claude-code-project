@@ -1,0 +1,280 @@
+{
+ "duration": 29.8,
+ "shots": [
+  [
+   "split",
+   0
+  ],
+  [
+   "call1",
+   1.348
+  ],
+  [
+   "pachaas",
+   2.988
+  ],
+  [
+   "nau",
+   4.917
+  ],
+  [
+   "chappal",
+   5.97
+  ],
+  [
+   "bhejoge",
+   7.272
+  ],
+  [
+   "maa",
+   8.152
+  ],
+  [
+   "maa2",
+   9.527
+  ],
+  [
+   "police",
+   10.671
+  ],
+  [
+   "jail",
+   11.662
+  ],
+  [
+   "pay",
+   13.958
+  ],
+  [
+   "pin",
+   15.572
+  ],
+  [
+   "tabhi",
+   16.783
+  ],
+  [
+   "aaya",
+   19.182
+  ],
+  [
+   "kiska",
+   20.439
+  ],
+  [
+   "phir",
+   21.775
+  ],
+  [
+   "aankh",
+   23.428
+  ],
+  [
+   "kaun",
+   24.859
+  ],
+  [
+   "ye",
+   25.769
+  ]
+ ],
+ "cues": [
+  {
+   "name": "night",
+   "t": 0,
+   "gain": 0.22,
+   "why": "room at night",
+   "bed": 1
+  },
+  {
+   "name": "vibrate",
+   "t": 0,
+   "gain": 0.8,
+   "why": "phone in the first frame"
+  },
+  {
+   "name": "static",
+   "t": 1.348,
+   "gain": 0.35,
+   "why": "phone line"
+  },
+  {
+   "name": "whoosh",
+   "t": 2.868,
+   "gain": 0.5,
+   "why": "cut to maa"
+  },
+  {
+   "name": "whoosh",
+   "t": 4.817,
+   "gain": 0.5,
+   "why": "cut to the clock"
+  },
+  {
+   "name": "whoosh",
+   "t": 8.032,
+   "gain": 0.45,
+   "why": "maa shouts"
+  },
+  {
+   "name": "static",
+   "t": 10.621,
+   "gain": 0.5,
+   "why": "another man takes the phone"
+  },
+  {
+   "name": "heart",
+   "t": 11.662,
+   "gain": 0.95,
+   "why": "fear",
+   "dur": 1.8
+  },
+  {
+   "name": "key",
+   "t": 14.394,
+   "gain": 0.55,
+   "why": "amount typed"
+  },
+  {
+   "name": "key",
+   "t": 14.479,
+   "gain": 0.55,
+   "why": "amount typed"
+  },
+  {
+   "name": "key",
+   "t": 14.564,
+   "gain": 0.55,
+   "why": "amount typed"
+  },
+  {
+   "name": "key",
+   "t": 14.649,
+   "gain": 0.55,
+   "why": "amount typed"
+  },
+  {
+   "name": "key",
+   "t": 14.734,
+   "gain": 0.55,
+   "why": "amount typed"
+  },
+  {
+   "name": "key",
+   "t": 15.061,
+   "gain": 0.9,
+   "why": "BHEJO pressed"
+  },
+  {
+   "name": "key",
+   "t": 15.722,
+   "gain": 1.1,
+   "why": "PIN digit 1"
+  },
+  {
+   "name": "key",
+   "t": 16.008,
+   "gain": 1.1,
+   "why": "PIN digit 2"
+  },
+  {
+   "name": "key",
+   "t": 16.284,
+   "gain": 1.1,
+   "why": "PIN digit 3"
+  },
+  {
+   "name": "riser",
+   "t": 14.833,
+   "gain": 0.6,
+   "why": "before the door",
+   "dur": 2.4
+  },
+  {
+   "name": "door",
+   "t": 17.543,
+   "gain": 1.6,
+   "why": "the door opens"
+  },
+  {
+   "name": "heart",
+   "t": 18.444,
+   "gain": 0.8,
+   "why": "half a second of nothing else",
+   "dur": 0.8
+  },
+  {
+   "name": "whoosh",
+   "t": 19.082,
+   "gain": 0.5,
+   "why": "he steps in"
+  },
+  {
+   "name": "hit",
+   "t": 21.755,
+   "gain": 1.25,
+   "why": "the phone is still crying"
+  },
+  {
+   "name": "static",
+   "t": 21.875,
+   "gain": 0.4,
+   "why": "phone line"
+  },
+  {
+   "name": "heart",
+   "t": 23.428,
+   "gain": 0.9,
+   "why": "her eyes",
+   "dur": 3
+  },
+  {
+   "name": "static",
+   "t": 26.189,
+   "gain": 0.8,
+   "why": "the name breaks"
+  },
+  {
+   "name": "hit",
+   "t": 26.779,
+   "gain": 0.8,
+   "why": "PART 2 card"
+  },
+  {
+   "name": "whoosh",
+   "t": 27.299,
+   "gain": 0.5,
+   "why": "LIKE"
+  },
+  {
+   "name": "whoosh",
+   "t": 27.599,
+   "gain": 0.5,
+   "why": "SHARE"
+  },
+  {
+   "name": "whoosh",
+   "t": 27.899,
+   "gain": 0.55,
+   "why": "SUBSCRIBE"
+  },
+  {
+   "name": "vibrate",
+   "t": 28.699,
+   "gain": 0.8,
+   "why": "LOOP: the phone rings again"
+  }
+ ],
+ "muffle": [],
+ "music": {
+  "silence": [
+   18.293999999999997,
+   19.131999999999998
+  ],
+  "sting": 21.775,
+  "turn": 21.825,
+  "run": 25.549,
+  "end": 26.799,
+  "voiceEnd": 26.779
+ }
+}
