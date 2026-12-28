@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-character-scene
+expected_outcome: |
+  A postman in his own library file, with face shapes no other character combines, and a scene that compiles and shows him going from happy to scared while holding a letter.

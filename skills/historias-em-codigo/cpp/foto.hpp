@@ -68,7 +68,7 @@ inline void limpa(Img& L, Img& V, const Img& N, const Img& Z, int vezes, float f
 inline F3 em3(const Img& a, int x, int y) { const float* p = a.em(x, y); return {p[0], p[1], p[2]}; }
 }   // namespace foto
 /// fotografa o mundo do clipe P no quadro q, com esc vezes 1080 x 1920
-inline Placa fotografa(const Mundo& w, const Clipe& P, int q, double esc, Grau g = {}) {
+inline Placa fotografa(const Mundo& w, const Clipe& P, double q, double esc, Grau g = {}) {
   using namespace foto; int W = int(std::lround(1080 * esc)), H = int(std::lround(1920 * esc)); int tot = g.base + g.borda; Cam c0 = posec(P, q);
   // o mesmo desenho de raios em todo ponto da tela (lugar dentro do ponto e instante do obturador): beira lisa, sem chuvisco
   double anda = 0; { Cam a = entre_quadros(P, q - .18), b = entre_quadros(P, q + .18); for (double z : {c0.F, c0.F * 3}) for (double x : {-400., 0., 400.}) for (double y : {-800., 0., 800.}) { V3 w0 = c0.C + c0.R * V3(x / c0.f * z, y / c0.f * z, z); anda = max(anda, min(400., tam(projeta(b, w0).p - projeta(a, w0).p) * esc)); } } const double curto_ = anda > 2 ? 2 / anda : 1, obt = .36 * curto_;

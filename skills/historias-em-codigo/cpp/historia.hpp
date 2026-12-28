@@ -24,7 +24,7 @@ inline Mundo monta(const Clipe& P) { Mundo w; w.q0 = P.q0; w.q1 = P.q1; if (P.mu
 /// faz os quadros que faltam de uma cena
 inline void quadros(Clipe& P, const vector<int>& qs, const fs::path& sai, double e, Grau g, bool cru = false) {
   fs::create_directories(sai); vector<int> f; for (int q : qs) if (!fs::exists(sai / fmt("q%04d.jpg", q))) f.push_back(q); if (f.empty()) { printf("   cena %s: ja estava pronta\n", P.nome.c_str()); fflush(stdout); return; } double t = agora(); Mundo w = monta(P); std::atomic<int> k{0}; std::mutex mx; double ult = t;
-  em_quadros(f, [&](int q) { grava_imagem(sai / fmt("q%04d.jpg", q), quadro_pronto(P, w, q, e, g, cru)); int n = ++k; std::lock_guard<std::mutex> l(mx); double a = agora(); if (a - ult > 20) { ult = a; printf("   cena %s: %d de %d quadros, faltam uns %.0f s\n", P.nome.c_str(), n, int(f.size()), (a - t) / n * (f.size() - n)); fflush(stdout); } });
+  em_quadros(f, [&](int q) { grava_imagem(sai / fmt("q%04d.jpg", q), quadro_pronto(P, w, q * PASSO(), e, g, cru)); int n = ++k; std::lock_guard<std::mutex> l(mx); double a = agora(); if (a - ult > 20) { ult = a; printf("   cena %s: %d de %d quadros, faltam uns %.0f s\n", P.nome.c_str(), n, int(f.size()), (a - t) / n * (f.size() - n)); fflush(stdout); } });
   printf("   cena %s (%d quadros): %.0f s\n", P.nome.c_str(), int(f.size()), agora() - t); fflush(stdout);
 }
 inline int prova(Historia& h, const Pedido& p, bool cru) {
@@ -35,7 +35,7 @@ inline int prova(Historia& h, const Pedido& p, bool cru) {
 }
 inline int filme(Historia& h, const Pedido& p, double e, Grau g, const string& nome, fs::file_time_type feito) {
   fs::path sai = p.pasta / "_obra" / nome; for (auto& s : p.so) { cena(h, s); fs::remove_all(sai / s); } double t = agora();
-  for (auto& P : h.clipes) { vector<int> qs; for (int q = P.q0; q <= P.q1; q++) { qs.push_back(q); fs::path a = sai / P.nome / fmt("q%04d.jpg", q); if (p.so.empty() && fs::exists(a) && fs::last_write_time(a) < feito) fs::remove(a); } quadros(P, qs, sai / P.nome, e, g); }
+  for (auto& P : h.clipes) { vector<int> qs; for (int q = int(std::ceil(P.q0 / PASSO() - 1e-9)); q <= int(std::floor(P.q1 / PASSO() + 1e-9)); q++) { qs.push_back(q); fs::path a = sai / P.nome / fmt("q%04d.jpg", q); if (p.so.empty() && fs::exists(a) && fs::last_write_time(a) < feito) fs::remove(a); } quadros(P, qs, sai / P.nome, e, g); }
   fs::path o = p.saida.empty() ? p.pasta / (fs::absolute(p.pasta).lexically_normal().filename().string() + (nome == "rascunho" ? "-rascunho" : "") + ".mp4") : p.saida; bool som = !p.limpo && fs::exists(p.pasta / "som/mix.wav"); if (!som && !p.limpo) printf("   sem som/mix.wav: o filme sai mudo. Rode antes o comando som\n"); Montagem(h, p.pasta, sai, e, p.limpo).filme(o, som); printf("pronto: %s (%.0f s)\n", o.string().c_str(), agora() - t); return 0;
 }
 /// mede quanto a imagem anda por quadro. Camera parada quebra o estilo
@@ -45,7 +45,7 @@ inline int medir(Historia& h) {
 }
 }   // namespace comando
 int main(int n, char** v) {
-  using namespace comando; if (n < 3) erro("uso: filme COMANDO PASTA ..."); const char* s = getenv("SKILL"); PASTA_SKILL() = s ? fs::path(s) : fs::path(__FILE__).parent_path().parent_path(); Pedido p; p.acao = v[1]; p.pasta = fs::absolute(v[2]); for (int i = 3; i < n; i++) { string a = v[i]; auto val = [&] { if (++i >= n) erro("falta o valor de " + a); return string(v[i]); }; if (a == "--so") p.so = corta(val(), ','); else if (a == "--saida") p.saida = fs::absolute(val()); else if (a == "--limpo") p.limpo = true; else if (a == "--raios") p.raios = atoi(val().c_str()); else if (a.rfind("--", 0) == 0) erro("nao conheco a opcao " + a); else p.itens.push_back(a); }
+  using namespace comando; if (n < 3) erro("uso: filme COMANDO PASTA ..."); const char* s = getenv("SKILL"); PASTA_SKILL() = s ? fs::path(s) : fs::path(__FILE__).parent_path().parent_path(); Pedido p; p.acao = v[1]; p.pasta = fs::absolute(v[2]); for (int i = 3; i < n; i++) { string a = v[i]; auto val = [&] { if (++i >= n) erro("falta o valor de " + a); return string(v[i]); }; if (a == "--so") p.so = corta(val(), ','); else if (a == "--saida") p.saida = fs::absolute(val()); else if (a == "--limpo") p.limpo = true; else if (a == "--fps") PASSO() = 30 / atof(val().c_str()); else if (a == "--raios") p.raios = atoi(val().c_str()); else if (a.rfind("--", 0) == 0) erro("nao conheco a opcao " + a); else p.itens.push_back(a); }
   if (p.acao == "voz") { if (p.itens.empty()) erro("falta o arquivo da gravacao"); voz(p.pasta, fs::absolute(p.itens[0])); return 0; }
   BOCA() = le_tempo(p.pasta).boca; Historia h = historia(); if (h.clipes.empty()) erro("a historia esta sem cenas"); for (auto& e : h.emendas) { cena(h, e.de).sai = {true, e.q, e.dx, e.dy, e.forca}; cena(h, e.para).entra = {true, e.q, e.dx, e.dy, e.forca}; } for (auto& c : h.clipes) c.prepara(); auto feito = fs::last_write_time(v[0]);
   if (p.acao == "prova") return prova(h, p, false); if (p.acao == "cenario") return prova(h, p, true); if (p.acao == "medir") return medir(h); if (p.acao == "som") { if (!h.som) erro("a historia nao tem som (campo .som)"); audio::mistura(p.pasta, h.nq, audio::velocidade(h.clipes, h.emendas, h.nq), h.som); return 0; }

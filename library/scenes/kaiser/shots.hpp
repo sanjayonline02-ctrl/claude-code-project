@@ -3,6 +3,7 @@
 #pragma once
 #include "set.hpp"
 #include "../../base/camera.hpp"
+#include "../../base/harkat.hpp"
 #include "../../characters/kaiser.hpp"
 #include "../../characters/don.hpp"
 #include "../../characters/referee.hpp"
@@ -12,12 +13,7 @@
 #include "../../characters/guard.hpp"
 #include "../../props/khel.hpp"
 #include "../../props/jhagda.hpp"
-inline double uchh(double q, double a, double d, double h) { double u = (q - a) / d; return u > 0 && u < 1 ? h * 4 * u * (1 - u) : 0; }
-inline void daud(Mudra& p, double q, double w = .62) { double s = std::sin(q * w), k = std::cos(q * w); p.pE = {.30 * s, -.16 * std::max(0., k)}; p.pD = {-.30 * s, -.16 * std::max(0., -k)}; p.jhuk += 9; p.kE = {-.52 + .2 * s, -1.14}; p.hE = {-.20 + .55 * s, -1.02 - .18 * s}; p.kD = {.42 - .2 * s, -1.14}; p.hD = {.34 - .55 * s, -1.02 + .18 * s}; }
-template <class Fn> void cheez(Quadro& Q, double q, V3 P, double U, Fn fn) { sprite(Q, q, P, U, fn, {-3, 3, -3, 3}, Sp().chao(0)); }
 
-inline double jod(double q, double a, double d = 8) { return sobe(q, a, d); }
-inline void chaka(Quadro& Q, V3 P, double q, double a, double n, double r, const char* cor = "#FFFFFF") { if (q < a || q >= a + n) return; Visto v = Q.proj(q, P); Q.estrela(v.p.x, v.p.y, r * std::sin(PI * (q - a + .5) / n), cor, 1, q * 4.); }
 // ================= A. "Brazil, 1988: ek footballer ko maidan me utarne se pehle hi red card mila, aur wo yahi chahta tha!"
 inline V3 KA(double q) { return rasta(q, {{76, {0, .15, 0}}, {92, {-.30, .20, 0}}, {130, {-.30, .20, 0}}, {136, {-.42, .20, 0}}}) + V3(0, 0, uchh(q, 190, 10, .05)); }
 inline Mudra kA(double q) {
@@ -25,7 +21,7 @@ inline Mudra kA(double q) {
   Mudra b = P0(q); if (q < 129) b.b = bhaav("ghamand"); else bhav(b, q, "ghamand", 129, "hairaan"); ghumao(b, 1 - .6 * sobe(q, 129, 5)); double u = sobe(q, 90, 12) * (1 - sobe(q, 131, 5)), st = sobe(q, 76, 4) * (1 - sobe(q, 88, 4)), s = std::sin(q * .4) * .02; b.pD = {.26 * u, (-.30 + s) * u - .10 * st * max(0., std::sin(q * .8))}; b.pE = {0, -.10 * st * max(0., -std::sin(q * .8))}; b.jhuk += 3 * u - 7 * mola1(q, 130); haath(b, {-.52, -1.14}, {-.62, -.92}, {.55, -1.20}, {.62, -1.36}, u); haath(b, {-.62, -1.35}, {-.60, -1.80}, {.62, -1.35}, {.60, -1.80}, mola1(q, 130)); b = mila(a, b, jod(q, 74)); if (q < 172) return b;
   Mudra c = P0(q); if (q < 206) bhav(c, q, "chupi_khushi", 188, "khush"); else bhav(c, q, "khush", 207, "aankh_maar"); ghumao(c, 0); double m = mola1(q, 190), f = .10 * std::fabs(std::sin((q - 190) * .34)) * (q > 190 && q < 209); haath(c, {-.55, -1.12}, {-.38, -.86}, {.58, -1.10}, {.26, -1.44 - f}, m); c.tilt += 7 * mola1(q, 207); return mila(b, c, jod(q, 172));
 }
-inline void cA(Quadro& Q, int q) {
+inline void cA(Quadro& Q, double q) {
   rakho3(Q, q, KA(q), .50, kaiser, kA(q)); chaka(Q, KA(q) + V3(.17, -.05, 1.10), q, 209, 15, 170);
   if (q >= 112) { Mudra r = P0(q, 2); bhav(r, q, "gussa", 160, "dahad"); double k = sobe(q, 112, 15); if (k < 1) daud(r, q); ghumao(r); haath(r, {-.62, -1.18}, {-.36, -.92}, {.42, -1.62}, {.48 + .03 * std::sin(q * .9) * std::exp(-max(0., q - 148.) * .1), -2.08}, mola1(q, 129)); r.D = [q](Canvas& c, V2 h) { lalCard(c, h, 1.15 + .25 * mola1(q, 148), 8 + 4 * std::sin(q * .4)); }; rakho3(Q, q, {2.2 - 1.44 * k, .12, 0}, .50, referee, r, true); if (q >= 146 && q < 166) { Visto v = Q.proj(q, {.50, .05, 1.28}); Q.estrela(v.p.x - 40, v.p.y - 60, 330 * std::exp(-max(0., q - 148.) * .11), "#FFE9D0", .8, 20); } }
 }
@@ -40,13 +36,13 @@ inline Mudra kB(double q) {
   auto jersey = [&](int j) { Mudra m = P0(q); m.b = bhaav(B[j]); m.rang = j + 1; haath(m, T[j][0], T[j][1], T[j][2], T[j][3]); m.tilt += (j % 2 ? 6 : -6); return m; }; Mudra n = mila(i ? jersey(i - 1) : p, jersey(i), jod(q, F0[i], 3)); double k = std::exp(-d * .40) * std::cos(d * .9); n.rang = i + 1; n.dab = 1 + .10 * k; n.reb = 1 + .15 * k; if (q < 381) return n;
   Mudra c = P0(q); bhav(c, q, "lalchi", 402, "khush"); c.rang = 5; double s = limita((q - 386) / 15., 0., 1.); haath(c, {-.58, -1.06}, {-.26, -1.10}, {.62, -1.10}, {.02 + .22 * s, -1.02 + .05 * std::sin(q * 1.5) * (s < 1)}); haath(c, {-.62, -1.30}, {-.44, -1.50}, {.66, -1.24}, {.62, -1.62}, mola1(q, 402)); double g = min(1.1, mola1(q, 380, .5)); c.E = [s, g](Canvas& x, V2 h) { contract(x, {h.x + .10, h.y + .02}, .92 * max(.05, g), -5, s); }; c.D = [](Canvas& x, V2 h) { kalam(x, {h.x - .02, h.y - .02}, 30); }; return mila(n, c, jod(q, 380, 6));
 }
-inline void aainaSet(Mundo& m) { locker(m); aaina(m, {.42, 1.42, 1.25}, 1.02, 1.34, [](Canvas& c, int q) { c.drawRect(0, 0, 512, 700, F(gl({0, 0}, {512, 672}, {"#D8F0F4", "#8AC4D0"}))); Mudra p = kB(q); p.ulta = true; c.save(); c.translate(262, 385 + 2.30 * 205); c.scale(-205, 205); kaiser(c, p); while (!c.pilha.empty()) c.restore(); c.drawPath(pol({{40, 672}, {250, 0}, {330, 0}, {120, 672}}), F("#FFFFFF", .16)); c.drawPath(pol({{160, 672}, {370, 0}, {395, 0}, {185, 672}}), F("#FFFFFF", .16)); }); }
-inline void cB(Quadro& Q, int q) {
+inline void aainaSet(Mundo& m) { locker(m); aaina(m, {.42, 1.42, 1.25}, 1.02, 1.34, [](Canvas& c, double q) { c.drawRect(0, 0, 512, 700, F(gl({0, 0}, {512, 672}, {"#D8F0F4", "#8AC4D0"}))); Mudra p = kB(q); p.ulta = true; c.save(); c.translate(262, 385 + 2.30 * 205); c.scale(-205, 205); kaiser(c, p); while (!c.pilha.empty()) c.restore(); c.drawPath(pol({{40, 672}, {250, 0}, {330, 0}, {120, 672}}), F("#FFFFFF", .16)); c.drawPath(pol({{160, 672}, {370, 0}, {395, 0}, {185, 672}}), F("#FFFFFF", .16)); }); }
+inline void cB(Quadro& Q, double q) {
   double z = 0; for (int f : {344, 351, 358, 365, 373}) { z += uchh(q, f, 6, .06); if (q >= f && q < f + 8) { Visto v = Q.proj(q, KB + V3(0, 0, .6)); Q.brilho(v.p.x, v.p.y, 520, "#FFF2D0", .40 * std::exp(-(q - f) * .5)); } }
   rakho3(Q, q, KB + V3(0, 0, z), .50, kaiser, kB(q)); if (q >= 296 && q < 372) cheez(Q, q, {gend(q), .50, .13}, .5, [&](Canvas& c) { football(c, {0, 0}, .24, gend(q) * 440); });
 }
 // ================= C. "jaangh pakdo, gir jao."
-inline void cC(Quadro& Q, int q) {
+inline void cC(Quadro& Q, double q) {
   double g = limita((q - 439) / 9., 0., 1.); g = g * g; double u = sobe(q, 414, 6); 
   if (q >= 445) { Mudra d = P0(q, 1); double k = sobe(q, 445, 14); if (k < 1) daud(d, q, .8); bhav(d, q, "hairaan", 446, "hairaan"); haath(d, {-.62, -1.35}, {-.60, -1.75}, {.62, -1.35}, {.60, -1.75}, mola1(q, 458)); ghumao(d, k < 1 ? 1 : 0); rakho3(Q, q, {2.3 - 1.95 * k, 1.00, 0}, .49, doctor, d, k < 1); }
   Mudra p = P0(q); if (q < 416) p.b = bhaav("zor"); else if (q < 454) bhav(p, q, "zor", 416, "jhootha_dard"); else bhav(p, q, "jhootha_dard", 457, "jhaank"); if (q < 414) daud(p, q, .8), ghumao(p); else { double hop = std::fabs(std::sin((q - 414) * .30)) * (1 - g); p.pD = {.05, -.34 * u * (1 - g) - .10 * g}; haath(p, {-.40, -1.10}, {.12, -.72}, {.60, -1.05}, {.30, -.70}, u); p.tilt += 10 * std::sin(q * .30) * (1 - g); p.jhuk = 5 * std::sin(q * .3) * (1 - g) + 86 * g + 5 * std::exp(-(q - 448) * .35) * std::sin((q - 448) * .9) * (q > 448); if (g >= 1 && q > 456) p.tilt += -14 * mola1(q, 457); rakho3(Q, q, {-.62, .20, .07 * hop + .15 * g}, .50, kaiser, p); goto dhool; }
@@ -54,20 +50,20 @@ inline void cC(Quadro& Q, int q) {
 dhool: poeira(Q, q, V3(-.1, .1, .02), .5, 448, 9, Po().cor({"#7A9A50", "#B0C878", "#E6F0C0"}));
 }
 // ================= D. "Par Rio ke Bangu club ka maalik don tha."
-inline void cD(Quadro& Q, int q) {
+inline void cD(Quadro& Q, double q) {
   for (int s : {-1, 1}) { Mudra g = P0(q, s * 2.); g.b = bhaav("shaant"); haath(g, {-.50, -1.10}, {-.06, -.80}, {.50, -1.10}, {.06, -.80}); g.tilt += s * -5 * mola1(q, 526 + s); rakho3(Q, q, {s * 1.02, 1.42, 0}, .50, guard, g); }
   double u = limita((q - 476) / 30., 0., 1.); u = PI * (u * u * (3 - 2 * u)); if (u <= PI * .52) return; double sx = limita(-std::cos(u), .06, 1.); Mudra p = P0(q); if (q < 520) bhav(p, q, "shaant", 507, "shaant"); else bhav(p, q, "shaant", 524, "gussa"); p.b.b[1].uth += q < 524 ? .10 * mola1(q, 510) : 0; double a = mola1(q, 524); haath(p, {-.56, -1.02}, {-.08, -1.14}, {.56, -1.02}, {.08, -1.14}); haath(p, {-.62, -1.05}, {-.44, -.98}, {.62, -1.12}, {.16, -1.36}, a); p.jhuk += 0; p.tilt += -4 * a; p.ulta = false;
   sprite(Q, q, {0, .72, 0}, .53, [&](Canvas& c) { c.scale(sx, 1); don(c, p); }, {-3.4, 3.4, -4.6, 1.3}, Sp().chao(0)); if (q >= 525 && q < 543) { Visto v = Q.proj(q, {.10, .6, 1.26}); Q.estrela(v.p.x, v.p.y, 210 * std::sin(PI * (q - 525) / 18.), "#FFF6D8", 1, q * 3.); }
 }
 // ================= E. "Team haar rahi thi, hukm aaya: Kaiser ko utaro!"
-inline void cE(Quadro& Q, int q) {
+inline void cE(Quadro& Q, double q) {
   { Mudra p = P0(q); bhav(p, q, "shaant", 566, "darr"); double u = mola1(q, 566), t = .02 * std::sin(q * 1.7); haath(p, {-.62, -1.45}, {-.50 + t, -2.02}, {.62, -1.45}, {.50 + t, -2.02}, u); p.tilt += 5 * std::sin(q * .5); rakho3(Q, q, {.10, .30, 0}, .50, coach, p); }
   { Mudra p = P0(q); bhav(p, q, "gussa", 594, "dahad"); double u = mola1(q, 591, .5); haath(p, {-.62, -1.10}, {-.44, -1.02}, {.62, -1.62}, {.72, -1.98}); haath(p, {-.62, -1.10}, {-.44, -1.02}, {.62, -1.46}, {1.00, -1.62}, u); ghumao(p, .8); p.jhuk += 5 * u; p.D = [](Canvas& c, V2 h) { V2 z = h + V2{.20, -.02}; c.drawPath(cur({h, z}), S(.086, L)); c.drawPath(cur({h, z}), S(.050, "#FFFFFF")); }; rakho3(Q, q, {3.20, 1.60, 2.0}, .52, don, p, false, 2.0); }
   Mudra p = P0(q); if (q < 622) bhav(p, q, "ghamand", 615, "hairaan"); else bhav(p, q, "hairaan", 630, "darr"); double u = mola1(q, 622), kh = sobe(q, 622, 6); p.pE = {-.10, -.38 * (1 - kh)}; p.pD = {.10, -.38 * (1 - kh)}; haath(p, {-.62, -1.05}, {-.40, -.80}, {.60, -1.10}, {.36, -1.48}); haath(p, {-.62, -1.30}, {-.46, -1.78}, {.62, -1.30}, {.46, -1.78}, u); p.tilt += -8 * u; if (q < 623) p.D = [](Canvas& c, V2 h) { juice(c, h, 0); }; const double X = 3.20; rakho3(Q, q, {X, .52, -.19 * (1 - kh) + uchh(q, 622, 9, .06)}, .50, kaiser, p);
   if (q >= 623) { double t = q - 623, z = max(.07, .62 - .0045 * t * t), an = min(100., t * 11); cheez(Q, q, {X + .25 + .012 * min(t, 11.), .36, z}, .5, [&](Canvas& c) { juice(c, {0, 0}, an); if (t > 11) for (int i = 0; i < 7; i++) { double s = (t - 11) / 8., a = rad(-165 + i * 25); if (s < 1) cheia(c, el((.1 + .5 * s) * std::cos(a), (.1 + .5 * s) * std::sin(a) + .4 * s * s, .045 * (1.1 - s), .05 * (1.1 - s)), F("#FF9A20"), .010); } }); }
 }
 // ================= F. "Kaiser fence kooda aur fans se bhid gaya. Red card!"
-inline void cF(Quadro& Q, int q) {
+inline void cF(Quadro& Q, double q) {
   double g = sobe(q, 676, 10) * (1 - sobe(q, 724, 10)); for (int i = 0; i < 3; i++) { Mudra f = P0(q, i * 2.); f.rang = i; if (q < 676) bhav(f, q, "gussa", 660 + i * 2, "hairaan"); else if (q < 726) f.b = bhaav(i == 1 ? "hairaan" : "gussa"); else bhav(f, q, "hairaan", 728 + i * 2, "thahaka"); double h = .06 * std::sin(q * .6 + i), a = std::sin(q * .16 + i * 2.1); haath(f, {-.60, -1.42}, {-.60 - h, -1.90 + h}, {.60, -1.42}, {.60 + h, -1.90 - h}); f.jhuk += g * ((i - 1) * 24 + 8 * a); rakho3(Q, q, V3(-.45 + i * .80, 1.55 + .15 * (i % 2), .05 * std::fabs(std::sin(q * .35 + i))) * (1 - g) + V3(.35 + (i - 1) * .46, 1.45, .10 + .10 * max(0., a)) * g, .46, fan, f); }
   double k = limita((q - 645) / 16., 0., 1.), j = limita((q - 661) / 18., 0., 1.), w = limita((q - 721) / 13., 0., 1.); Mudra p = P0(q, 1);
   if (q < 679) { if (q < 646) p.b = bhaav("shak"); else bhav(p, q, "shak", 649, q < 661 ? "zor" : "dahad"); if (q >= 645 && j <= 0) daud(p, q, .75); ghumao(p, j > .5 ? 0 : 1); if (j > 0) { haath(p, {-.62, -1.50}, {-.72, -2.00}, {.62, -1.50}, {.72, -2.00}, min(1., j * 5)); p.pE = {-.26, -.24}; p.pD = {.34, -.18}; p.jhuk += 12 * (1 - 2 * j); } rakho3(Q, q, {-1.75 + 1.25 * k + .85 * j, .30 + (j > .45 ? .95 * sobe(j, .45, .4) : 0), .62 * 4 * j * (1 - j) + .02}, .50, kaiser, p); }
@@ -77,7 +73,7 @@ inline void cF(Quadro& Q, int q) {
   if (q >= 721) { bhav(p, q, "hairaan", 738, "chupi_khushi"); p.jhuk = 350 * (1 - w) * (1 - w); double gh = rad(p.jhuk); p.pE = {-.42, -.52}; p.pD = {.42, -.52}; haath(p, {-.62, -1.50}, {-.72, -2.00}, {.62, -1.50}, {.72, -2.00}); haath(p, {-.62, -.98}, {-.52, -.62}, {.62, -.98}, {.52, -.62}, sobe(q, 731, 5)); if (q > 737) for (auto& a : p.b.a) a.gx = -.6; double d = q - 734; if (d > 0) p.dab -= .16 * std::exp(-d * .3) * std::cos(d * .8); sprite(Q, q, V3(.45, 1.10, .15) * (1 - w) + V3(.64, .42, -.27) * w + V3(-.65 * std::sin(gh), 0, .65 * (1 - std::cos(gh)) + .60 * 4 * w * (1 - w)), .50, [&](Canvas& x) { kaiser(x, p); }, {-4.4, 4.4, -4.6, 4.6}, Sp().chao(p.jhuk > 30 ? -9 : 0)); poeira(Q, q, V3(.64, .38, .02), .5, 734, 8, Po().cor({"#6A9A60", "#A8C88A", "#E0F0D0"})); }
 }
 // ================= H. "Don bhadka. Kaiser bola, Wo aapko chor keh rahe the, aap mere pita jaise hain. Saza? 6 mahine ka naya contract!"
-inline void baadal(Quadro& Q, int q, double a, double b, V3 sir) {
+inline void baadal(Quadro& Q, double q, double a, double b, V3 sir) {
   if (q < a || q >= b) return; double k = min(mola1(q, a, .5), 1.05) * min(1., (b - q) / 5.); Visto v = Q.proj(q, sir); double X = limita(v.p.x - 130, 510., 570.), Y = 370; for (int i = 0; i < 2; i++) { double u = .40 + .30 * i, r = (34 - 11 * i) * k; V2 o{X + 150 + (v.p.x - X - 150) * u, Y + 262 + max(90., v.p.y - 20 - Y - 262) * u}; Q.pinta([&](Canvas& c) { c.drawPath(el(o.x, o.y, r, r), S(20, L)); c.drawPath(el(o.x, o.y, r, r), F("#FFFFFF")); }); }
   Q.pinta([&](Canvas& c) { c.translate(X, Y); c.scale(k); vector<array<double, 3>> g; for (int i = 0; i < 12; i++) { double t = rad(i * 30), w = 1 + .02 * std::sin(q * .15 + i); g.push_back({330 * std::cos(t) * w, 165 * std::sin(t) * w, 105}); } Path p = guchchha(g); p.addPath(el(0, 0, 340, 190)); c.drawPath(p, S(26, L)); c.drawPath(p, F("#FFFFFF"));
     c.save(); c.clipPath(p); for (int i = 0; i < 3; i++) { Mudra f = P0(q, i * 2.); f.rang = i; f.b = bhaav("dahad"); double h = .08 * std::sin(q * .7 + i * 2); haath(f, {-.60, -1.42}, {-.58, -1.86 + h}, {.60, -1.42}, {.58, -1.86 - h}); f.tilt += 6 * std::sin(q * .5 + i); c.save(); c.translate(-240 + i * 240, 440 + (i % 2) * 18 + 10 * std::sin(q * .6 + i)); c.scale(192); fan(c, f); c.restore(); } c.restore(); }); titulo(Q, q, a + 12, b - 4, "CHOR!", V2{X, 185}, 120, "#FF4A3A");
@@ -98,7 +94,7 @@ inline Mudra dH(double q) {
   Mudra e = P0(q, 2); bhav(e, q, "shak", 936, "thahaka"); double g = sobe(q, 958, 12), z = mola1(q, 946, .5); e.dab += .025 * std::sin(q * .85); ghumao(e, .6); haath(e, {-.62, -1.20}, {-.40, -.92}, {.64, -1.10}, {.40, -.92}); haath(e, {-.60, -1.40}, {-.40, -1.62}, {.64, -1.10}, {.30, -1.00}, z); haath(e, {-.64, -1.30}, {-.62, -1.50}, {.70, -1.40}, {1.02, -1.42}, g);
   e.E = [q, z](Canvas& c, V2 h) { if (q < 944) return; double k = .95 * min(1.1, z); contract(c, {h.x, h.y - .16}, k, -6 + 3 * std::sin(q * .3), 1); c.save(); c.translate(h.x + .02, h.y - .08); c.rotate(-14); c.scale(k); c.drawPath(ret(-.24, -.075, .24, .075, .02), F("#FFFFFF", .85)); c.drawPath(ret(-.24, -.075, .24, .075, .02), S(.020, "#D81E2C")); letra(c, "6 MAHINE", 0, 0, .092, "#D81E2C", .42, 0); c.restore(); }; return mila(d, e, jod(q, 934));
 }
-inline void cH(Quadro& Q, int q) {
+inline void cH(Quadro& Q, double q) {
   bool aage = DH(q).y > KH(q).y; auto K = [&] { rakho3(Q, q, KH(q), .50, kaiser, kH(q), true); }; auto D = [&] { if (q >= 748) rakho3(Q, q, DH(q) + V3(q > 757 && q < 772 ? .012 * std::sin(q * 2.3) : 0, 0, 0), .52, don, dH(q)); }; if (aage) D(), K(); else K(), D();
   if (q > 757 && q < 780) for (int s : {-1, 1}) { Visto v = Q.proj(q, DH(q) + V3(s * .27, -.1, 1.42 + .02 * (q - 757))); Q.brilho(v.p.x, v.p.y, 60 + 3 * (q - 757), "#FFFFFF", .7 * max(0., 1 - (q - 757) / 22.)); }
   baadal(Q, q, 815, 860, KH(q) + V3(0, 0, 1.42));
@@ -106,13 +102,13 @@ inline void cH(Quadro& Q, int q) {
   chaka(Q, KH(q) + V3(-.13, -.1, 1.22), q, 991, 17, 170);
 }
 // 14. End card
-inline void cZ(Quadro& Q, int q) {
+inline void cZ(Quadro& Q, double q) {
   Mudra p = P0(q); if (q < 1050) bhav(p, q, "shaant", 1014, "khush"); else bhav(p, q, "khush", 1056, "aankh_maar"); double u = mola1(q, 1014), h = .10 * std::sin(q * .5); haath(p, {-.70, -1.20}, {-.34, -.92}, {.64, -1.46}, {.66 + h, -2.02}, u); rakho3(Q, q, {0, .15, uchh(q, 1014, 12, .10)}, .50, kaiser, p); confete(Q, q, 1016, V3(0, .4, 1.3), 80, {2.4, 1.2}, 1.6, 4, 90);
   struct B { const char* t; const char* cor; int a; }; static const B L3[] = {{"LIKE", "#E8322E", 1016}, {"SHARE", "#2A7AE0", 1026}, {"SUBSCRIBE", "#E8322E", 1036}}; for (int i = 0; i < 3; i++) { auto& b = L3[i]; if (q < b.a) continue; double k = salta(q - b.a, .8, .35, .55) * (1 + .035 * std::sin((q - b.a) * .22)), X = i == 0 ? 300 : i == 1 ? 780 : 540, Y = i < 2 ? 1290 : 1460, W = i < 2 ? 200 : 330; Q.pinta([&](Canvas& c) { c.translate(X, Y); c.scale(k); c.drawPath(ret(-W, -62, W, 62, 34), S(24, "#241822")); c.drawPath(ret(-W, -62, W, 62, 34), F(b.cor)); c.drawPath(ret(-W + 16, -50, W - 16, -22, 14), F("#FFFFFF", .22)); letra(c, b.t, 0, 4, 78, "#FFFFFF", 0, .10, "#241822"); }); }
 }
 inline vector<Clipe> planos() {
   Tons ts{.csombra = "#3A2A5A", .esc = "#5A4A88", .luz = "#FFE0A8", .ar = {"#F2B8A0", 10, 70, .30}, .florada = .24, .vinheta = .18, .ganho = {1.08, 1.07, 1.05}}, td{.csombra = "#2E4A5A", .esc = "#5A7A9A", .luz = "#FFF0C8", .ar = {"#D8E8FF", 14, 120, .30}, .florada = .22, .vinheta = .18, .ganho = {1.06, 1.06, 1.05}}, tr{.csombra = "#1E2050", .esc = "#4A50A0", .luz = "#FFF2D8", .ar = {"#6A78D0", 10, 60, .28}, .florada = .30, .vinheta = .20, .ganho = {1.12, 1.11, 1.12}}, tl{.csombra = "#5A3A4A", .esc = "#7A6A8A", .luz = "#FFE8C0", .florada = .22, .vinheta = .20, .ganho = {1.10, 1.08, 1.06}}, to{.csombra = "#3A1428", .esc = "#6A3A5A", .luz = "#FFD090", .florada = .28, .vinheta = .26, .ganho = {1.16, 1.12, 1.10}};
-  auto C = [](const char* n, int a, int b, V3 s, const Tons& t, function<void(Mundo&)> w, function<void(Quadro&, int)> f, vector<Nazar> N, vector<Tranco> tr = {}) { return Clipe{.nome = n, .q0 = a, .q1 = b, .cam = raah(a, b, N), .mac = .5, .sol = s, .tons = t, .treme = std::move(tr), .mundo = std::move(w), .cena = std::move(f)}; };
+  auto C = [](const char* n, int a, int b, V3 s, const Tons& t, function<void(Mundo&)> w, function<void(Quadro&, double)> f, vector<Nazar> N, vector<Tranco> tr = {}) { return Clipe{.nome = n, .q0 = a, .q1 = b, .cam = raah(a, b, N), .mac = .5, .sol = s, .tons = t, .treme = std::move(tr), .mundo = std::move(w), .cena = std::move(f)}; };
   return {
     C("A", 0, 242, SOL, ts, shaam, cA, {{0, 0, {-2.4, -4.4, 3.0}, {.2, 1.2, 1.2}, 1000}, {32, 50, {-.55, -2.25, 1.28}, {0, .15, 1.02}, 1100}, {60, 40, {.14, -1.62, 1.08}, {0, .15, 1.04}, 1200}, {100, 48, {-.95, -1.50, .34}, {-.26, .2, .44}, 1090}, {135, 62, {.34, -2.40, 1.12}, {.18, .2, .98}, 1080}, {159, 38, {.62, -1.02, 1.32}, {.58, .12, 1.24}, 1180}, {196, 46, {-.24, -1.46, 1.10}, {-.40, .2, 1.06}, 1180}, {228, 50, {-.02, -1.12, 1.12}, {-.40, .2, 1.10}, 1230}}, {{129, .012, 5}, {149, .014, 5}}),
     C("B", 224, 420, SOL, tl, aainaSet, cB, {{0, 0, {-2.0, -1.95, 1.35}, {-.35, .8, 1.02}, 1030}, {262, 48, {-1.0, -1.75, 1.15}, {-.18, .75, 1.10}, 1110}, {296, 50, {-.55, -1.20, 1.16}, {-.05, .75, 1.14}, 1160}, {323, 44, {.30, -1.20, .32}, {-.42, .6, .56}, 1080}, {354, 58, {.05, -1.45, 1.02}, {-.52, .6, .98}, 1120}, {378, 40, {-.95, -1.25, 1.10}, {-.52, .6, 1.02}, 1140}, {405, 40, {-.42, -.86, 1.16}, {-.52, .6, 1.00}, 1140}}),

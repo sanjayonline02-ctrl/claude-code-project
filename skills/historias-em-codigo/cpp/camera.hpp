@@ -1,6 +1,8 @@
 // camera.hpp : o clipe (uma cena), as chaves de camera e o caminho continuo dela.
 #pragma once
 #include "base.hpp"
+/// quadros da historia (30 por segundo) para cada quadro do filme. 24 fps = 1.25. As falas, os cortes e as chaves continuam em 30
+inline double& PASSO() { static double p = 1; return p; }
 struct Quadro; struct Mundo;                                   // efeitos.hpp e mundo.hpp
 /// C = lugar; R = colunas (direita, baixo, frente); f = lente em px de 1080; F = distancia do foco
 struct Cam { V3 C; M3 R; double f = 1300, F = 5; };
@@ -16,7 +18,7 @@ struct Tons { string csombra = "#5A2E5E", esc = "#7A5C9C", luz = "#FFE6B8"; Ar a
 struct Emenda { string de, para; double q; double dx, dy; string objeto; double forca = .030; };
 struct Clipe {
   string nome; int q0 = 0, q1 = 0; vector<Chave> cam; double mac = 0; V3 sol{-.5, .4, -.75}; Tons tons; vector<Tranco> treme; function<V3(double)> segue; vector<pair<double, double>> fo; function<double(double)> ab; double realce = 1, viva = 1, chao = .12; bool prof = true;
-  function<void(Mundo&)> mundo; function<void(Quadro&, int)> cena;
+  function<void(Mundo&)> mundo; function<void(Quadro&, double)> cena;
   struct Corrida { bool tem = false; double q = 0, dx = 0, dy = 0, f = 0; } sai, entra; vector<array<double, 8>> trilha; int t0 = 0;
   /// caminho unico: liga as chaves e passa um filtro em sino no tempo. A velocidade muda macia e nunca zera
   void prepara() {

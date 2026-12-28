@@ -8,9 +8,9 @@ Har character aur har cheez apni alag file me hai. Sab kuch original hai, code s
 | `parts/` | `eyebrows`, `eyes`, `mouths` alag files; `expressions` me har bhaav ke numbers; `head`, `face` jodte hain |
 | `objects/` | 12 cheezein 3D me: deewar, chhat, zameen, counter, shelf, takhti, bulb, maala, matka, kulhad, bharni, peti. Kahani ke set: `maidan`, `darshak` (uchhalti bheed), `stadium` (goal, jhanda, batti, scoreboard, bench, jaali), `kamra` (locker room, office, balcony) |
 | `props/` | haath me pakadne wali 2D cheezein: ketli, kulhad_haath, dhaar, bhaap, `khel` (card, football, contract, kalam, kanghi, juice), `jhagda` (dhool ka gola) |
-| `base/` | `outline` (bahar moti, andar patli line), `pose` (haath, jhukaav, 3/4 view, animation helpers, `bole` = awaaz se muh), `body` (kapde, dhad, taangein, `bazu` = judi hui aasteen aur safed haath), `camera` (`raah`: camera jo kabhi nahi rukta) |
+| `base/` | `outline` (bahar moti, andar patli line), `pose` (haath, jhukaav, 3/4 view, animation helpers, `bole` = awaaz se muh), `body` (kapde, dhad, taangein, `bazu` = judi hui aasteen aur safed haath), `camera` (`raah`: camera jo kabhi nahi rukta), `harkat` (`daud` daudna, `uchh` uchhalna, `chaka` chamak) |
 | `scenes/chai-tapri/` | manzoor kiya hua scene: 8 shots, 12 s, 1 se 2 s ka har shot |
-| `scenes/kaiser/` | Carlos Kaiser: 8 scenes, 36.7 s, har scene me ek lagataar camera, awaaz ke shabdon se bandha. Pehle `python3 videos/kaiser/sync.py` (captions, muh, awaaz), phir `sh library/render.sh rascunho kaiser` |
+| `scenes/kaiser/` | Carlos Kaiser: 8 scenes, 36.7 s, har scene me ek lagataar camera, awaaz ke shabdon se bandha. Pehle `python3 .claude/skills/hindi-kahani-reels/scripts/sync.py videos/kaiser library/scenes/kaiser --card 3.067` (captions, muh, awaaz), phir `sh library/render.sh som kaiser` (music aur sound), phir `sh library/render.sh rascunho kaiser` |
 | `sheets/`, `previews/` | character sheets, transparent PNG, object photos |
 | `estilo.md` | style ke saare numbers |
 | `catalog.json` | poori list |

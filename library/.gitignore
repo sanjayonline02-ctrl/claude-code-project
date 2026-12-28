@@ -2,4 +2,5 @@ _obra/
 prova.jpg
 /scenes/**/*.mp4
 scenes/*/som/mix.wav
+scenes/*/som/voz.wav
 /scenes/*/alag/

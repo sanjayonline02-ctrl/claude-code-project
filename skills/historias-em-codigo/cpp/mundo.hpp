@@ -38,7 +38,7 @@ struct Nevoa { string cor; double d0 = 0, d1 = 1, max = 0; };     // cor que tom
 struct Material {
   F3 cor{.5f, .5f, .5f}; Tex tex, alt; double eu = 1, ev = 1; float fb = .3f, rug = .75f, met = 0, esp = .3f, emi = 0; F3 cemi{}; F3 tinta{1, 1, 1}; bool vcor = false, alfa = false, crua = false, corta = false; int classe = PINTADA; bool some = false; F3 nev{}; float n0 = 0, n1 = 1, nm = 0;   // crua: cor final, sem luz; some: vidro de fundo, so a camera ve; corta: textura nao repete
   function<void(Aqui&)> pinta;                                    // pintura por conta (chao, por exemplo)
-  function<void(Canvas&, int)> desenho; int dw = 0, dh = 0;       // quadro com desenho que muda no tempo
+  function<void(Canvas&, double)> desenho; int dw = 0, dh = 0;       // quadro com desenho que muda no tempo
 };
 typedef shared_ptr<Material> Tinta;
 struct Aqui { F3 p, mundo, cor, n; V2 uv; float rug, met, esp, dist, lod; F3 emi{}, rampa{}; float relevo = 0; const Material* m; float sorte; };   // rampa: para onde o relevo sobe (metros por metro)
@@ -53,7 +53,7 @@ inline Tinta mtex(const string& tex, V2 esc = {1, 1}, OpTex o = {}) { auto m = s
 /// a pintura como ela e, sem luz por cima
 inline Tinta memi(const string& tex, V2 esc = {1, 1}, double ganho = 1, bool alfa = false) { auto m = std::make_shared<Material>(); m->tex = textura(tex); m->eu = esc.x; m->ev = esc.y; m->tinta = F3(ganho, ganho, ganho); m->crua = true; m->alfa = alfa && m->tex->alfa; m->corta = alfa; m->classe = LISA; return m; }
 /// quadro desenhado na hora: fn(canvas em px, quadro)
-inline Tinta mdesenho(int w, int h, function<void(Canvas&, int)> fn, double rug = .6) { auto m = std::make_shared<Material>(); m->desenho = std::move(fn); m->dw = w; m->dh = h; m->rug = float(rug); m->classe = LISA; m->corta = true; return m; }
+inline Tinta mdesenho(int w, int h, function<void(Canvas&, double)> fn, double rug = .6) { auto m = std::make_shared<Material>(); m->desenho = std::move(fn); m->dw = w; m->dh = h; m->rug = float(rug); m->classe = LISA; m->corta = true; return m; }
 // ------------------------------------------------------------------ objetos
 struct No {
   No* pai = nullptr; Lugar l; function<Lugar(double)> move; function<bool(double)> vis; shared_ptr<Malha> malha; function<void(double, Malha&)> viva; vector<Tinta> tintas; double contorno = 0; bool sombra = true, rebate = true, camera = true, funda = true; double tamanho = 1; int id = 0;   // funda: entra no mapa de distancia (falso = nevoa fina que nao tapa personagem)
