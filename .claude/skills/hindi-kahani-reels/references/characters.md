@@ -43,7 +43,9 @@ Exaggerate. If you cannot read it at 540x960 in half a second, push it further.
 4. Draw parts with `cheia(c, path, paint)` for the thin inner line. Fabric uses `kapda({light, colour, shade})` so there is light on one side.
 5. Arms: `bazu(...)` (sleeve joined to the shoulder, white hand). `baanh` is the old arm, kept only for the approved chai-tapri trio.
 6. Support `p.vira` (0 front, 1 three-quarter) so one file gives both views.
-7. Show a sheet: six basics, front and three-quarter, with eyebrow/eye/mouth also exported alone. `sh library/render.sh sheets` does it; add the character to `library/sheets/characters.cpp`.
+7. Show a sheet: six basics, front and three-quarter, with eyebrow/eye/mouth also exported alone. `sh library/render.sh sheets` does it, `SIRF=name` in front builds only that one. Add the character to `library/sheets/characters.cpp` (include + one row; the last number is the full height with hat, too small crops the hat). A moustache drawn in the character's own file is not in the separate mouth picture.
+8. Hats: raised eyebrows slide under a brim. Use a small `Shakl` lift and a higher brim, and check `darr` and `hairaan`. A moustache needs the same check against the open mouth and the pupils.
+9. Register it in `library/README.md` and `library/catalog.json`; mark it as waiting for approval until the user has seen it.
 
 ## Poses
 `Mudra p = P0(q)` is a breathing neutral pose. Then:
@@ -53,6 +55,8 @@ Exaggerate. If you cannot read it at 540x960 in half a second, push it further.
 - `ghumao(p)` turns to three-quarter view; `p.pE`/`p.pD` lift a foot; `p.jhuk` leans the body, `p.tilt` the head.
 - `mila(a, b, u)` blends two poses. Always blend when the body changes: a jump from one pose to another looks like a missing frame.
 - `p.E` / `p.D` draw something in the left / right hand at the hand's position, so it cannot float.
+- The prop is painted over the hand. To look held, redraw the hand on top with `panja`.
+- Held in **both** hands (letter, newspaper): `p.E` is painted before the right arm, so the right sleeve would cover it. Draw the prop in `p.D`, then redraw both hands with `panja`. Hand positions in `haath` get each character's own offset (`dy` in its file: Kaiser -.26, coach -.06, guard -.40 and x × 1.15); add it when you compute the second hand.
 - Running, jumping and glints: `library/base/harkat.hpp`.
 - `rakho3(Q, q, position, size, character, p, mirrored)` puts the character in the scene. Size about .50.
 

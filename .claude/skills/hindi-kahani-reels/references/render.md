@@ -1,5 +1,7 @@
 # Rendering
 
+Still frames: `prova` deletes the previous stills, so zoom before the next run. 6 or 12 frames fill the sheet.
+
 ```sh
 sh library/render.sh prova NAME A:20,60 B:150     # a few frames -> scenes/NAME/prova.jpg (seconds)
 sh library/render.sh medir NAME                    # does the camera ever stop?

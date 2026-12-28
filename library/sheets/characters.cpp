@@ -1,5 +1,5 @@
 // CHARACTER SHEETS: har character ki sheet (saamne + teen-chauthai, 6 bhaav, bhaunh/aankh/muh alag) aur transparent PNG.
-// Chalao: sh library/render.sh sheets
+// Chalao: sh library/render.sh sheets   (sirf ek: SIRF=bhola sh library/render.sh sheets)
 #define main engineMain   // engine ka apna main yahan nahi chahiye
 #include "historia.hpp"
 #undef main
@@ -51,7 +51,7 @@ int main(int n, char** v) {
   if (const char* s = getenv("SKILL")) PASTA_SKILL() = s;
   fs::path out = n > 1 ? v[1] : "previews"; fs::create_directories(out);
   const vector<Kaun> K = {{"amma", "AMMA", "", "#C42272", amma, S_amma, 2.9}, {"chhotu", "CHHOTU", "", "#2F6CE0", chhotu, S_chhotu, 2.95}, {"bhola", "BHOLA DOODHWALA", "", "#2E8A50", bhola, S_bhola, 3.1}};
-  vector<std::thread> T; for (auto& k : K) T.emplace_back([&k, out] {
+  const char* sirf = getenv("SIRF"); vector<std::thread> T; for (auto& k : K) if (!sirf || k.id == string(sirf)) T.emplace_back([&k, out] {
     sheet(k, out); const char* pn[3] = {"bhaunh", "aankh", "muh"};
     for (auto& b : BH) { for (int i = 0; i < 2; i++) png(out / "png" / k.id / (string(i ? "teen-chauthai_" : "saamne_") + b.id + ".png"), banao(k, mudra(b.id, i), 700, 900, 262, 860)); for (int r = 0; r < 3; r++) png(out / "png" / k.id / "parts" / (string(b.id) + "_" + pn[r] + ".png"), part(k, b.id, 1 << r, 400, 260, 560)); }
     printf("%s\n", k.id.c_str()); fflush(stdout); });

@@ -38,3 +38,14 @@ Add a line whenever the user corrects something. Keep the reason: it helps with 
 | Voice 3 dB quieter in the film | mono to stereo in ffmpeg | `volume=3dB` (already in `sync.py`) |
 | Draft frames lost | a library file was edited, so it recompiled | finish edits first, or use `--so` |
 | "1988" recorded, sources unsure | fact checked after the voice | settle disputed facts before recording |
+
+## Found by the four reviewers on the first Kaiser draft
+- One face held for 3 s in the opening. The first 3 s need the most changes, not the fewest, and the hook object (the red card) belongs in the first frame.
+- A joke gesture (crossed fingers) had left the frame before the line it belongs to was spoken.
+- The hero was cropped at the punch line, and the prop with the punch line on it was too small to read on a phone.
+- Every character raised both hands beside the head for shock, anger and fear alike. Give each person their own, asymmetric gesture.
+- In three-quarter view the far arm is painted behind the body, so a hand brought to the chest or chin disappears and leaves a stump. When that hand is in front of the torso, paint the arm last.
+- A character lying down sank into the ground: raise the body until the whole head outline is clear, and give it a long contact shadow.
+- Depth blur wiped the face off characters who were in frame but not in focus. Keep any visible face in focus, or keep it out of frame.
+- A thrown character spun across the referee and the card on the very word "red card". Check the path against whatever the word names.
+- With the sound off, a thought bubble did not say who was being called a thief. Put the person it is about inside the bubble.

@@ -25,6 +25,9 @@ Moves **overlap**: the next one starts 9-39 frames before the previous one ends.
 - Vary side, height and distance: low by the ground, over a shoulder, close on a face.
 - Shake (`Tranco`) only on hits, .01-.03 strong, 5-7 frames.
 
+## Short test scenes
+A few seconds without voice need no captions, end card or sound: one clip, `.emendas = {}` in `historia.cpp`, one line in `scenes.tsv`. If the brief leaves out *why* something happens (what is in the letter?), choose something simple, show it, and say it was your idea.
+
 ## Writing it (`library/base/camera.hpp`)
 ```cpp
 raah(0, 242, {
@@ -34,7 +37,7 @@ raah(0, 242, {
   {60,  40, {.14, -1.62, 1.08}, {0, .15, 1.04}, 1200},
 })
 ```
-x is right, y is away from the camera, z is up, in metres. Characters are about 1.3 m tall and stand near y = 0 to 1. The camera has negative y. Put the last arrival slightly after the scene's end so it is still moving into the wipe. Clips built from `raah` need `.mac = .5`.
+x is right, y is away from the camera, z is up, in metres. Characters are about 1.3 m tall and stand near y = 0 to 1. The camera has negative y. Framing at lens 1100: 1.9-2.2 m away = whole body with air, 1.5 m = whole body tight, 1.2 m = head to knees, 1.0 m = face and chest. Decide from the first frame how big the hero is: at least 40 % of the height, a small person in a big lawn does not stop anyone. Put the last arrival slightly after the scene's end so it is still moving into the wipe. Clips built from `raah` need `.mac = .5`.
 
 ## Wipes
 ```cpp
@@ -48,4 +51,8 @@ x is right, y is away from the camera, z is up, in metres. Characters are about 
 ```sh
 sh library/render.sh medir NAME      # reports any place where the camera stands still
 ```
+It prints "ok" as long as nothing stops completely, so compare the numbers yourself: slowest under 10 % of the peak usually means two moves in opposite directions; overlap them more or turn the first one's end.
+
+**Crop check along the whole shot**, not only at arrivals: whoever is acting or reacting must be fully in frame while their line is spoken, and a gesture that carries the joke must stay visible until the words it belongs to have ended.
+
 Then look at the frames one before, on and one after each arrival, and at each cut -4, 0, +4. A flying or rotating character needs large sprite bounds and a pivot at the body centre, or it gets cropped.
