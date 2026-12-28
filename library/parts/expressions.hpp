@@ -22,6 +22,7 @@ inline Bhaav bhaav(const string& n) {
     {"udaas",   {{{.02, -26, .1}, {.02, -26, .1}}, {{"khuli", 0, .5, 1.15}, {"khuli", 0, .5, 1.15}}, {"udaas", 1.}, 0, true}},
     {"darr",    {{{.10, -20, 0}, {.10, -20, 0}}, {{"gol", 0, 0, 1.2}, {"gol", 0, 0, 1.2}}, {"lehar", 1.2}, 0, false, true}},
     // Kaiser wale
+    {"lalchi",      {{{.09, -12, .7}, {.09, -12, .7}}, {{"gol", .1, .5, 1.45}, {"gol", .1, .5, 1.45}}, {"hansi", 1.35}, .3}},   // laalach, bina laar ke
     {"aankh_maar",   {{{-.01, 8, .5}, {.14, -10, 1.1}}, {{"hansi"}, {"khuli", -.2, 0, 1.15}}, {"hansi", 1.25}, .25}},          // ek aankh maarna
     {"jhootha_dard", {{{.08, -26, -.1}, {.08, -26, -.1}}, {{"kaskar"}, {"kaskar"}}, {"cheekh", 1.05}, .7, true}},              // natak wala dard
     {"jhaank",       {{{.02, -16, .2}, {.13, -6, 1.}}, {{"kaskar"}, {"khuli", .9, .1, 1.2}}, {"tedha", 1.05, .02}, .3}},       // ek aankh khol kar jhaankna
