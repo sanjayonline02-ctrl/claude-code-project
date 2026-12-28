@@ -1,0 +1,18 @@
+// PART 3: MUH. 3 shapes: "hont" (laal honth), "daant" (do bade daant), "moonchh". Haal: seedha, muskaan, hansi, gol, udaas, daant, tedha, lehar, cheekh, jeebh, laar.
+#pragma once
+#include "expressions.hpp"
+inline void muh(Canvas& c, const Shakl& s, const Muh& m, double x, double y, double t) {
+  using est::L; c.save(); c.translate(x + m.x, y); c.scale(m.k); const string hont = s.mu == "hont" ? "#B0304E" : L, andar = "#6E1E34"; double w = s.mu == "hont" ? .032 : .034;
+  auto khula = [&](const Path& p, double yd, double hd, double jy, double jr) { c.drawPath(p, S(w * 2, hont)); c.drawPath(p, F(andar)); c.save(); c.clipPath(p); c.drawPath(el(0, jy, jr, jr * .62), F("#F27A8C")); if (hd > 0) { c.drawRect(-.4, yd - .2, .4, yd + hd, F("#FFFDF8")); if (s.mu == "daant") c.drawRect(-.020, yd - .2, .024, yd + hd + .01, F(andar)); else c.drawLine(0, yd - .1, 0, yd + hd, S(.010, "#C9B8C0")); } c.restore(); };
+  if (m.t == "seedha") c.drawLine(-.075, 0, .075, 0, S(w, hont)); else if (m.t == "muskaan") { c.drawPath(cur({{-.15, -.035}, {0, .040}, {.15, -.035}}), S(w, hont)); for (int k : {-1, 1}) c.drawLine(k * .150, -.060, k * .172, -.020, S(w * .8, hont)); }
+  else if (m.t == "hansi") { Path p; p.moveTo(-.18, -.07).cubicTo(-.06, -.035, .06, -.035, .18, -.07).cubicTo(.17, .09, .08, .135, 0, .135).cubicTo(-.08, .135, -.17, .09, -.18, -.07).close(); khula(p, -.07, .070, .13, .10); }
+  else if (m.t == "gol") khula(el(0, .02, .070, .092), -.09, s.mu == "daant" ? .055 : .0, .10, .06); else if (m.t == "udaas") c.drawPath(cur({{-.12, .045}, {0, -.030}, {.12, .045}}), S(w, hont));
+  else if (m.t == "daant") { Path p = ret(-.155, -.055, .155, .065, .045); c.drawPath(p, S(w * 2, hont)); c.drawPath(p, F("#FFFDF8")); c.drawLine(-.15, .005, .15, .005, S(.014, L)); for (double u : {-.09, -.03, .03, .09}) c.drawLine(u, -.05, u, .06, S(.014, L)); }
+  else if (m.t == "tedha") c.drawPath(cur({{-.13, .020}, {-.02, .030}, {.10, -.030}, {.135, -.065}}), S(w, hont)); else if (m.t == "lehar") { Linha P; for (int i = 0; i <= 8; i++) P.push_back({-.14 + i * .035, .022 * std::sin(i * PI / 2 + t * 22)}); c.drawPath(cur(P), S(w, hont)); }
+  else if (m.t == "cheekh") khula(el(0, .05, .13, .15), -.12, .05, .17, .11);
+  else if (m.t == "jeebh") { khula(ret(-.15, -.075, .15, .10, .08), -.09, .055, .12, .02); Path j; j.moveTo(-.080, .02).cubicTo(-.095, .20, -.06, .27 + .02 * std::sin(t * 30), 0, .27 + .02 * std::sin(t * 30)).cubicTo(.06, .27, .095, .20, .080, .02).close(); cheia(c, j, F(gl({0, 0}, {0, .27}, {"#F27A8C", "#E8303E"})), .020); c.drawLine(0, .06, 0, .19, S(.013, "#A81E34")); }
+  else if (m.t == "laar") { Path p; p.moveTo(-.15, -.05).cubicTo(-.05, -.02, .05, -.02, .15, -.05).cubicTo(.14, .09, .06, .12, 0, .12).cubicTo(-.06, .12, -.14, .09, -.15, -.05).close(); khula(p, -.05, .05, .12, .09); double d = .10 + .06 * std::fabs(std::sin(t * 4)); c.drawLine(.10, .06, .105, .06 + d, S(.050, L)); c.drawLine(.10, .06, .105, .06 + d, S(.028, "#BFE6F8")); }
+  c.restore();
+}
+/// moonchh: apna alag piece, muh ke saath hilti hai
+inline void moonchh(Canvas& c, double x, double y, double k) { c.save(); c.translate(x, y); c.scale(k); Path p; p.moveTo(0, -.035).cubicTo(.08, -.085, .20, -.055, .245, .055).cubicTo(.250, .105, .215, .135, .185, .115).cubicTo(.150, .040, .060, .045, 0, .030).cubicTo(-.060, .045, -.150, .040, -.185, .115).cubicTo(-.215, .135, -.250, .105, -.245, .055).cubicTo(-.20, -.055, -.08, -.085, 0, -.035).close(); c.drawPath(p, S(.022, est::L)); c.drawPath(p, F("#3A2A30")); for (int s : {-1, 1}) c.drawPath(cur({{s * .05, -.030}, {s * .13, -.030}, {s * .19, .030}}), S(.012, "#7A606A", .8)); c.restore(); }

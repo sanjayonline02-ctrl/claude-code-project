@@ -1,0 +1,148 @@
+{
+ "characters": [
+  {
+   "id": "amma",
+   "file": "characters/amma.hpp",
+   "function": "amma",
+   "brow": "kamaan",
+   "eye": "badam",
+   "mouth": "hont",
+   "sheet": "previews/amma_sheet.jpg",
+   "png": "previews/png/amma/"
+  },
+  {
+   "id": "chhotu",
+   "file": "characters/chhotu.hpp",
+   "function": "chhotu",
+   "brow": "motti",
+   "eye": "gol",
+   "mouth": "daant",
+   "sheet": "previews/chhotu_sheet.jpg",
+   "png": "previews/png/chhotu/"
+  },
+  {
+   "id": "bhola",
+   "file": "characters/bhola.hpp",
+   "function": "bhola",
+   "brow": "jhaadi",
+   "eye": "chhoti",
+   "mouth": "moonchh",
+   "sheet": "previews/bhola_sheet.jpg",
+   "png": "previews/png/bhola/"
+  }
+ ],
+ "expressions": {
+  "main": [
+   "shaant",
+   "khush",
+   "gussa",
+   "darr",
+   "udaas",
+   "shak"
+  ],
+  "extra": [
+   "hairaan",
+   "ghamand",
+   "jalan",
+   "laalach",
+   "jal_gaya",
+   "thahaka"
+  ]
+ },
+ "parts": [
+  "parts/eyebrows.hpp",
+  "parts/eyes.hpp",
+  "parts/mouths.hpp",
+  "parts/head.hpp",
+  "parts/face.hpp",
+  "parts/expressions.hpp"
+ ],
+ "objects": [
+  {
+   "id": "deewar",
+   "file": "objects/deewar.hpp",
+   "preview": "previews/objects/deewar.jpg"
+  },
+  {
+   "id": "chhat",
+   "file": "objects/chhat.hpp",
+   "preview": "previews/objects/chhat.jpg"
+  },
+  {
+   "id": "zameen",
+   "file": "objects/zameen.hpp",
+   "preview": "previews/objects/zameen.jpg"
+  },
+  {
+   "id": "counter",
+   "file": "objects/counter.hpp",
+   "preview": "previews/objects/counter.jpg"
+  },
+  {
+   "id": "shelf",
+   "file": "objects/shelf.hpp",
+   "preview": "previews/objects/shelf.jpg"
+  },
+  {
+   "id": "takhti",
+   "file": "objects/takhti.hpp",
+   "preview": "previews/objects/takhti.jpg"
+  },
+  {
+   "id": "bulb",
+   "file": "objects/bulb.hpp",
+   "preview": "previews/objects/bulb.jpg"
+  },
+  {
+   "id": "maala",
+   "file": "objects/maala.hpp",
+   "preview": "previews/objects/maala.jpg"
+  },
+  {
+   "id": "matka",
+   "file": "objects/matka.hpp",
+   "preview": "previews/objects/matka.jpg"
+  },
+  {
+   "id": "kulhad",
+   "file": "objects/kulhad.hpp",
+   "preview": "previews/objects/kulhad.jpg"
+  },
+  {
+   "id": "bharni",
+   "file": "objects/bharni.hpp",
+   "preview": "previews/objects/bharni.jpg"
+  },
+  {
+   "id": "peti",
+   "file": "objects/peti.hpp",
+   "preview": "previews/objects/peti.jpg"
+  }
+ ],
+ "props": [
+  {
+   "id": "ketli",
+   "file": "props/ketli.hpp",
+   "preview": "previews/objects/ketli.jpg"
+  },
+  {
+   "id": "kulhad_haath",
+   "file": "props/kulhad_haath.hpp",
+   "preview": "previews/objects/kulhad_haath.jpg"
+  },
+  {
+   "id": "dhaar",
+   "file": "props/dhaar.hpp",
+   "preview": "previews/objects/dhaar.jpg"
+  },
+  {
+   "id": "bhaap",
+   "file": "props/bhaap.hpp",
+   "preview": "previews/objects/bhaap.jpg"
+  }
+ ],
+ "scenes": [
+  "scenes/chai-tapri",
+  "scenes/objects-catalog"
+ ]
+}
