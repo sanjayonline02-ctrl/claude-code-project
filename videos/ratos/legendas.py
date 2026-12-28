@@ -32,5 +32,6 @@ x=array.array('f');x.frombytes(raw)
 b=[math.sqrt(sum(v*v for v in x[i:i+1600])/1600) for i in range(0,len(x),1600)]
 r=sorted(v for v in b if v>.01);ref=r[int(len(r)*.9)]
 b=[min(1,v/ref) for v in b]+[0]*NQ
-json.dump({'falas':[],'palavras':[],'boca':[round(v,3) for v in b[:NQ]]},open(D+'/som/tempo.json','w'))
+FALAS=[(.16,3.75),(4.10,6.75),(7.3,8.7),(9.14,11.7),(12.2,13.9),(14.2,17.1),(17.4,20.2),(20.5,22.7),(23.07,26.1),(26.55,29.0),(29.46,31.2),(31.38,35.7)]
+json.dump({'falas':[[a,c,'n',f'frase {i+1}'] for i,(a,c) in enumerate(FALAS)],'palavras':[],'boca':[round(v,3) for v in b[:NQ]]},open(D+'/som/tempo.json','w'))
 print(len(out),'captions; voice',len(x)/48000,'s; frames',NQ)
