@@ -6,6 +6,13 @@
 #include "../characters/amma.hpp"
 #include "../characters/chhotu.hpp"
 #include "../characters/bhola.hpp"
+#include "../characters/kaiser.hpp"
+#include "../characters/don.hpp"
+#include "../characters/referee.hpp"
+#include "../characters/coach.hpp"
+#include "../characters/doctor.hpp"
+#include "../characters/fan.hpp"
+#include "../characters/guard.hpp"
 struct Kaun { string id, naam, kaam, rang; void (*fn)(Canvas&, const Mudra&); const Shakl& (*shakl)(); double oonchai; };
 struct Bh { const char* id; const char* naam; };
 const Bh BH[6] = {{"shaant", "NORMAL"}, {"khush", "KHUSH"}, {"gussa", "GUSSA"}, {"darr", "DARR"}, {"udaas", "UDAAS"}, {"shak", "SHAK"}};

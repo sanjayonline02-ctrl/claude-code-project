@@ -1,0 +1,13 @@
+// JHAGDA: cartoon ladai ka dhool ka gola. Haath, joote, taare nikalte rehte hain. t = second, k = kitna bada (0..1).
+#pragma once
+#include "../base/body.hpp"
+inline void taara(Canvas& c, V2 a, double r, double ang, const string& cor = "#FFD23E") { Linha P; for (int i = 0; i < 10; i++) { double g = rad(ang + i * 36), R = i % 2 ? r * .45 : r; P.push_back(a + V2{std::cos(g), std::sin(g)} * R); } cheia(c, pol(P), F(cor), .016); }
+inline void jhagda(Canvas& c, double t, double k) {
+  c.translate(0, -.95); c.scale(k); auto nikla = [&](int i) { double u = resto(t * 1.9 + i * .37, 1); return std::sin(PI * u); };
+  for (int i = 0; i < 6; i++) { double a = rad(-160 + i * 47 + 14 * std::sin(t * 5 + i)), R = 1.02 + .55 * nikla(i); V2 d{std::cos(a), std::sin(a) * .85}, h = d * R; if (i % 3 == 1) { vara(c, {d * .6, h}, .060); V2 n{-d.y, d.x}; c.drawPath(cur({h, h + n * .16}), S(.115, L)); c.drawPath(cur({h, h + n * .16}), S(.066, i == 1 ? "#E8452E" : "#FFFFFF")); } else { c.drawPath(cur({d * .4, d * (R * .8)}), S(.160, L)); c.drawPath(cur({d * .4, d * (R * .8)}), S(.122, i % 2 ? "#FFC81E" : "#E03A3A")); vara(c, {d * (R * .8), h}); c.drawPath(el(h.x, h.y, .085, .080), F(L)); } }
+  vector<array<double, 3>> g; for (int i = 0; i < 13; i++) { double a = rad(i * 27.7 + 20 * t), R = .60 + .07 * std::sin(t * 13 + i * 2.1); g.push_back({R * std::cos(a) * 1.12, R * std::sin(a) * .88, .27 + .05 * std::sin(t * 17 + i * 1.3)}); } g.push_back({0, 0, .62}); Path p = guchchha(g); cheia(c, p, F(gr({-.2, -.3}, 1.15, {"#FFF6E2", "#EAD0A4", "#B08C66"}, {0, .55, 1})), .034);
+  for (int i = 0; i < 5; i++) { double a = rad(i * 72 + t * 150), R = .36; c.drawPath(cur({{R * std::cos(a), R * std::sin(a)}, {(R + .16) * std::cos(a + .5), (R + .16) * std::sin(a + .5)}, {(R + .05) * std::cos(a + 1.0), (R + .05) * std::sin(a + 1.0)}}), S(.022, "#A07E5C", .9)); }
+  for (int i = 0; i < 4; i++) { double u = resto(t * 2.3 + i * .27, 1), a = rad(-140 + i * 38 + 90 * std::floor(t * 2.3 + i * .27)); taara(c, V2{std::cos(a), std::sin(a) * .8} * (.85 + .75 * u), .17 * std::sin(PI * u) + .02, 60 * u + i * 20, i % 2 ? "#FFFFFF" : "#FFD23E"); }
+}
+/// cross ki hui ungliyan (jhooth ka ishaara): bada haath, halki kinaari taaki gehre kapde par bhi dikhe
+inline void crossUngli(Canvas& c, V2 a) { auto ek = [&](double w, const string& k) { c.drawPath(cur({{a.x + .055, a.y - .03}, {a.x + .020, a.y - .16}, {a.x - .075, a.y - .32}}), S(w, k)); c.drawPath(cur({{a.x - .055, a.y - .03}, {a.x - .020, a.y - .16}, {a.x + .075, a.y - .32}}), S(w, k)); c.drawPath(el(a.x, a.y, .055 + w * .55, .045 + w * .55), F(k)); }; ek(.130, "#FFFFFF"); ek(.078, L); c.drawPath(cur({{a.x + .045, a.y - .06}, {a.x + .016, a.y - .16}, {a.x - .068, a.y - .30}}), S(.020, "#C8A8C0")); }

@@ -1,0 +1,11 @@
+// COACH: chhota, gol pet, narangi tracksuit, topi, clipboard. Chehra: moti bhaunh + chhoti safed aankh + jhaadu moonchh.
+#pragma once
+#include "../base/body.hpp"
+inline const Shakl& S_coach() { static const Shakl s{"motti", "goli", "saada", "#5A4038", -.160, .0, .255, .125}; return s; }
+inline void coach(Canvas& c, const Mudra& p) {
+  const double hy = -2.06, v = p.vira, dy = -.06; khada(c, p); auto H = [&](V2 a) { return a + V2{0, dy}; }; const string k = "#F07A20", kl = "#FFC48A"; auto baanhE = [&] { baanh(c, {-.27, -1.42}, H(p.kE), H(p.hE), k, kl); if (p.E) p.E(c, H(p.hE)); }; auto baanhD = [&] { baanh(c, {.27, -1.42}, H(p.kD), H(p.hD), k, kl); if (p.D) p.D(c, H(p.hD)); };
+  taang(c, p, .19, -.36, "", "#FFFFFF"); const bool door = v > .5; if (door) baanhD(); cheia(c, nikkar(.38, .34, -.78, -.18), kapda({"#5A6AA8", "#2E3A74", "#161E44"}, .36)); Path d = dhad(.25, .40, -1.56, -.68, .10); cheia(c, d, kapda({kl, k, "#983C06"}, .44)); c.save(); c.clipPath(d); c.translate(.08 * v, 0); c.drawLine(0, -1.6, .01, -.6, S(.020, L)); for (double s : {-1., 1.}) c.drawPath(cur({{s * .20, -1.6}, {s * .30, -1.2}, {s * .34, -.6}}), S(.050, "#FFFFFF")); cheia(c, pol({{-.15, -1.62}, {.15, -1.62}, {0, -1.40}}), F("#FFFFFF"), .010); c.restore();
+  sirPar(c, p, -1.52); golaSir(c, hy, 1.05, .46); chehra(c, S_coach(), p.b, hy + .03, p.tx, p.t, p.reb, p.jhapak, v, p.kya); if (p.kya & 4) { Path mo = ret(p.tx - .135, hy + .135, p.tx + .135 - .02 * v, hy + .222, .035); c.drawPath(mo, S(.024, L)); c.drawPath(mo, F("#5A4038")); for (int i = 0; i < 6; i++) c.drawLine(p.tx - .10 + i * .04, hy + .15, p.tx - .105 + i * .042, hy + .215, S(.010, "#9A7868")); }
+  const double m = p.tx * .5; Path t; t.moveTo(-.53, hy - .16).cubicTo(-.58, hy - .60, -.20, hy - .66, 0, hy - .66).cubicTo(.22, hy - .66, .58, hy - .58, .53, hy - .16).cubicTo(.30, hy - .29, -.30, hy - .29, -.53, hy - .16).close(); cheia(c, t, F(gl({-.5, hy - .6}, {.5, hy - .2}, {"#7A8AD0", "#36448E", "#182250"}, {0, .5, 1}))); cheia(c, cur({{-.34 + m, hy - .27}, {m, hy - .33}, {.40 + m + .14 * v, hy - .26}, {.46 + m + .20 * v, hy - .17}, {.05 + m, hy - .235}, {-.42 + m, hy - .18}}, true, .5), F("#22306E")); cheia(c, el(0, hy - .66, .040, .028), F("#FFFFFF"), .010); c.restore();
+  baanhE(); if (!door) baanhD(); bahar(c);
+}

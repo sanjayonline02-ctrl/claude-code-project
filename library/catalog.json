@@ -29,6 +29,76 @@
    "mouth": "moonchh",
    "sheet": "previews/bhola_sheet.jpg",
    "png": "previews/png/bhola/"
+  },
+  {
+   "id": "kaiser",
+   "file": "characters/kaiser.hpp",
+   "function": "kaiser",
+   "brow": "lehar",
+   "eye": "lambi",
+   "mouth": "safed"
+  },
+  {
+   "id": "don",
+   "file": "characters/don.hpp",
+   "function": "don",
+   "brow": "patti",
+   "eye": "goli",
+   "mouth": "sona"
+  },
+  {
+   "id": "referee",
+   "file": "characters/referee.hpp",
+   "function": "referee",
+   "brow": "dhaaga",
+   "eye": "gol",
+   "mouth": "saada"
+  },
+  {
+   "id": "coach",
+   "file": "characters/coach.hpp",
+   "function": "coach",
+   "brow": "motti",
+   "eye": "goli",
+   "mouth": "saada"
+  },
+  {
+   "id": "doctor",
+   "file": "characters/doctor.hpp",
+   "function": "doctor",
+   "brow": "kamaan",
+   "eye": "gol",
+   "mouth": "saada"
+  },
+  {
+   "id": "fan",
+   "file": "characters/fan.hpp",
+   "function": "fan",
+   "variants": [
+    {
+     "brow": "jhaadi",
+     "eye": "gol",
+     "mouth": "daant"
+    },
+    {
+     "brow": "motti",
+     "eye": "chhoti",
+     "mouth": "saada"
+    },
+    {
+     "brow": "dhaaga",
+     "eye": "badam",
+     "mouth": "hont"
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "file": "characters/guard.hpp",
+   "function": "guard",
+   "brow": "motti",
+   "eye": "chhoti",
+   "mouth": "saada"
   }
  ],
  "expressions": {
@@ -46,7 +116,14 @@
    "jalan",
    "laalach",
    "jal_gaya",
-   "thahaka"
+   "thahaka",
+   "aankh_maar",
+   "jhootha_dard",
+   "jhaank",
+   "chupi_khushi",
+   "dahad",
+   "pighla",
+   "zor"
   ]
  },
  "parts": [
@@ -117,6 +194,78 @@
    "id": "peti",
    "file": "objects/peti.hpp",
    "preview": "previews/objects/peti.jpg"
+  },
+  {
+   "id": "maidan",
+   "file": "objects/maidan.hpp"
+  },
+  {
+   "id": "ghaas",
+   "file": "objects/maidan.hpp"
+  },
+  {
+   "id": "darshak",
+   "file": "objects/darshak.hpp"
+  },
+  {
+   "id": "boards",
+   "file": "objects/darshak.hpp"
+  },
+  {
+   "id": "goalpost",
+   "file": "objects/stadium.hpp"
+  },
+  {
+   "id": "jhanda",
+   "file": "objects/stadium.hpp"
+  },
+  {
+   "id": "battikhamba",
+   "file": "objects/stadium.hpp"
+  },
+  {
+   "id": "scoreboard",
+   "file": "objects/stadium.hpp"
+  },
+  {
+   "id": "dugout",
+   "file": "objects/stadium.hpp"
+  },
+  {
+   "id": "jaali",
+   "file": "objects/stadium.hpp"
+  },
+  {
+   "id": "almaari",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "aaina",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "lockerRoom",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "kursi",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "trophy",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "mez",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "office",
+   "file": "objects/kamra.hpp"
+  },
+  {
+   "id": "balcony",
+   "file": "objects/kamra.hpp"
   }
  ],
  "props": [
@@ -139,10 +288,51 @@
    "id": "bhaap",
    "file": "props/bhaap.hpp",
    "preview": "previews/objects/bhaap.jpg"
+  },
+  {
+   "id": "lalCard",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "football",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "contract",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "kalam",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "kanghi",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "juice",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "clipboard",
+   "file": "props/khel.hpp"
+  },
+  {
+   "id": "jhagda",
+   "file": "props/jhagda.hpp"
+  },
+  {
+   "id": "taara",
+   "file": "props/jhagda.hpp"
+  },
+  {
+   "id": "crossUngli",
+   "file": "props/jhagda.hpp"
   }
  ],
  "scenes": [
   "scenes/chai-tapri",
-  "scenes/objects-catalog"
+  "scenes/objects-catalog",
+  "scenes/kaiser"
  ]
 }

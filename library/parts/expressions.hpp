@@ -20,6 +20,14 @@ inline Bhaav bhaav(const string& n) {
     {"jal_gaya",{{{.10, -24, -.3}, {.10, -24, -.3}}, {{"kaskar"}, {"kaskar"}}, {"jeebh", 1.35}, 1., true}},
     {"thahaka", {{{.08, -10, 1.}, {.08, -10, 1.}}, {{"hansi"}, {"hansi"}}, {"hansi", 1.45}, .4}},
     {"udaas",   {{{.02, -26, .1}, {.02, -26, .1}}, {{"khuli", 0, .5, 1.15}, {"khuli", 0, .5, 1.15}}, {"udaas", 1.}, 0, true}},
-    {"darr",    {{{.10, -20, 0}, {.10, -20, 0}}, {{"gol", 0, 0, 1.2}, {"gol", 0, 0, 1.2}}, {"lehar", 1.2}, 0, false, true}}};
+    {"darr",    {{{.10, -20, 0}, {.10, -20, 0}}, {{"gol", 0, 0, 1.2}, {"gol", 0, 0, 1.2}}, {"lehar", 1.2}, 0, false, true}},
+    // Kaiser wale
+    {"aankh_maar",   {{{-.01, 8, .5}, {.14, -10, 1.1}}, {{"hansi"}, {"khuli", -.2, 0, 1.15}}, {"hansi", 1.25}, .25}},          // ek aankh maarna
+    {"jhootha_dard", {{{.08, -26, -.1}, {.08, -26, -.1}}, {{"kaskar"}, {"kaskar"}}, {"cheekh", 1.05}, .7, true}},              // natak wala dard
+    {"jhaank",       {{{.02, -16, .2}, {.13, -6, 1.}}, {{"kaskar"}, {"khuli", .9, .1, 1.2}}, {"tedha", 1.05, .02}, .3}},       // ek aankh khol kar jhaankna
+    {"chupi_khushi", {{{.04, -22, .2}, {.04, -22, .2}}, {{"khuli", .7, .4, 1.05}, {"khuli", .7, .4, 1.05}}, {"muskaan", .95}, .2}},   // upar se dukhi, andar se khush
+    {"dahad",        {{{-.06, 30, -.2}, {-.06, 30, -.2}}, {{"aadhi", 0, .1, 1.05}, {"aadhi", 0, .1, 1.05}}, {"cheekh", 1.15}, 1.}},   // dahaadna
+    {"pighla",       {{{.10, -26, .3}, {.10, -26, .3}}, {{"gol", 0, -.1, 1.25}, {"gol", 0, -.1, 1.25}}, {"lehar", .9}, .5, true}},    // dil pighal gaya
+    {"zor",          {{{-.03, 18, .1}, {-.03, 18, .1}}, {{"khuli", .6, 0, 1.}, {"khuli", .6, 0, 1.}}, {"daant", .85}, .4}}};         // daudne ka zor
   auto i = M.find(n); if (i == M.end()) erro("ye expression nahi hai: " + n); return i->second;
 }

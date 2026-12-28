@@ -3,7 +3,8 @@
 #pragma once
 #include "../parts/head.hpp"
 #include "../parts/face.hpp"
-struct Mudra { double t = 0; Bhaav b; double reb = 1, tx = .06, tilt = 0, jhuk = 0, dab = 1; bool jhapak = false; V2 kE{-.62, -1.10}, hE{-.40, -.86}, kD{.62, -1.10}, hD{.40, -.86}; double dhaar = 0; bool ketli = false; int prop = 0; double vira = 0; int kya = 7; };
+struct Mudra { double t = 0; Bhaav b; double reb = 1, tx = .06, tilt = 0, jhuk = 0, dab = 1; bool jhapak = false; V2 kE{-.62, -1.10}, hE{-.40, -.86}, kD{.62, -1.10}, hD{.40, -.86}; double dhaar = 0; bool ketli = false; int prop = 0; double vira = 0; int kya = 7;
+  function<void(Canvas&, V2)> E, D; V2 pE{}, pD{}; int rang = 0; bool ulta = false; double chashma = 0; };   // E, D: haath me cheez; pE, pD: pair kitna hata; rang: kapdon ka rang; ulta: aaine jaisa palta; chashma: 0 aankh par, 1 naak par khiska
 /// poora sharir jhukta aur dabta hai (squash)
 inline void khada(Canvas& c, const Mudra& p) { c.rotate(p.jhuk); c.scale(2 - p.dab, p.dab); }
 inline void sirPar(Canvas& c, const Mudra& p, double gala) { c.save(); c.translate(0, gala); c.rotate(p.tilt); c.translate(0, -gala); }
@@ -19,3 +20,9 @@ template <class Fn> void poe(Quadro& Q, double q, V3 P, double U, Fn fn, const M
 inline Mudra P0(double q, double fase = 0) { Mudra p; p.t = q / 30; p.jhuk = 1.2 * std::sin(q * .13 + fase); p.tilt = 1.5 * std::sin(q * .17 + fase + 1); return p; }
 /// teen-chauthai view: chehra, baal, kapde aur pair daayin taraf ghoomte hain
 inline void ghumao(Mudra& p, double v = 1) { p.vira = v; p.tx = .17 * v; }
+/// dono baahein ek saath naye pose me: u 0..1
+inline void haath(Mudra& p, V2 kE, V2 hE, V2 kD, V2 hD, double u = 1) { p.kE = mist(p.kE, kE, u); p.hE = mist(p.hE, hE, u); p.kD = mist(p.kD, kD, u); p.hD = mist(p.hD, hD, u); }
+/// bada kaagaz (leta hua ya koodta character bhi kate nahi) aur ul = baayin taraf dekhna. farsh = zameen ki oonchai
+template <class Fn> void rakho3(Quadro& Q, double q, V3 P, double U, Fn fn, Mudra p, bool ul = false, double farsh = 0) { p.ulta = ul; sprite(Q, q, P, U, [&](Canvas& c) { if (ul) c.scale(-1, 1); fn(c, p); }, {-3.4, 3.4, -4.6, 1.3}, Sp().chao(farsh)); }
+/// awaaz ke saath muh: BOCA() = har frame ki awaaz (som/tempo.json)
+inline void bole(Mudra& p, double q) { double v = boca_em(BOCA(), q); if (v > .55) p.b.m = {"cheekh", .50 + .38 * v}; else if (v > .22) p.b.m = {"gol", .75 + .5 * v}; }

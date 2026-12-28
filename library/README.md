@@ -4,12 +4,13 @@ Har character aur har cheez apni alag file me hai. Sab kuch original hai, code s
 
 | Folder | Kya hai |
 |---|---|
-| `characters/` | `amma`, `chhotu`, `bhola`: ek file = ek character |
+| `characters/` | `amma`, `chhotu`, `bhola`: ek file = ek character. Kaiser ki kahani ke: `kaiser`, `don`, `referee`, `coach`, `doctor`, `fan` (3 alag log), `guard` |
 | `parts/` | `eyebrows`, `eyes`, `mouths` alag files; `expressions` me har bhaav ke numbers; `head`, `face` jodte hain |
-| `objects/` | 12 cheezein 3D me: deewar, chhat, zameen, counter, shelf, takhti, bulb, maala, matka, kulhad, bharni, peti |
-| `props/` | haath me pakadne wali 2D cheezein: ketli, kulhad_haath, dhaar, bhaap |
-| `base/` | `outline` (bahar moti, andar patli line), `pose` (haath, jhukaav, 3/4 view, animation helpers) |
+| `objects/` | 12 cheezein 3D me: deewar, chhat, zameen, counter, shelf, takhti, bulb, maala, matka, kulhad, bharni, peti. Kahani ke set: `maidan`, `darshak` (uchhalti bheed), `stadium` (goal, jhanda, batti, scoreboard, bench, jaali), `kamra` (locker room, office, balcony) |
+| `props/` | haath me pakadne wali 2D cheezein: ketli, kulhad_haath, dhaar, bhaap, `khel` (card, football, contract, kalam, kanghi, juice), `jhagda` (dhool ka gola) |
+| `base/` | `outline` (bahar moti, andar patli line), `pose` (haath, jhukaav, 3/4 view, animation helpers, `bole` = awaaz se muh), `body` (kapde, dhad, taangein) |
 | `scenes/chai-tapri/` | manzoor kiya hua scene: 8 shots, 12 s, 1 se 2 s ka har shot |
+| `scenes/kaiser/` | Carlos Kaiser: 22 shots, 36.7 s, awaaz ke shabdon se bandha. Pehle `python3 videos/kaiser/sync.py` (captions, muh, awaaz), phir `sh library/render.sh rascunho kaiser` |
 | `sheets/`, `previews/` | character sheets, transparent PNG, object photos |
 | `estilo.md` | style ke saare numbers |
 | `catalog.json` | poori list |
@@ -33,7 +34,7 @@ poe(Q, q, V3(0, 0, 0), .50, amma, p);                 // jagah, size, character
 ```
 
 - **Naya expression**: `parts/expressions.hpp` me ek line (bhaunh, aankh, muh).
-- **Naya character**: apni file, aur `Shakl` me teen shapes. Bhaunh: `kamaan motti jhaadi`. Aankh: `badam gol chhoti`. Muh: `hont daant moonchh`.
+- **Naya character**: apni file, aur `Shakl` me teen shapes. Bhaunh: `kamaan motti jhaadi lehar patti dhaaga`. Aankh: `badam gol chhoti lambi goli`. Muh: `hont daant moonchh safed sona saada`.
 
 ## Credit
 Engine "Histórias em código", Copyright (c) 2026 LABS, github.com/paullabs. Free use, monetised videos bhi; bechna mana hai. Niyam: `skills/historias-em-codigo/LICENSE`. `objects/peti.hpp` ki peti aur laaltern, aur ped/ghar/baad engine ke apne objects hain.

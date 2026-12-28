@@ -1,0 +1,17 @@
+// DON: original cartoon, club ka maalik. Bhaari badan, maroon shirt, sone ki chain, peeche chipke kaale baal, dhoop ka chashma.
+// Chehra: chaudi patti bhaunh + chhoti aankh (chashme ke peeche) + patli moonchh aur sone ka daant. p.chashma = 1: chashma naak par.
+#pragma once
+#include "../base/body.hpp"
+inline const Shakl& S_don() { static const Shakl s{"patti", "goli", "sona", "#221A26", -.205, -.02, .235, .150}; return s; }
+inline void don(Canvas& c, const Mudra& p) {
+  const double hy = -2.30, v = p.vira, dy = -.16; khada(c, p); auto H = [&](V2 a) { return V2{a.x * 1.22, a.y + dy}; }; const string mk = "#A81E3C", ml = "#F0627A";
+  auto baanhE = [&] { baanh(c, {-.32, -1.60}, H(p.kE), H(p.hE), mk, ml); c.drawPath(el(H(p.hE).x, H(p.hE).y + .02, .020, .016), F("#F6B81E")); if (p.E) p.E(c, H(p.hE)); }; auto baanhD = [&] { baanh(c, {.32, -1.60}, H(p.kD), H(p.hD), mk, ml); c.drawPath(el(H(p.hD).x, H(p.hD).y + .02, .020, .016), F("#F6B81E")); if (p.D) p.D(c, H(p.hD)); };
+  taang(c, p, .21 - .03 * v, -.42, "", "#5A2E22"); const bool door = v > .5; if (door) baanhD();
+  Path n = nikkar(.44, .40, -.86, -.24); cheia(c, n, kapda({"#FFF6E0", "#EAD8B4", "#A08A66"}, .42)); Path d = dhad(.30, .47, -1.78, -.74, .11); cheia(c, d, kapda({"#E8506C", mk, "#560A1E"}, .52)); c.save(); c.clipPath(d); c.translate(.10 * v, 0);
+  c.drawPath(pol({{-.17, -1.84}, {.17, -1.84}, {.02, -1.36}}), F("#F6EEF2")); c.drawPath(pol({{-.17, -1.84}, {.17, -1.84}, {.02, -1.36}}), S(.018, L)); for (double s : {-1., 1.}) cheia(c, pol({{s * .13, -1.86}, {s * .31, -1.74}, {s * .20, -1.52}, {s * .06, -1.62}}), F(s < 0 ? "#E8506C" : "#8E1630"), .012); c.drawLine(.02, -1.36, .03, -.74, S(.014, "#560A1E")); for (double y : {-1.22, -1.04, -.88}) cheia(c, el(.055, y, .020, .020), F("#F6B81E"), .007);
+  c.drawPath(cur({{-.20, -1.74}, {-.11, -1.46}, {.02, -1.38}, {.15, -1.46}, {.22, -1.74}}), S(.062, L)); c.drawPath(cur({{-.20, -1.74}, {-.11, -1.46}, {.02, -1.38}, {.15, -1.46}, {.22, -1.74}}), S(.034, "#F6B81E")); cheia(c, el(.02, -1.33, .060, .060), F(gr({0, -1.35}, .08, {"#FFF0A0", "#F6B81E", "#B8780E"}))); c.restore(); c.drawPath(cur({{-.47, -.745}, {0, -.695}, {.47, -.745}}), S(.050, "#2A1A20"));
+  sirPar(c, p, -1.74); golaSir(c, hy, 1.06, .49); const double m = p.tx * .5; Path bl; bl.moveTo(-.545, hy + .02).cubicTo(-.62, hy - .44, -.34, hy - .64, .02, hy - .64).cubicTo(.40, hy - .64, .62, hy - .42, .545, hy + .02).cubicTo(.52, hy - .14, .46 + m * .3, hy - .28, .30 + m, hy - .37).cubicTo(.10 + m, hy - .43, -.10 + m, hy - .43, -.30 + m, hy - .36).cubicTo(-.46 + m * .3, hy - .26, -.52, hy - .14, -.545, hy + .02).close(); cheia(c, bl, F(gl({-.4, hy - .6}, {.4, hy - .1}, {"#5A4E68", "#2A2230", "#120C16"}, {0, .5, 1}))); for (double x : {-.30, -.14, .04, .22}) c.drawPath(cur({{x + m, hy - .42}, {x * 1.1 + m * .5, hy - .52}, {x * 1.0, hy - .60}}), S(.014, "#8A7E9C", .85));
+  if (p.kya == 7) for (double s : {-1., 1.}) if (s < 0 || v < .5) cheia(c, pol({{s * .53, hy + .02}, {s * .44, hy - .04}, {s * .42, hy + .16}, {s * .50, hy + .14}}), F("#2A2230"), .010);
+  chehra(c, S_don(), p.b, hy, p.tx, p.t, p.reb, p.jhapak, v, p.kya == 7 && p.chashma < .3 ? 5 : p.kya); if (p.kya == 7) chashma(c, p.tx, hy - .01, .150, p.chashma, v); if (p.kya & 4) for (double s : {-1., 1.}) c.drawPath(cur({{p.tx + s * .020, hy + .150}, {p.tx + s * .085, hy + .135}, {p.tx + s * .150 * (s > 0 ? 1 - .2 * v : 1), hy + .165}}), S(.024, "#221A26")); c.restore();
+  baanhE(); if (!door) baanhD(); bahar(c);
+}
