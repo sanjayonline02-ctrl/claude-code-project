@@ -213,7 +213,7 @@ struct Musica {
 /// como tocar, em uma linha: como(forca, volume dB, lado, eco)
 inline Jeito como(double v, double g = 0, double pan = 0, double rev = -14) { Jeito r; r.v = v; r.g = g; r.pan = pan; r.rev = rev; return r; }
 struct Pancada { double q, dB, dur; };
-struct Mesa { double dur; Efeitos X; vector<std::unique_ptr<Musica>> M; vector<Pancada> pancadas; double cam = -9, ambiente = 1.5, vol_musica = -22.5, vol_efeitos = -20.5; explicit Mesa(double d) : dur(d), X(d) {} Musica& musica(double B, double q0 = 0) { M.push_back(std::make_unique<Musica>(B, q0, dur)); return *M.back(); } };
+struct Mesa { double dur; Efeitos X; vector<std::unique_ptr<Musica>> M; vector<Pancada> pancadas; double cam = -9, ambiente = 1.5, vol_musica = -22.5, vol_efeitos = -20.5; fs::path pasta; explicit Mesa(double d) : dur(d), X(d) {} Musica& musica(double B, double q0 = 0) { M.push_back(std::make_unique<Musica>(B, q0, dur)); return *M.back(); } };
 // ------------------------------------------------------------------ medida de volume
 /// volume integrado (ITU-R BS.1770, com porta)
 inline double lufs(const Som& x) {
@@ -254,7 +254,7 @@ inline double potencia(const vector<double>& x, double a, double b) { size_t i =
 /// musica + efeitos + voz -> PASTA/som/mix.wav. nq = quadros do filme; vel = quanto a camera anda por quadro (funcao velocidade)
 inline void mistura(const fs::path& pasta, int nq, const vector<double>& vel, const function<void(Mesa&)>& historia) {
   double dur = nq / FPS; size_t N = size_t(n(dur)); fs::path v_ = pasta / "som" / "voz.wav"; bool tem = fs::exists(v_); if (!tem) printf("sem som/voz.wav: sai so musica e efeitos. Grave a sua voz e use o comando voz.\n"); Som V(N); V.b = V.a; if (tem) { Som x = le_som(v_); if (x.b.empty()) x.b = x.a; x.a.resize(N); x.b.resize(N); V = x; }
-  Mesa D(dur); historia(D); D.X.camera(vel, D.cam); Som ir = sala(1.6, .40, 5), irc = sala(2.6, .72, 9, 4200, .022), M(N); M.b = M.a;
+  Mesa D(dur); D.pasta = pasta; historia(D); D.X.camera(vel, D.cam); Som ir = sala(1.6, .40, 5), irc = sala(2.6, .72, 9, 4200, .022), M(N); M.b = M.a;
   for (auto& m : D.M) { Som y(N); y.b = y.a; for (auto& p : m->P) { bool c = p.first == "cordas" || p.first == "sopro" || p.first == "cel"; y = y + p.second.sai(c ? irc : ir); } for (auto& k : m->mudo) y.cada([&](double t) { return 1 - limita((t - s(k.first)) / .05, 0., 1.) * limita((s(k.second) - t) / .02, 0., 1.); }); M = M + y; }
   Som E = D.X.P.sai(ir), A = D.X.A.sai(ir); auto nivel = [](Som& x, double alvo) { double L = lufs(x); if (L > -90) x = std::move(x) * db(alvo - L); }; if (tem) nivel(V, -16); nivel(M, D.vol_musica); nivel(E, D.vol_efeitos); A = A * db(D.ambiente);
   // onde ha voz, a musica recua: menos na faixa da fala, e um pouco no todo

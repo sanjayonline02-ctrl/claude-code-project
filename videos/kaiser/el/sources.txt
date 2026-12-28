@@ -1,0 +1,20 @@
+# ElevenLabs sound effects, eleven_text_to_sound_v3, 1 take each. Flow qd7uIUgPcDis36SlCUcz
+# To download again (free): creative_get_flow_run_status with the flow and session ids, then fallback_download_url. Do not generate again.
+name	session
+seeti	uF3jyKgwStFZLTJ8A0bf
+ghaas_kadam	zy5382Lve8aVVUS7VGDJ
+tile_kadam	tBAt8nvkbkCMD5JmE5Xd
+bheed	pw5E5SmXWFEAA1HGm3tv
+bheed_oh	F0ipfRnfOcEPwqe35LQb
+hansi	QRCva83CAvsh78Ibaa3z
+bheed_cheer	aRl8viLN6FBDpUNddKVO
+darwaza	fmv1PWb30DJTCdX92yoJ
+kapda	ZEmX8bR4IsbCuOgngq5j
+kaagaz	FmZ9QpPVAvyzWYbCnESz
+pen	1jvbD48SknvgnCjw1gGY
+jaali	6J71wvuo6tTJgQSnXBni
+girna	XoKYbQrlFnWokpBStYCi
+jhagda	CBYoXaqz7OCJZAiJlCsm
+chamda	begvsuDQ0u0m4rM6lOmN
+scoreboard	KdW2nUFJ8x4QfIw6SWmo
+juice	oOz4ncnLOgbnyPis8yeJ

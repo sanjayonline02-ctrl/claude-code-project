@@ -1,10 +1,31 @@
-# Sound: natural foley and quiet music, all code
+# Sound: real recordings, natural foley, quiet music
 
 The user asked for **no generic sound effects** and for **music far below their voice**. A "ding", "boing" or "pop" says "stock cartoon"; the sound of the actual object says "this is happening".
 
+## Where sounds come from
+1. **Sound effects: ElevenLabs** (the user's choice, after code-made effects and after Openverse's search limit got in the way). Model `eleven_text_to_sound_v3`, one take each. A whole film costs about 90 credits for 17 sounds, so no need to ask, but check the balance once.
+2. **Code-made foley** for tiny things a recording does badly at that size: comb, straw sip, drip, tongue click, soft pat.
+3. **Music stays code-made**, so it can stop and start on the words, and there is no claim on the video.
+
+Openverse is the fallback when ElevenLabs is not connected: `scripts/openverse.py` (run it without arguments for help; about 10 searches a day without an account, only licences allowed in monetised videos).
+
+### Making and using them
+- One physical event per prompt: thing + material + what it hits + place + "close-mic, dry". Say what must not be there ("no voices, no music, no movie punches"). `prompt_influence` 0.6, `duration_seconds` close to the real event.
+- For anything that repeats (steps, cloth, paper) ask for 5 s with **separate** events and cut each one out: seven different steps from one 8-credit sound.
+- Save as `videos/NAME/el/thing.mp3` from `fallback_download_url`, and note prompt and session in `videos/NAME/el/sources.txt`. The mp3 files stay out of git (public repo: loose effects should not be handed out); the finished video is fine. `sync.py` copies them to the scene. Lost files can be downloaded again free with `creative_get_flow_run_status`, never by generating again.
+- Print loudness every 50 ms to find where each event starts, then in the scene's `som.hpp`:
+
+```cpp
+#include "../../base/asli.hpp"      // inline Asli A;  in som(): A.ghar = M.pasta / "som" / "el";
+X(A.kaato("darwaza", 0, 1.1), 751, -15, -.15);                 // file, start s, length s -> frame, dB, side
+X(A.ek("tile_kadam", {.72, 1.28, 1.81}, .36, q), q, -15);      // a different cut and pitch per q
+```
+- A recording is longer and denser than a synthetic hit, so it needs 3-6 dB less at the same spot. Doors and crowd groans over speech are the usual offenders.
+- A recording with room echo in it gets little extra reverb.
+
 ## Process
 1. List the visible events with their frames (read `shots.hpp`, not the script).
-2. For each, ask what it is made of and what it hits, then build that sound.
+2. For each, ask what it is made of and what it hits, then find or build that sound.
 3. Write `library/scenes/NAME/som.hpp`; `library/scenes/kaiser/som.hpp` is the worked example. Copy its helper functions.
 4. `sh library/render.sh som NAME` mixes voice, effects and music into `som/mix.wav`.
 

@@ -39,4 +39,6 @@ O = a.scene / 'som'; O.mkdir(parents=True, exist_ok=True)
 mono = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', str(audio)], capture_output=True, text=True).stdout.strip() == '1'
 af = 'volume=3dB,' if mono else ''   # ffmpeg takes 3 dB off when it spreads mono to two channels
 for n in ('voz.wav', 'mix.wav'): subprocess.run(ff + ['-af', f'{af}apad,atrim=end={NQ / FPS}', '-ar', '48000', '-ac', '2', str(O / n)], check=True)
+for k in ('el', 'ov'):   # recorded sound effects, read by library/base/asli.hpp
+    for f in (a.story / k).glob('*.mp3'): (O / 'el').mkdir(exist_ok=True); (O / 'el' / f.name).write_bytes(f.read_bytes())
 print(f'{len(out)} captions, voice {dur:.2f} s, nq = {NQ} ({NQ / FPS:.2f} s with the end card). Put nq in historia.cpp.')

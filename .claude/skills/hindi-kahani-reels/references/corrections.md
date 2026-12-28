@@ -18,6 +18,7 @@ Add a line whenever the user corrects something. Keep the reason: it helps with 
 | Zoom in, fix the worst, grumpy director, two rounds at most | quality without endless loops |
 | All cores, one file per scene | speed, and scenes can be edited separately |
 | 24 fps vertical, music much lower than the voice, natural and not generic effects | the voice tells the story |
+| Sound effects from ElevenLabs (first asked: Openverse) | code-made effects did not sound real enough |
 | One voice take only | credits |
 
 ## What went wrong before

@@ -23,6 +23,9 @@ studio/ricks-clips/code/out/
 /videos/**/bundle*/
 /videos/**/frames*/
 /videos/**/stills*/
+# downloaded sound effects: used inside the film, not handed out loose; el/sources.txt says how to get them again
+/videos/**/el/*.mp3
+/videos/**/ov/
 /videos/**/review/
 /videos/**/endcard/frames/
 *.log
