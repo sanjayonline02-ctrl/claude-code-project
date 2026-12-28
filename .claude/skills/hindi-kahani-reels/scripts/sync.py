@@ -30,12 +30,12 @@ for i, (s, e, t) in enumerate(L):
 H = 16000 / FPS; r = []
 for q in range(NQ): s = x[int(q * H):int((q + 1) * H)]; r.append(math.sqrt(sum(v * v for v in s) / len(s)) if s else 0)
 loud = sorted(v for v in r if v > .004) or [1]; top = loud[int(len(loud) * .92)]
-falas, b = [], 0
+falas, palavras, b = [], [], 0
 for i in range(1, len(W) + 1):
-    if i == len(W) or W[i]['s'] - W[i - 1]['e'] > .12: falas.append([W[b]['s'], W[i - 1]['e'], 'n', ' '.join(w['w'] for w in W[b:i])]); b = i
+    if i == len(W) or W[i]['s'] - W[i - 1]['e'] > .12: falas.append([W[b]['s'], W[i - 1]['e'], 'n', ' '.join(w['w'] for w in W[b:i])]); palavras.append([[w['w'], w['s']] for w in W[b:i]]); b = i
 O = a.scene / 'som'; O.mkdir(parents=True, exist_ok=True)
 (O / 'legendas.tsv').write_text(''.join(f'{s}\t{e}\t{t}\n' for s, e, t in out))
-(O / 'tempo.json').write_text(json.dumps({'falas': falas, 'palavras': [], 'boca': [round(min(1, v / top), 3) if v > .02 * top else 0 for v in r]}, ensure_ascii=False))
+(O / 'tempo.json').write_text(json.dumps({'falas': falas, 'palavras': palavras, 'boca': [round(min(1, v / top), 3) if v > .02 * top else 0 for v in r]}, ensure_ascii=False))
 mono = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', str(audio)], capture_output=True, text=True).stdout.strip() == '1'
 af = 'volume=3dB,' if mono else ''   # ffmpeg takes 3 dB off when it spreads mono to two channels
 for n in ('voz.wav', 'mix.wav'): subprocess.run(ff + ['-af', f'{af}apad,atrim=end={NQ / FPS}', '-ar', '48000', '-ac', '2', str(O / n)], check=True)

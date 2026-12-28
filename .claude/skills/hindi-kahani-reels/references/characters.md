@@ -56,6 +56,8 @@ Exaggerate. If you cannot read it at 540x960 in half a second, push it further.
 - `mila(a, b, u)` blends two poses. Always blend when the body changes: a jump from one pose to another looks like a missing frame.
 - `p.E` / `p.D` draw something in the left / right hand at the hand's position, so it cannot float.
 - The prop is painted over the hand. To look held, redraw the hand on top with `panja`.
+- Pointing: `ungli(c, h, {dx, dy})` in `p.D` / `p.E` draws a closed fist with one finger. A white bar over an open hand reads as a cigarette.
+- Something that must be read on a phone (stamp, card) goes near the lens for a moment, 50-60 % of the width: see `naya` and `cardPaas` in `scenes/kaiser/shots.hpp`.
 - Held in **both** hands (letter, newspaper): `p.E` is painted before the right arm, so the right sleeve would cover it. Draw the prop in `p.D`, then redraw both hands with `panja`. Hand positions in `haath` get each character's own offset (`dy` in its file: Kaiser -.26, coach -.06, guard -.40 and x × 1.15); add it when you compute the second hand.
 - Running, jumping and glints: `library/base/harkat.hpp`.
 - `rakho3(Q, q, position, size, character, p, mirrored)` puts the character in the scene. Size about .50.

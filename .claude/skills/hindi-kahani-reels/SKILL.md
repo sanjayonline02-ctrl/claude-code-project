@@ -1,11 +1,11 @@
 ---
 name: hindi-kahani-reels
-description: Makes vertical Hindi/Hinglish story reels (true, absurd stories in at most 90 words) as code-drawn animation in C++ - 2D cartoon characters with thick outer and thin inner outlines inside a lit 3D world, a camera that never stops, word-synced Roman Hindi captions, the Sanjay voice, natural ElevenLabs sound effects on exact frames, quiet code-made music, and a LIKE/SHARE/SUBSCRIBE end card. Ships the character/object library, expressions, camera moves, story structure, checks and every correction already asked for. Use it whenever the user wants a kahani reel, short or animated story, asks for true stories to turn into a video, splits a script into scenes, adds or changes a character, expression, set, prop, camera move or sound effect, syncs scenes to a voiceover, asks for a draft, critique or final render, or mentions the library, Kaiser, Don, chai tapri, Amma, Chhotu or "same style as last time", even if they never say "skill" or "C++".
+description: Makes vertical Hindi/Hinglish story reels (true, absurd stories in at most 90 words) as code-drawn animation in C++ - 2D cartoon characters with thick outer and thin inner outlines inside a lit 3D world, a camera that never stops, word-synced Roman Hindi captions, the Sanjay voice, natural ElevenLabs sound effects on exact frames, quiet background music, and a LIKE/SHARE/SUBSCRIBE end card. Ships the character/object library, expressions, camera moves, story structure, checks and every correction already asked for. Use it whenever the user wants a kahani reel, short or animated story, asks for true stories to turn into a video, splits a script into scenes, adds or changes a character, expression, set, prop, camera move or sound effect, syncs scenes to a voiceover, asks for a draft, critique or final render, or mentions the library, Kaiser, Don, chai tapri, Amma, Chhotu or "same style as last time", even if they never say "skill" or "C++".
 ---
 
 # Hindi kahani reels
 
-One story goes in, one 1080x1920 reel comes out. Everything visible is written as code, and so is the music, so any single thing (one eyebrow, one footstep) can be changed later without redoing the rest.
+One story goes in, one 1080x1920 reel comes out. Everything visible is written as code, and sound and music are cut to exact frames, so any single thing (one eyebrow, one footstep) can be changed later without redoing the rest.
 
 Reply to the user in **Hinglish (Roman Hindi)**, short and plain: they paste prompts in Hindi or machine-translated Portuguese and work one step at a time. Show a picture or video at each step rather than describing it.
 
@@ -33,7 +33,7 @@ The user normally asks for these one at a time. Do the step asked, show it, and 
 | 6 | Scenes | `library/scenes/NAME/` moving to the word times | `references/motion-camera.md` |
 | 7 | Draft | 540x960 video with voice and captions | `references/render.md` |
 | 8 | Critique | two rounds at most, then the fixed draft. **Wait** | `references/review.md` |
-| 9 | Sound | ElevenLabs effects on the exact frames, quiet code-made music | `references/sound.md` |
+| 9 | Sound | ElevenLabs effects on the exact frames, quiet background music | `references/sound.md` |
 | 10 | Final | 1080x1920, plus one file per scene | `references/render.md` |
 
 Before steps 5, 6 and 8, also read `references/corrections.md`: it lists what the user already had to correct and what went wrong before. Repeating one of those is the most annoying thing you can do to them.
@@ -47,7 +47,7 @@ New scene: `sh SKILL/scripts/new_scene.sh NAME` copies a small working scene (tw
 - **The voice is the master.** Scenes move to fit it; its timing is never edited, only its level.
 - **End card**: 3 s after the last word, LIKE / SHARE / SUBSCRIBE appearing one after another.
 - **Size**: 1080x1920. **24 fps** for these reels. This is the user's later request, so it wins over the 30 fps in the project notes; use another rate if they name one.
-- **Music far below the voice**; sound effects come from ElevenLabs, one take each, cut and placed on the exact frame, with code-made foley only for tiny gaps; never stock cartoon noises.
+- **Music clearly audible but far below the voice**; effects and the music track come from ElevenLabs, one take each, cut and placed on the exact frame, with code-made foley only for tiny gaps; never stock cartoon noises.
 - **Original only**: no real logos, no likeness of a real face, no frames or characters from a reference video. Measure a reference in numbers and draw something new.
 - **Keep every version**; never overwrite an approved scene or a sent video.
 

@@ -5,7 +5,7 @@ The user asked for **no generic sound effects** and for **music far below their 
 ## Where sounds come from
 1. **Sound effects: ElevenLabs** (the user's choice, after code-made effects and after Openverse's search limit got in the way). Model `eleven_text_to_sound_v3`, one take each. A whole film costs about 90 credits for 17 sounds, so no need to ask, but check the balance once.
 2. **Code-made foley** for tiny things a recording does badly at that size: comb, straw sip, drip, tongue click, soft pat.
-3. **Music stays code-made**, so it can stop and start on the words, and there is no claim on the video.
+3. **Music: one ElevenLabs track cut on its beats**, plus short code-made passages for a mood change (see Music). At -30 LUFS the first, fully code-made score was so quiet that the user asked for background music to be added; it now sits at -25.
 
 Openverse is the fallback when ElevenLabs is not connected: `scripts/openverse.py` (run it without arguments for help; about 10 searches a day without an account, only licences allowed in monetised videos).
 
@@ -21,6 +21,7 @@ X(A.kaato("darwaza", 0, 1.1), 751, -15, -.15);                 // file, start s,
 X(A.ek("tile_kadam", {.72, 1.28, 1.81}, .36, q), q, -15);      // a different cut and pitch per q
 ```
 - A recording is longer and denser than a synthetic hit, so it needs 3-6 dB less at the same spot. Doors and crowd groans over speech are the usual offenders.
+- The loudest point of a recording is rarely its first sample. Check that the **peak** lands on the frame of the hit: the fall first sounded 3 frames late.
 - A recording with room echo in it gets little extra reverb.
 
 ## Process
@@ -49,16 +50,21 @@ Also:
 - Same place, same echo: dry outdoors (-26), livelier in a tiled room (-15).
 
 ## Music
-Quiet, few instruments, tied to the place (Kaiser: nylon guitar, bass, shaker, light surdo, a whistled phrase). It **stops** on a shock or before the last answer, changes for a mood (cello for fake tears), and returns for the ending.
+Quiet, few instruments, tied to the place (Kaiser: samba-choro with nylon guitar, cavaquinho, pandeiro, clarinet). It **stops** on a shock or before the last answer, changes for a mood (cello for fake tears), and returns for the ending.
+
+1. One track, one take: `creative_generate_in_flow`, node `music`, `eleven_music_v2_5`, `duration_seconds` = film length, `instrumental: true`. About 280 credits for 37 s. Describe sound only: genre, bpm, instruments, "plenty of space in the middle for a narrator", "ends on one clean final chord".
+2. Do not trust the requested sections. Measure: tempo, first beat, loudness per second, where the last chord lands (it came 6 s early for Kaiser). At 112 bpm one beat is exactly 16 story frames, so cuts land on beats.
+3. Cut it in `som.hpp` with `A.gaana("sangeet", start_s, length_s)`: start each piece on a beat, end it on the event that stops it (whistle, fall, red card). Work backwards from the end so that the final chord falls inside the end card.
+4. Pieces between, where the mood is different, stay code-made (`fagote`, `arco`, `pizz`).
 
 ## Levels
 | | Setting |
 |---|---|
 | Voice | -16 LUFS, timing untouched |
 | Effects | `M.vol_efeitos = -25.5` |
-| Music | `M.vol_musica = -30`, and it ducks further under speech |
+| Music | `M.vol_musica = -25`, and it ducks about 5 dB further under speech |
 | Whole mix | about -14 LUFS, peak under -1.5 dB |
 
-The mixer prints how far the voice sits above everything else, phrase by phrase. Aim for **11 dB or more in every phrase**. Tell the user the numbers and that you cannot listen, so they should.
+The mixer prints how far the voice sits above everything else, phrase by phrase. Aim for **11 dB or more in every phrase**. It then checks word by word and lowers only the background under any word with less than 8.5 dB: a phrase average once hid a thud sitting on top of "jao". If a word starts near 0, move or lower that effect instead of leaving it to the mixer. A single weak word in the voice can be lifted a few dB with `M.voz = {{from, to, dB}}`; the recording itself stays untouched. Tell the user the numbers and that you cannot listen, so they should.
 
 Changing sound never needs a new picture render: mix again and copy the video stream (`-c:v copy`) with the new audio.
