@@ -14,7 +14,7 @@ sh library/render.sh final NAME --fps 24 --so F,H  # redo only these scenes
 - Compiled optimised, on all cores: `render.sh` renders one frame per core, faster than several cores on one frame. To leave the computer usable, set `NUCLEOS=6` in front.
 - It resumes after a crash with the same command. Changing `--fps` clears that mode's frames, since the frame numbers mean different moments.
 - After the full film, each scene is written to `scenes/NAME/alag/<mode>/`, following `scenes.tsv` (`name  first frame  frame after the last`, in 30ths of a second).
-- Kaiser measured on 4 cores: about 1 s per draft frame. A final frame has four times the pixels and more rays. Time one before promising.
+- Kaiser measured on 4 cores: about 1 s per draft frame. The final took 5335 s for 880 frames (about 6 s per frame, 1.5 hours for 36.7 s of film). Run it in the background, and do not edit any library `.hpp` until it ends.
 - About 1.5 GB of frames per 40 s film. After approval, `_obra/` can go; ask first.
 
 **Frame rate.** Scene code counts `q` in 30ths of a second. At 24 fps the engine asks for q = 0, 1.25, 2.5 ... so functions must take **`double q`**; an `int q` makes motion judder. Never make 24 fps by dropping frames from a 30 fps video.
