@@ -49,3 +49,13 @@ Add a line whenever the user corrects something. Keep the reason: it helps with 
 - Depth blur wiped the face off characters who were in frame but not in focus. Keep any visible face in focus, or keep it out of frame.
 - A thrown character spun across the referee and the card on the very word "red card". Check the path against whatever the word names.
 - With the sound off, a thought bubble did not say who was being called a thief. Put the person it is about inside the bubble.
+
+## Found in the second and last review
+- The hook object left the frame after half a second. Keep it until the first caption has been read (about 1.5 s), and keep the hero close.
+- A raised card must clear the head: hand well outside and above it, checked at the settled pose and not at the overshoot.
+- A folded forearm vanished under the sleeve (fixed in `bazu`: the forearm is painted again over the sleeve).
+- A character must not jump from one place to another at a throw: slide to the launch point, sink, change face, then fly.
+- The big prop at the punch line may cover one face, never the one that reacts.
+- The threat gesture goes on the side away from the other character, or it covers their face.
+- The music's last chord needs 1 s or more to ring. Put it on the last visible hit (the SUBSCRIBE tap), not at the very end.
+- Loop: the last shot ends on the first shot's camera, pose and prop.
