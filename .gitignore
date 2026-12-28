@@ -19,11 +19,15 @@ studio/ricks-clips/code/out/
 !/videos/**/*.sh
 !/videos/**/*.mp3
 !/videos/**/*.md
+!/videos/**/*.cpp
+!/videos/**/*.hpp
+!/videos/**/*.tsv
 !/videos/thumbs/thumb_*.jpg
 /videos/**/bundle*/
 /videos/**/frames*/
 /videos/**/stills*/
 /videos/**/review/
+/videos/**/_obra/
 /videos/**/endcard/frames/
 *.log
 /build/
