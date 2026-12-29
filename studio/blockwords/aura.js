@@ -39,7 +39,7 @@ export default { duration: D, fps: 30, build(V) {
   kit.gate(V, { at: [0, 0, -13], w: 17, h: 12, arch: [6, 7.6], parent: w.g, colors: ['#6e3a34', '#5f302c', '#7d463c', '#532826'] });
   kit.disc(V, { at: [0, 13, -46], r: 11, color: '#ff5a3c', glow: 1.25, parent: w.g }); car(V, w.g, { at: [0, 0, -7.4], beam: 5 });
   V.drift({ box: [16, 11, 12], n: 90, colors: ['#ff8a5a', '#ffb27a', '#8a2a20'], size: .06, fall: -.5, glow: 1.2, parent: w.g });
-  { const [g, r] = men([{ t: 0, pos: [-1.55, 0, 0], yaw: P / 2, pose: 'offer', mood: 'laugh', eyes: 1 }, { t: 2.6, mood: 'calm' }, { t: 6.9, pose: 'idle', mood: 'sad' }], [{ t: 0, pos: [1.6, 0, 0], yaw: -P / 2, pose: 'idle', mood: 'calm' }, { t: 5.9, yaw: P * .1, turn: 0 }, { t: 6.55, yaw: P * .1 }], { gust: .5 }); behind(V, r); }
+  { const [g, r] = men([{ t: 0, pos: [-1.55, 0, 0], yaw: P / 2, pose: 'offer', mood: 'laugh', eyes: 1 }, { t: 2.6, mood: 'calm' }, { t: 6.9, pose: 'idle', mood: 'sad' }, { t: 30, pose: 'offer', mood: 'laugh', eyes: 1 }], [{ t: 0, pos: [1.6, 0, 0], yaw: -P / 2, pose: 'idle', mood: 'calm' }, { t: 5.9, yaw: P * .1, turn: 0 }, { t: 6.55, yaw: P * .1 }, { t: 30, yaw: -P / 2 }], { gust: .5 }); behind(V, r); }
   cam(0, [.3, 1.5, 10.6], [0, 2.9, 0], { push: .6 });
   cam(1.28, [-2.6, 2.1, 3.4], [.6, 2.35, -.3], { push: .25, roll: -.06 }); shots.at(-1).fov = 46; cam(2.3, [0, 1.5, 9.6], [0, 3.6, 0], { push: .2 }); say([[['हम', 2.35], ['मुजरिमों', 2.6, GOLD], ['से', 2.95]], [['हाथ', 3.08], ['नहीं', 3.24, RED, 1.35], ['मिलाते', 3.5]]], 3.98, { d: 6.6 });
   cam(4.12, [-1.2, 1.8, 6.8], [.95, 3.7, 0], { push: .16, roll: .04 }); say([[['दिल', 4.2, RED, 1.25], ['मिलता', 4.45], ['है', 4.7], ['तो', 4.85]], [['हाथ', 5.02], ['मिलाना', 5.2]], [['अच्छा', 5.5, GOLD], ['लगता', 5.76], ['है', 5.98]]], 6.5, { d: 5 });
@@ -134,12 +134,13 @@ export default { duration: D, fps: 30, build(V) {
   car(V, w.g, { at: [1.2, 0, -10], beam: 8 });
   V.drift({ box: [18, 13, 16], n: 170, colors: ['#ff8a4a', '#ffb87a', '#ff5a3a'], size: .065, fall: -.7, glow: 1.3, parent: only(V, w.g, 47.7, D + 1) });
   cam(44.68, [3.6, 1.2, 10.4], [-2.4, 7.8, -2], { push: .2, whip: .18 }); say([[['मुझे', 44.72], ['तुम्हारी', 45.12]], [['नसीहत', 45.9, GOLD, 1.2]], [['याद', 46.42], ['रहेगी', 46.7]]], 47.04, { d: 7 }); say([[['कलेक्टर', 47.08, GOLD]], [['साहब', 47.4]]], 47.76, { d: 7 });
-  sky(47.86, NOIR, 50.2); cam(47.84, [2.2, 1.2, 9.4], [1.2, 4.2, 1.6], { push: .2, whip: .18 }); say([[['नसीहत', 47.9]], [['नहीं', 48.32, RED, 1.35]]], 48.98, { d: 7.2 }); flash(48.32, [4, 9, 8], 320); quake(48.34, [2.2, 0, 1.6], { r: 11, n: 6 });
+  sky(47.86, NOIR, 50.2); cam(47.84, [.9, 1.3, 13.4], [.1, 4.9, 0], { push: .2, whip: .18 }); say([[['नसीहत', 47.9]], [['नहीं', 48.32, RED, 1.35]]], 48.98, { d: 7.2 }); flash(48.32, [4, 9, 8], 320); quake(48.34, [2.2, 0, 1.6], { r: 11, n: 6 });
   cam(49.12, [1.6, .7, 8], [2.1, 4.1, 1.6], { push: .22, whip: .2, roll: .05 }); say([[['ये', 49.18], ['मुलाक़ात', 49.28, RED, 1.2]], [['भी', 49.82], ['याद', 49.98]], [['रखना', 50.4, RED, 1.3]]], 51, { d: 5.4, exit: 'scatter' }); flash(50.4, [-2, 9, 8], 320);
   sky(51.2, { ...BLOOD, sat: .6 }, 58.6); cam(51.62, [-.6, 3.7, 8], [-1.3, 1.5, -.6], { push: .22, whip: .3 }); cam(53.24, [1.4, 1.2, 3.6], [1.3, 2.4, -6], { push: .5, whip: .3 }); cam(54.6, [5.4, .8, -1.4], [1.1, 2.6, -5.4], { push: .3, whip: .34, roll: -.05 });
   cam(55.86, [1.1, .7, 2.6], [1.1, 2.6, -5], { whip: .14, push: -.35 }); cam(57.34, [2.4, 1.7, 1.9], [.75, 2.5, -1.7], { whip: .14, push: -.3, roll: .07 }); cam(57.94, [.4, .7, 7.6], [.5, 2.9, 0], { whip: .14, push: .5 });
   for (const t of [55.86, 57.34, 57.94]) { flash(t, [2, 9, 6], 380, '#ffb0a0'); quake(t, [.8, 0, t < 57 ? -4.8 : -1], { r: 12, n: 6, c: ['#5a3a40', '#6b4448', '#49303a'] }); }
-  envs.push({ t: D, ...BLOOD }); V.env(envs.sort((a, b) => a.t - b.t)); V.camera_(shots, { loopWhip: .36 });
+  w = { g: null, o: [0, 0, 0] }; cam(59.3, [.3, 1.5, 10.6], [0, 2.9, 0], { whip: .32 }); // settled on the opening frame, so the loop is clean
+  envs.push({ t: D, ...BLOOD }); V.env(envs.sort((a, b) => a.t - b.t)); V.camera_(shots, { loopWhip: .05 });
 } };
 function lord0(V, parent, c, i) { return clerk(V, parent, c, i); }
 import { actor } from 'voxel/actor';
