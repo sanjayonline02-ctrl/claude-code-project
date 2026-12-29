@@ -1,0 +1,142 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Fr;src:url(web/fraunces-latin-opsz-normal.woff2);font-weight:100 900}
+@font-face{font-family:Fr;font-style:italic;src:url(web/fraunces-latin-opsz-italic.woff2);font-weight:100 900}
+@font-face{font-family:Mr;src:url(web/manrope-latin-wght-normal.woff2);font-weight:200 800}
+:root{--g:#1e3a2b;--gd:#10231a;--b:#e2b25a;--c:#f9f3e6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;color:var(--c);font-family:Mr;position:relative}
+.l,.a{position:absolute}.l{inset:0;overflow:hidden}
+#base,#fg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.fr{font-family:Fr;font-weight:560;letter-spacing:-.02em;line-height:1}
+.lab{font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+svg{overflow:visible;position:absolute}
+</style>
+<body><img id="base"><div class="l" id="dim"></div><div class="l" id="back"></div><img id="fg"><div class="l" id="front"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const p=(n,a,d)=>cl((n-a)/d), out=x=>1-Math.pow(1-x,4), inn=x=>x*x*x, io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>x<=0?0:x>=1?1:1+2.3*Math.pow(x-1,3)+1.3*Math.pow(x-1,2);           // small overshoot
+let TX,TRK; const $=i=>document.getElementById(i);
+const div=(st,h='',c='')=>`<div class="a ${c}" style="${st}">${h}</div>`;
+const CREAM='#f9f3e6',BR='#e2b25a',SH='text-shadow:0 3px 14px rgba(8,18,12,.55),0 0 40px rgba(8,18,12,.35);';
+/* one masked line of display type, slides up out of nothing */
+const mask=(x,y,w,h,k,html,st='',al='left')=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;text-align:${al}"><div style="transform:translateY(${(1-out(k))*110}%);${st}">${html}</div></div>`;
+
+/* ---------------- captions: word, start frame; * = highlighted ---------------- */
+const f=t=>t*30, g=t=>(t-10.6667)*30;
+const CAP=[
+ [['Welcome',0],['to',f(.44)],['our',f(.7)]],[['*newest',f(.86)],['Prosper',f(1.28)],['listing.',f(1.72)]],
+ [['This',f(2.2)],['*one-story',f(2.36)],['home',f(2.78)]],[['truly',f(3.04)],['shows',f(3.32)]],[['like',f(3.66)],['a',f(3.92)],['*model,',f(4.04)]],
+ [['featuring',f(4.28)]],[['*four',f(4.64)],['bedrooms,',f(4.98)]],[['*three',f(5.64)],['full',f(5.98)],['bathrooms,',f(6.22)]],
+ [['and',f(6.72)],['*zoned',f(6.98)],['to',f(7.26)],['the',f(7.46)]],[['*top-rated',f(7.62)]],[['Prosper',f(8.1)],['ISD',f(8.46)]],[['high',f(8.95)],['school,',f(9.1)]],
+ [['*Walnut',294],['*Grove.',301]],[["Let's",f(10.56)],['take',f(10.74)],['a',f(10.86)]],[['*look',f(10.98)],['*around.',f(11.08)]],
+ [['This',993],['home',g(44.22)]],[['will',g(44.44)],['*not',g(44.62)],['last',g(44.88)],['long,',g(45.16)]],[['so',g(45.5)],['*contact',g(45.68)],['me',g(46.06)]],[['*today',g(46.26)]],
+ [['for',g(46.5)],['your',g(46.66)]],[['*private',g(46.78)],['*showing.',g(47.04)]]];
+const CEND=[340,g(47.55)];
+function caps(n){
+  for(let i=0;i<CAP.length;i++){const G=CAP[i],s=G[0][1]-1,nx=CAP[i+1],e=i==14?CEND[0]:nx?Math.min(nx[0][1]-1,i<15?1e9:1e9):CEND[1];
+    if(n>=s&&n<e){const big=i==14;
+      return `<div class="a" style="left:60px;right:60px;top:${big?1330:1352}px;display:flex;gap:${20}px;justify-content:center;align-items:baseline;white-space:nowrap">`+G.map(([w,t])=>{const k=p(n,t-1,5),h=w[0]=='*';
+        return `<span style="display:inline-block;opacity:${k>0?cl(k*2):0};transform:translateY(${(1-out(k))*26}px) scale(${lerp(.86,1,back(k))});${SH}`+(h?`font-family:Fr;font-style:italic;font-weight:600;font-size:${big?150:112}px;letter-spacing:-.02em;color:${BR}`:`font-weight:800;font-size:76px;letter-spacing:-.03em;color:${CREAM}`)+`">${w.replace('*','')}</span>`}).join('')+'</div>'}}
+  return ''}
+
+/* ---------------- talk A: graphics that live behind her ---------------- */
+const pinS=(x,y,s,c=BR)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C-10 -20 -26 -32 -26 -52A26 26 0 1 1 26 -52C26 -32 10 -20 0 0Z" fill="${c}"/><circle cy="-52" r="10" fill="#10231a"/></g>`;
+const photo=(src,cx,cy,w,h,r,k,sc=1)=>`<div class="a" style="left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;transform:translateY(${(1-out(k))*-240}px) rotate(${r*out(k)+(1-out(k))*r*2.2}deg) scale(${lerp(.7,1,back(k))*sc});opacity:${cl(k*4)};background:#fbf7ee;padding:14px 14px 14px;border-radius:10px;box-shadow:0 26px 60px rgba(5,14,9,.45)"><img src="web/ph/${src}.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:3px;display:block"></div>`;
+function talkA(n){let h='';
+  if(n<42){const x=inn(p(n,34,7)),s=lerp(1.07,1,out(p(n,0,18)));                       // JUST LISTED, readable from frame 0
+    h+=`<div class="l" style="opacity:${1-x};transform:translateY(${-x*160}px) scale(${s});transform-origin:540px 560px">`
+     +div('left:96px;top:262px;font-size:180px;font-style:italic;font-weight:420;color:'+BR,'Just','fr')
+     +div(`left:0;width:1080px;text-align:center;top:424px;font-size:330px;font-weight:700;letter-spacing:-.045em`,'Listed','fr')+'</div>'}
+  if(n>=36&&n<74){const x=inn(p(n,67,7)),dr=out(p(n,37,18)),pk=p(n,41,7),py=lerp(-240,0,Math.min(1,out(pk))),rg=p(n,46,20);
+    const ox=540-286,oy=196,[px,pyy]=TX.pin;
+    h+=`<div class="l" style="opacity:${(1-x)*cl(p(n,36,4))};transform:translateY(${-x*140}px)"><svg style="left:${ox}px;top:${oy}px" width="640" height="600"><path d="${TX.d}" pathLength="1" fill="rgba(24,50,35,${.86*p(n,42,8)})" stroke="${BR}" stroke-width="5" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="${1-dr}"/>`
+     +(pk>0?`<ellipse cx="${px}" cy="${pyy}" rx="${10+rg*80}" ry="${(10+rg*80)*.42}" fill="none" stroke="${CREAM}" stroke-width="4" opacity="${1-rg}"/><g transform="translate(0 ${py})" opacity="${cl(pk*3)}">${pinS(px,pyy,1.25,CREAM)}</g>`:'')+'</svg>'
+     +mask(0,452,1080,270,p(n,39,10),'Prosper','font-family:Fr;font-weight:680;font-size:226px;line-height:1.12;letter-spacing:-.04em;'+SH,'center')
+     +`</div>`;
+  }
+  if(n>=68&&n<104){const x=inn(p(n,97,6)),d=out(p(n,69,18)),d2=out(p(n,75,16)),ln=(D,k,w=6)=>`<path d="${D}" pathLength="1" fill="none" stroke="${CREAM}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="${1-k}" opacity="${k>0?1:0}"/>`;
+    h+=`<div class="l" style="opacity:${1-x};transform:translateY(${-x*120}px)">`
+     +mask(0,216,1080,196,p(n,70,9),'One story',`font-family:Fr;font-weight:620;font-size:164px;line-height:1.14;letter-spacing:-.035em;${SH}`,'center')
+     +`<svg style="left:110px;top:440px" width="860" height="330"><path d="M40 130 L250 10 L560 10 L640 60 L820 130 V320 H40Z" fill="rgba(30,58,43,${.88*p(n,74,10)})"/>`
+     +ln('M10 140 L250 0 L540 0 L850 140',d,9)+ln('M56 122 V322 H804 V122',d)+ln('M0 322 H860',d,5)+ln('M110 180 H230 V270 H110Z M170 180 V270 M110 225 H230',d2,5)+ln('M630 180 H750 V270 H630Z M690 180 V270 M630 225 H750',d2,5)+ln('M690 74 V-6 H736 V94',d2,5)
+     +`<rect x="110" y="180" width="120" height="90" fill="${BR}" opacity="${.75*p(n,84,6)}"/><rect x="630" y="180" width="120" height="90" fill="${BR}" opacity="${.75*p(n,87,6)}"/></svg></div>`}
+  if(n>=99&&n<136){const x=inn(p(n,129,7)),z=1+.03*p(n,99,34);
+    h+=`<div class="l" style="opacity:${1-x};transform:translateY(${-x*260}px) scale(${z});transform-origin:540px 480px">`+photo('kitchen',232,530,372,496,-9,p(n,100,9))+photo('bed',848,530,372,496,9,p(n,106,9))+photo('living',540,492,404,540,-1.5,p(n,112,9))+'</div>'}
+  if(n>=136&&n<206){const x=inn(p(n,198,7)),m=io(p(n,164,12)),k1=p(n,137,10),k2=p(n,168,10);
+    const card=(src,num,lb,X,k,t)=>{const c=Math.max(1,Math.min(num,Math.ceil((n-t)/3)));return `<div class="a" style="left:${X}px;top:236px;width:470px;height:460px;border-radius:30px;overflow:hidden;opacity:${cl(k*3)};transform:translateY(${(1-out(k))*140}px) scale(${lerp(.82,1,back(k))});box-shadow:0 28px 70px rgba(5,14,9,.5);border:3px solid rgba(249,243,230,.9)"><img src="web/ph/${src}.jpg" style="position:absolute;width:100%;height:100%;object-fit:cover;transform:scale(${1.16-.12*p(n,t,60)})"><div class="l" style="background:linear-gradient(180deg,rgba(16,35,26,.0) 20%,rgba(16,35,26,.93) 88%)"></div>`
+      +div('left:30px;bottom:22px;font-size:230px;font-weight:600;line-height:.8;color:'+BR,c,'fr')+div('left:'+(num==4?186:172)+'px;bottom:30px;font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.02em',lb)+'</div>'};
+    h+=`<div class="l" style="opacity:${1-x};transform:translateY(${-x*200}px)">`+card('bedw',4,'bedrooms',lerp(305,56,m),k1,137)+(k2>0?card('bathw',3,'full<br>bathrooms',554,k2,168):'')+'</div>'}
+  if(n>=203&&n<320){const x=inn(p(n,311,7)),k=p(n,204,11),z=out(p(n,216,16)),sk=p(n,293,8),rt=io(p(n,285,14));
+    const st=[];for(let i=0;i<9;i++)st.push(`M${-60+i*130} -20 L${-10+i*130} 500`);for(let i=0;i<5;i++)st.push(`M-20 ${20+i*96} L1000 ${46+i*96}`);
+    h+=`<div class="a" style="left:60px;top:226px;width:960px;height:450px;border-radius:32px;overflow:hidden;background:#17301f;opacity:${cl(k*3)*(1-x)};transform:translateY(${(1-out(k))*160-x*200}px) scale(${lerp(.9,1,back(k))});box-shadow:0 28px 70px rgba(5,14,9,.5);border:3px solid rgba(249,243,230,.9)">`
+     +`<svg style="left:0;top:0;transform:scale(${1.12-.12*out(p(n,204,60))});transform-origin:480px 220px" width="960" height="450"><path d="${st.join('')}" stroke="rgba(249,243,230,.17)" stroke-width="7" fill="none"/><path d="M-20 330 C240 250 420 400 980 190" stroke="rgba(249,243,230,.32)" stroke-width="15" fill="none"/><path d="M-20 90 C140 120 200 20 330 -20" stroke="rgba(120,170,160,.4)" stroke-width="26" fill="none"/>`
+     +`<path d="M250 52 L820 30 L900 190 L770 300 L330 290 L190 190Z" fill="rgba(226,178,90,${.2*z})" stroke="${BR}" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-z}"/>`
+     +`<path d="M355 226 C460 120 560 250 690 150" pathLength="1" stroke="${CREAM}" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="1" stroke-dashoffset="${1-rt}" opacity="${rt>0?1:0}"/>`
+     +`<g opacity="${cl(p(n,211,3))}" transform="translate(355 226) scale(${back(p(n,211,8))})"><circle r="33" fill="${CREAM}"/><path d="M-17 2 L0 -14 L17 2 M-12 -1 V15 H12 V-1" stroke="#10231a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`
+     +`<g opacity="${cl(sk*4)}" transform="translate(690 150) scale(${back(sk)})"><circle r="${46+16*Math.abs(Math.sin((n-293)/9))}" fill="${BR}" opacity=".28"/><circle r="40" fill="${BR}"/><path d="M-24 -4 L0 -16 L24 -4 L0 8Z M-13 3 V14 C-6 20 6 20 13 14 V3 M24 -4 V12" stroke="#10231a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`
+     +`<div class="l" style="background:linear-gradient(180deg,rgba(16,35,26,0) 48%,rgba(16,35,26,.96) 82%)"></div>`
+     +(()=>{const sw=io(p(n,289,8));return div(`left:34px;bottom:104px;font-size:27px;color:${BR};opacity:${p(n,222,6)}`,'Zoned to','lab')
+       +mask(34,346,900,92,p(n,241,9)*(1-0)*(sw<1?1:0),'Prosper ISD',`font-family:Fr;font-weight:600;font-size:74px;letter-spacing:-.03em;opacity:${1-sw}`)
+       +mask(34,346,900,92,p(n,293,9),'Walnut Grove High School','font-family:Fr;font-weight:600;font-size:70px;line-height:1.15;letter-spacing:-.03em')})()
+     +div(`right:26px;top:24px;background:${BR};color:#10231a;border-radius:99px;padding:12px 26px;font-size:28px;font-weight:800;opacity:${cl(p(n,228,3))};transform:scale(${back(p(n,228,8))})`,'Top-rated')
+     +div(`left:30px;top:24px;font-size:20px;font-weight:600;opacity:.55`,'Illustrative map')+'</div>'}
+  return h}
+
+/* ---------------- tour: room titles, progress, tracked call-outs ---------------- */
+const ROOMS=[[340,412,'Open concept','Living, dining and kitchen together'],[412,560,'Kitchen','Big island with seating'],[560,660,'Living room','Opens right into the kitchen'],[660,720,'Dining','Family-size table, full wall of light'],
+ [720,800,'Second living','A quieter room to unwind'],[800,900,'Bedroom','Soft textures, deep accent wall'],[900,990,'Bathroom','Frosted glass for privacy']];
+function tour(n){if(n<340||n>=1004)return '';let h='';const o=p(n,344,8)*(1-p(n,996,6));
+  h+=div(`left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(10,22,15,0),rgba(10,22,15,.60));opacity:${o}`);
+  h+=`<div class="a" style="left:70px;right:70px;top:150px;display:flex;gap:10px;opacity:${o}">`+ROOMS.map(r=>`<div style="flex:${(r[0]==900?1000:r[1])-r[0]};height:6px;border-radius:6px;background:rgba(249,243,230,.38);overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.25)"><div style="height:100%;border-radius:6px;background:${CREAM};width:${100*p(n,r[0],(r[0]==900?1000:r[1])-r[0])}%"></div></div>`).join('')+'</div>';
+  for(const [a,b,t,d] of ROOMS){if(n<a||n>=b)continue;const s=a+(a==340?6:2),x=inn(p(n,b-6,6));
+    h+=`<div class="l" style="opacity:${1-x};transform:translateX(${-x*120}px)">`+div(`left:72px;top:1296px;height:6px;border-radius:4px;background:${BR};width:${110*out(p(n,s,12))}px`)
+     +mask(66,1312,960,172,p(n,s+1,11),t,`font-family:Fr;font-weight:560;font-size:132px;line-height:1.2;letter-spacing:-.04em;white-space:nowrap;`)
+     +mask(72,1480,900,60,p(n,s+7,11),d,`font-weight:600;font-size:38px;line-height:1.4;letter-spacing:-.01em;color:rgba(249,243,230,.94)`)+'</div>'}
+  for(const T of TRK){if(n<T.a||n>T.b)continue;const [x,y]=T.pts[n-T.a],k=p(n,T.a,9),e=1-p(n,T.b-4,4),L=n<T.b?1:0;
+    const w=T.label.length*20.5+64,right=T.side,up=T.up,lx=right?Math.min(x+92,1010-w):Math.max(x-92-w,56),ly=y+(up?-150:150),ex=right?lx:lx+w,q=out(p(n,T.a+2,9)),ax=lerp(x,ex,q),ay=lerp(y,ly,q),rg=((n-T.a)%20)/20;
+    h+=`<div class="l" style="opacity:${e*L}"><svg style="left:0;top:0" width="1080" height="1920"><g style="filter:drop-shadow(0 2px 5px rgba(8,18,12,.75))"><circle cx="${x}" cy="${y}" r="${12+rg*34}" fill="none" stroke="${CREAM}" stroke-width="3" opacity="${(1-rg)*cl(k*3)}"/><path d="M${x} ${y}L${ax} ${ay}" stroke="${CREAM}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${13*back(k)}" fill="${BR}" stroke="${CREAM}" stroke-width="5"/></g></svg>`
+     +`<div class="a" style="left:${lx}px;top:${ly-36}px;width:${w}px;height:72px;overflow:hidden;border-radius:36px;clip-path:inset(0 ${right?(1-out(p(n,T.a+8,9)))*100:0}% 0 ${right?0:(1-out(p(n,T.a+8,9)))*100}% round 36px);background:rgba(16,35,26,.88);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;letter-spacing:-.01em;white-space:nowrap">${T.label}</div></div>`}
+  return h}
+
+/* ---------------- talk B + end card ---------------- */
+function talkB(n){let h='';
+  if(n>=1010&&n<1054){const x=inn(p(n,1047,6)),t=io(p(n,1022,24));
+    h+=`<div class="l" style="opacity:${1-x};transform:translateY(${-x*150}px)">`+mask(0,226,1080,200,p(n,1012,9),"Won't last",`font-family:Fr;font-style:italic;font-weight:460;font-size:168px;line-height:1.14;letter-spacing:-.035em;color:${BR}`,'center')
+     +mask(0,372,1080,330,p(n,1024,9),'long','font-family:Fr;font-weight:700;font-size:310px;line-height:.98;letter-spacing:-.05em','center')
+     +div(`left:140px;top:206px;width:800px;height:8px;border-radius:8px;background:rgba(249,243,230,.3);opacity:${p(n,1012,5)}`,`<div style="height:100%;border-radius:8px;background:${BR};width:${100-88*t}%"></div>`)+'</div>'}
+  if(n>=1050&&n<1112){const k=p(n,1051,10),x=p(n,1100,8),ck=out(p(n,1090,8)),tap=n>=1086&&n<1091?.95:1;let c='';
+    for(let r=0;r<3;r++)for(let i=0;i<5;i++){const s=r==1&&i==3;c+=`<rect x="${22+i*36}" y="${88+r*36}" width="24" height="24" rx="6" fill="${s&&ck>0?BR:'rgba(16,35,26,.2)'}" transform-origin="${34+i*36} ${100+r*36}" transform="scale(1)"/>`}
+    h+=`<div class="a" style="left:90px;top:262px;width:900px;height:318px;border-radius:36px;background:${CREAM};color:#10231a;opacity:${cl(k*3)*(1-x)};transform:translateY(${(1-out(k))*-180}px) scale(${lerp(.88,1,back(k))});box-shadow:0 30px 70px rgba(5,14,9,.45)">`
+     +`<svg style="left:44px;top:46px" width="220" height="220"><rect width="212" height="212" rx="26" fill="#fff" stroke="#1e3a2b" stroke-width="6"/><path d="M0 26a26 26 0 0 1 26-26H186a26 26 0 0 1 26 26V62H0Z" fill="#1e3a2b"/><path d="M58 -14V20M154 -14V20" stroke="${BR}" stroke-width="12" stroke-linecap="round"/>${c}<path d="M136 137 l8 9 l16 -18" pathLength="1" stroke="#10231a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="${1-ck}" opacity="${ck>0?1:0}"/></svg>`
+     +mask(306,46,570,100,p(n,1055,9),'Private showing','font-family:Fr;font-weight:600;font-size:73px;line-height:1.2;letter-spacing:-.035em;white-space:nowrap')
+     +`<div class="a" style="left:306px;top:168px;height:92px;width:430px;border-radius:46px;background:#1e3a2b;color:${CREAM};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:38px;letter-spacing:-.01em;opacity:${cl(p(n,1062,4))};transform:scale(${back(p(n,1062,9))*tap})">Contact me today</div>`
+     +`<svg style="left:${lerp(860,660,io(p(n,1070,15)))}px;top:${lerp(420,216,io(p(n,1070,15)))}px;opacity:${p(n,1070,4)}" width="70" height="80"><circle cx="8" cy="6" r="${60*p(n,1087,9)}" fill="none" stroke="${BR}" stroke-width="6" opacity="${n>=1087?1-p(n,1087,9):0}"/><path d="M6 2 L6 58 L20 45 L30 68 L41 63 L31 41 L50 40Z" fill="#fff" stroke="#10231a" stroke-width="5" stroke-linejoin="round" transform="scale(${n>=1086&&n<1091?.86:1})"/></svg></div>`}
+  return h}
+const IC={like:'<path d="M-30 -6H-14V32H-30Z M-6 30V-6L8 -34C16 -36 20 -28 18 -20L15 -8H32C38 -8 40 -2 39 3L33 26C32 30 29 32 25 32H2Z" fill="#10231a"/>',share:'<path d="M-34 -2 L36 -32 L14 34 L0 8Z M0 8 L36 -32" fill="#10231a" stroke="#e2b25a" stroke-width="4" stroke-linejoin="round"/>',subscribe:'<path d="M-30 20 C-20 12 -22 -4 -20 -12 C-17 -26 -8 -32 0 -32 C8 -32 17 -26 20 -12 C22 -4 20 12 30 20Z" fill="#10231a"/><path d="M-9 27A9 9 0 0 0 9 27Z" fill="#10231a"/>'};
+function card(n){if(n<1100)return '';const o=p(n,1100,9),z=1.16-.08*p(n,1100,100),m=(y,hh,t,html,st)=>mask(0,y,1080,hh,p(n,t,12),html,st,'center');
+  let h=`<div class="l" style="opacity:${o}"><img src="base/0590.jpg" style="position:absolute;width:1080px;height:1920px;filter:blur(11px);transform:scale(${z})"><div class="l" style="background:linear-gradient(180deg,rgba(16,35,26,.58),rgba(16,35,26,.80))"></div></div>`;
+  h+=div(`left:0;width:1080px;text-align:center;top:378px;font-size:32px;padding-left:.2em;color:${BR};opacity:${p(n,1106,8)}`,'Just listed in Prosper, Texas','lab')
+   +m(438,190,1106,'Book your',`font-family:Fr;font-weight:560;font-size:150px;line-height:1.18;letter-spacing:-.04em`)+m(588,200,1110,'private showing',`font-family:Fr;font-style:italic;font-weight:480;font-size:142px;line-height:1.24;letter-spacing:-.04em;color:${BR}`);
+  h+=div(`left:${540-430*out(p(n,1114,14))}px;width:${860*out(p(n,1114,14))}px;top:822px;height:3px;background:rgba(249,243,230,.4)`);
+  [['1','story'],['4','bedrooms'],['3','full baths']].forEach(([a,b],i)=>{const k=p(n,1116+i*4,10);h+=`<div class="a" style="left:${110+i*287}px;width:287px;top:852px;text-align:center;opacity:${cl(k*2)};transform:translateY(${(1-out(k))*40}px)"><div class="fr" style="font-size:132px;font-weight:560">${a}</div><div style="font-size:36px;font-weight:700;margin-top:10px">${b}</div></div>`});
+  h+=div(`left:0;width:1080px;text-align:center;top:1072px;font-size:36px;font-weight:600;color:rgba(249,243,230,.9);opacity:${p(n,1130,8)}`,'Zoned to Walnut Grove High School');
+  ['like','share','subscribe'].forEach((w,i)=>{const k=p(n,1120+i*20,9),X=230+i*310,pu=i==2?1+.045*Math.sin(Math.max(0,n-1172)/3):1;h+=`<div class="a" style="left:${X-150}px;top:1216px;width:300px;text-align:center;opacity:${cl(k*3)};transform:scale(${back(k)*pu})"><svg style="position:static" width="150" height="150" viewBox="-75 -75 150 150"><circle r="70" fill="${BR}"/>${IC[w]}</svg><div style="font-size:38px;font-weight:800;margin-top:16px;text-transform:capitalize">${w}</div></div>`});
+  return h}
+const FL=[340,1000];
+async function show(n){const jobs=[];const b=$('base'),q=$('fg');
+  if(n<1112){b.src=`base/${String(n).padStart(4,'0')}.jpg`;jobs.push(b.decode());b.style.display=''}else b.style.display='none';
+  const hf=n<340||(n>=1000&&n<1112);if(hf){q.src=`fg/${String(n).padStart(4,'0')}.webp`;jobs.push(q.decode());q.style.display=''}else q.style.display='none';
+  const d=n<340?1-p(n,310,10):n>=1000?p(n,1008,8):0;
+  $('dim').innerHTML=d>0?div(`inset:0;opacity:${d};background:linear-gradient(180deg,rgba(14,32,22,.66) 0%,rgba(14,32,22,.50) 30%,rgba(14,32,22,.12) 50%,rgba(14,32,22,0) 64%)`):'';
+  $('back').innerHTML=n<340?talkA(n):talkB(n);
+  let fr=tour(n)+card(n)+(n<1108?caps(n):'');
+  if(n<340||(n>=1000&&n<1100))fr=div(`left:0;right:0;bottom:0;height:820px;background:linear-gradient(180deg,rgba(10,22,15,0),rgba(10,22,15,.42))`)+fr;
+  for(const c of FL){const e=n<c?p(n,c-3,3)*.3:(1-p(n,c,6))*.3;if(n>=c-3&&n<c+7)fr+=div(`inset:0;background:radial-gradient(circle at 60% 40%,#fff2d2,#e2b25a);mix-blend-mode:screen;opacity:${e}`)}
+  $('front').innerHTML=fr;
+  document.querySelectorAll('#back img,#front img').forEach(i=>jobs.push(i.decode()));await Promise.all(jobs)}
+async function init(){TX=await(await fetch('web/tx.json')).json();TRK=await(await fetch('tracks.json')).json();
+  const S={'Wall of windows':[0,1],'Pendant lighting':[0,1],'Gooseneck faucet':[0,1],'Fireplace':[0,1],'Ring chandelier':[0,0],'Natural light':[1,1],'Wood feature wall':[1,1],'French doors':[0,1],'Panelled wall':[0,1],'En-suite bath':[0,1],'Vanity':[0,1],'Soaking tub':[1,1]};
+  TRK.forEach(t=>{[t.side,t.up]=S[t.label]});await Promise.all(['500 80px Fr','italic 500 80px Fr','700 40px Mr'].map(s=>document.fonts.load(s)))}
+</script>
