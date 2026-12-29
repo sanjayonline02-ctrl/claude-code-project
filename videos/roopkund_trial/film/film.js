@@ -44,8 +44,8 @@ export const SHOTS=[
 {id:'S3',t0:CUT.ranger,pl:['lake1','ranger','bones'],look:'old',draw(t,tr){const a=CUT.ranger,z=key(t,[[a,1.02,lin],[CUT.storm+.6,1.20]]);const o={grey:1,reveal:1e6,tint:[1.05,1,.90],...tr};const A=[620,1150];const dx=lerp(-46,34,ss(seg(t,a,CUT.storm)));const cam=land(P.lake1,t,A,z,o,{dx,c0:[620,1150]});
   const n=seg(t,a+.18,a+.5);if(n<=0)return;const oo={t,cam,grey:0,reveal:-1e6,alpha:n};
   const stop=at(9.55),k=eo(seg(t,a-.6,stop)),x=lerp(250,395,k),y=lerp(1620,1490,k),h=lerp(880,700,k);
-  shadow(x-30,y,h*.36,.5*n);flush({...oo,grey:0});
-  for(const[bx,by,s]of[[1040,1420,.19],[640,1425,.16],[850,1500,.33]]){const u=s*lerp(.9,1,back(seg(t,a+.2,a+.7)));shadow(bx-30,by+92*s/.36,420*s,.42*n);flush({...oo});plate(P.bones.all,{...oo,M:[u,0,0,u,bx-540*u,by-540*u]});}
+  shadow(x-34,y-12,h*.36,.5*n);flush({...oo,grey:0});
+  for(const[bx,by,s]of[[1050,1415,.24],[640,1420,.20],[850,1490,.42]]){const u=s*lerp(.9,1,back(seg(t,a+.2,a+.7)));shadow(bx-30,by+50*s/.36,420*s,.42*n);flush({...oo});plate(P.bones.all,{...oo,M:[u,0,0,u,bx-540*u,by-540*u]});}
   person(P.ranger,x,y,h,t,oo,{still:t>stop,step:12});
   for(let i=0;i<12;i++){const u=(t*.22+hash(i*3))%1;dab(-40+u*1300,1500-hash(i)*900+20*Math.sin(t*2+i),3+3*hash(i*7),c('#f3ead2'),{alpha:.5*Math.sin(u*PI)*n});}flush({t,cam,grey:0,run:0});}},
 {id:'S4',t0:CUT.storm,pl:['storm','pil1','pil2'],look:'storm',draw(t,tr){const a=CUT.storm,dv=at(13.34),hl=at(14.55);const amp=(t>dv?4*Math.exp(-(t-dv)*2.5):0)+(t>hl?3.2*ss(seg(t,hl,hl+.4)):0);const[sx,sy]=shake(t,amp);const z=lerp(1.03,1.22,ss(seg(t,a,CUT.skull)));const PK=[530,800];

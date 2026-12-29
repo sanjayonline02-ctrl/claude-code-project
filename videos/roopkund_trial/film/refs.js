@@ -126,12 +126,13 @@ float Dh(vec3 p){float d=1e9,e;ID=1;
  A(4,skull(pose(p,vec3(1.25,.42,-.7),.62,-.6,.0,-.35),false)*.62)
  A(7,femur(pose(p,vec3(.25,.10,.55),1.,.25,0.,0.),.75))
  A(8,femur(pose(p,vec3(1.2,.10,.75),1.,-.55,0.,0.),.6))
- A(10,ribs(pose(p,vec3(.10,-.10,-.75),.95,.25,0.,0.))*.95)
+ A(5,skull(pose(p,vec3(.20,.20,-1.1),.55,.1,.05,.25),false)*.55)
+ A(9,femur(pose(p,vec3(-.35,.10,1.15),1.,-.18,0.,0.),.62))
  return d;}
 float M(vec3 p){return uA.x<.5?D(p):(uA.x>1.5?Dh(p):Dc(p));}
 vec3 nrm(vec3 p,float e){vec2 h=vec2(e,0);return normalize(vec3(M(p+h.xyy)-M(p-h.xyy),M(p+h.yxy)-M(p-h.yxy),M(p+h.yyx)-M(p-h.yyx)));}
 void main(){vec2 u=(gl_FragCoord.xy*2.-uR)/uR.x;bool hp=uA.x>1.5,cl=uA.x>.5;vec3 ro=hp?vec3(0,1.7,6.):cl?vec3(0,.42,5.4):vec3(0,9.6,1.5),ta=hp?vec3(0,.35,0):cl?vec3(.02,.30,0):vec3(0,0,.1);
- vec3 rd=look(ro,ta)*normalize(vec3(u,cl?3.7:3.5));float t=cl?2.:7.;bool hit=false;for(int i=0;i<200;i++){float d=M(ro+rd*t);if(d<.0012){hit=true;break;}t+=d*.75;if(t>16.)break;}
+ vec3 rd=look(ro,ta)*normalize(vec3(u,hp?2.7:cl?3.7:3.5));float t=cl?2.:7.;bool hit=false;for(int i=0;i<200;i++){float d=M(ro+rd*t);if(d<.0012){hit=true;break;}t+=d*.75;if(t>16.)break;}
  vec3 c;int id=20;
  if(!hit){float g=length(u-vec2(-.35,.5));c=mix(vec3(.30,.36,.52),vec3(.07,.08,.15),sat(g*.62))+.05*(fbm(u*3.)-.5);}
  else{vec3 p=ro+rd*t;M(p);id=ID;vec3 n=nrm(p,.004);vec3 L=normalize(cl?vec3(-.85,.62,.42):vec3(-.70,.62,-.45));
