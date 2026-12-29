@@ -12,7 +12,7 @@ Hindi/Hinglish animated story reels (1080x1920, 30 fps) made with Claude Code an
 | 3 | Black Box | `studio/ricks-clips/code/src/videos/05_blackbox` | `videos/blackbox` |
 | 4 | Highway ki Lift (fictional horror, with a LIKE / SHARE / SUBSCRIBE end card) | `studio/ricks-clips/code/src/videos/06_highway` | `videos/highway` |
 
-Song videos in the blocky (Roblox / voxel) style live in `studio/blocky` (three.js, own renderer): **Barsaat**, 30.6 s, output `videos/barsaat/barsaat_v2.mp4` (not in git); **Jhooth-shooth**, 14.8 s, `videos/jhooth/jhooth_v1.mp4`.
+Song videos in the blocky (Roblox / voxel) style live in `studio/blocky` (three.js, own renderer): **Barsaat**, 30.6 s, output `videos/barsaat/barsaat_v2.mp4` (not in git); **Jhooth-shooth**, 14.8 s, `videos/jhooth/jhooth_v1.mp4`; **Mujhse shaadi karogi**, 55.8 s, `videos/shaadi/shaadi_v1.mp4`.
 
 Titles, descriptions, hashtags, tags and thumbnails for all 4: `videos/thumbs/titles_tags.md` and `videos/thumbs/thumb_*.jpg`.
 

@@ -159,7 +159,7 @@ const HW = .98, HH = .88, HD = .88, LEG = .72, TOR = .74, cs = .07;
 const GOLD = '#ffc23a';
 export function makeChar(kind, o = {}) { // o: colours and outfit; the defaults are the Barsaat couple
   const girl = kind === 'girl', skin = o.skin || (girl ? '#f0b486' : '#cf8d5f'), S = plastic(skin);
-  const P = { main: '#d3163f', dark: '#b40f35', hem: '#2a8f6c', top: '#f2941c', topDot: '#ffb52e', topHem: '#7d0f3c', odhni: '#e01f4a', odhniDot: '#ffd873', shoe: '#b3122d', veil: true, ...o }, modern = !girl && o.modern;
+  const P = { main: '#d3163f', dark: '#b40f35', hem: '#2a8f6c', top: '#f2941c', topDot: '#ffb52e', topHem: '#7d0f3c', odhni: '#e01f4a', odhniDot: '#ffd873', shoe: '#b3122d', veil: true, shirt: ['#ff6a2b', '#fff3d0', '#2fae7a'], legs: null, coat: ['#213a70', '#2c4a86'], scarf: true, ...o }, modern = !girl && o.modern;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const hips = new THREE.Group(); hips.position.y = LEG; body.add(hips);
   const add = (p, m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); p.add(m); return m; };
@@ -167,7 +167,7 @@ export function makeChar(kind, o = {}) { // o: colours and outfit; the defaults 
   // legs
   const legs = [-1, 1].map((s) => {
     const p = new THREE.Group(); p.position.set(s * .19, .02, 0); hips.add(p);
-    add(p, rbox(.31, LEG, .33, .05, plastic(girl ? skin : modern ? '#2f5fae' : '#efe6d2')), 0, -LEG / 2, 0);
+    add(p, rbox(.31, LEG, .33, .05, plastic(girl ? skin : P.legs || (modern ? '#2f5fae' : '#efe6d2'))), 0, -LEG / 2, 0);
     add(p, rbox(.33, .15, .46, .05, plastic(girl ? P.shoe : modern ? '#f6f6f6' : '#6b3a1e')), 0, -LEG + .075, .06);
     if (girl) add(p, rbox(.35, .06, .37, .02, new THREE.MeshStandardMaterial({ color: '#e8edf2', metalness: .5, roughness: .3 })), 0, -LEG + .2, 0);
     return p;
@@ -181,9 +181,9 @@ export function makeChar(kind, o = {}) { // o: colours and outfit; the defaults 
       if (neck) return skin; if (z === td - 1 && y >= th - 4 && Math.abs(x - 5) <= y - (th - 4) + 1) return GOLD;
       if (y <= 1) return y ? GOLD : P.topHem; if ((x + y * 2 + z) % 5 === 0) return P.topDot; return P.top;
     }
-    const front = z === td - 1; if (modern) { if (front && Math.abs(x - 5) <= y - 8) return skin; if (front && x === 5) return '#fff3d0'; if (y === 0) return '#3a2416'; const q = hash3(x >> 1, y >> 1, z >> 1, 12); return q < .22 ? '#fff3d0' : q < .36 ? '#2fae7a' : '#ff6a2b'; }
+    const front = z === td - 1; if (modern) { if (front && Math.abs(x - 5) <= y - 8) return skin; if (front && x === 5) return '#fff3d0'; if (y === 0) return '#3a2416'; const q = hash3(x >> 1, y >> 1, z >> 1, 12); return q < .22 ? P.shirt[1] : q < .36 ? P.shirt[2] : P.shirt[0]; }
     if (front && x === 5) return y % 3 === 1 ? '#f8e9b0' : '#efe6d2'; if (front && Math.abs(x - 5) <= Math.max(1, y - 5)) return '#efe6d2';
-    if (y === 0) return '#efe6d2'; return (x + y) % 6 === 0 ? '#2c4a86' : '#213a70';
+    if (y === 0) return '#efe6d2'; return (x + y) % 6 === 0 ? P.coat[1] : P.coat[0];
   });
   add(chest, tv.mesh({ ox: -tw / 2, oz: -td / 2 }));
   if (girl) { // ghagra: stacked rings that flare in the shader when she spins
@@ -210,14 +210,14 @@ export function makeChar(kind, o = {}) { // o: colours and outfit; the defaults 
     const gm = new THREE.MeshStandardMaterial({ color: GOLD, metalness: .4, roughness: .3, emissive: '#7a4a00', emissiveIntensity: .4 }); for (let i = 0; i < 7; i++) add(chest, rbox(.07, .07, .05, .02, gm), (i - 3) * .075, TOR - .06 - .17 * Math.cos((i - 3) * .5), .235);
   } else { // long kurta tail
     const kv = new Vox(cs); kv.box(0, 0, 0, 10, 5, 5, (x, y, z) => (y === 0 ? '#d9cda9' : z === 5 && x === 5 ? '#d9cda9' : '#efe6d2')); add(hips, kv.mesh({ ox: -5.5, oz: -3 }), 0, -.4, 0);
-    const gv = new Vox(cs); gv.box(0, 9, -1, 10, 11, 6, (x, y, z) => ((x > 1 && x < 9 && z > 0 && z < 5) ? undefined : (x + z) % 2 ? '#c8202f' : '#f3ead8'));
+    if (P.scarf) { const gv = new Vox(cs); gv.box(0, 9, -1, 10, 11, 6, (x, y, z) => ((x > 1 && x < 9 && z > 0 && z < 5) ? undefined : (x + z) % 2 ? '#c8202f' : '#f3ead8'));
     gv.box(2, 2, 6, 3, 9, 6, (x, y) => (x + y) % 2 ? '#c8202f' : '#f3ead8'); gv.box(7, 4, 6, 8, 9, 6, (x, y) => (x + y) % 2 ? '#c8202f' : '#f3ead8');
-    add(chest, gv.mesh({ ox: -5.5, oz: -3 }));
+    add(chest, gv.mesh({ ox: -5.5, oz: -3 })); }
   }
   // arms: shoulder and elbow
   const arms = [-1, 1].map((s) => {
     const p = new THREE.Group(); p.position.set(s * (tw * cs / 2 + .135), TOR - .1, 0); chest.add(p);
-    const slv = girl ? P.top : modern ? '#ff6a2b' : '#efe6d2';
+    const slv = girl ? P.top : modern ? P.shirt[0] : P.sleeve || '#efe6d2';
     add(p, rbox(.27, .42, .29, .05, plastic(slv)), 0, -.14, 0); if (girl) add(p, rbox(.285, .06, .305, .015, plastic(GOLD)), 0, -.32, 0);
     const e = new THREE.Group(); e.position.y = -.35; p.add(e);
     add(e, rbox(.25, .42, .27, .05, girl || modern ? S : plastic(slv)), 0, -.17, 0); add(e, rbox(.26, .17, .28, .06, S), 0, -.42, 0);

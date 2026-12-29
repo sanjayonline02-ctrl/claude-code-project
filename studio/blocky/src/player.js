@@ -10,14 +10,15 @@ export const beater = (K) => (t) => { let b = 0; for (const k of K) if (t >= k) 
 export const blinkAt = (t, list) => { let b = 0; for (const x of list) b = Math.max(b, 1 - Math.abs(t - x) / .09); return clamp(b); };
 export function look(p, a, fov, t, shake = 1, roll = 0) { cam.fov = fov; cam.updateProjectionMatrix(); const h = .02 * shake; cam.position.set(p[0] + noise(t * .9, 1) * h, p[1] + noise(t * 1.1, 2) * h, p[2] + noise(t * .8, 3) * h); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(a[0] + noise(t * .7, 4) * h, a[1] + noise(t * .9, 5) * h, a[2]); }
 
+export const capStyle = { big: '#8fe3ff', y: 0, k: 1 };
 // captions (Roman), pixel letters, word by word
 function pxText(g, s, x, y, size, col, out = '#150a14', press = false) { g.font = press ? `400 ${size}px Press` : `700 ${size}px Pixelify`; g.lineJoin = 'miter'; g.miterLimit = 2; g.fillStyle = out; const o = size * .075; g.strokeStyle = out; g.lineWidth = o * 2; g.strokeText(s, x, y); g.strokeText(s, x + o * .5, y + o * 1.25); g.fillStyle = col; g.fillText(s, x, y); }
 function captions(g, t, CHUNKS) {
   const c = CHUNKS.find((x) => t >= x.a - .03 && t < x.b); if (!c) return; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const big = c.w.some((w) => w[3] === 2);
-  const rows = big ? [c.w.slice(0, 1), c.w.slice(1, 2), c.w.slice(2)] : [c.w]; let y = big ? 1290 : 1420;
+  const rows = big ? [c.w.slice(0, 1), c.w.slice(1, 2), c.w.slice(2)] : [c.w]; let y = (big ? 1290 : 1420) + capStyle.y;
   for (const r of rows) {
-    let S = r.map((w) => (w[3] === 2 ? 126 : w[3] === 1 ? 118 : 96)); const ws = () => r.map((w, i) => { g.font = w[3] === 2 ? `400 ${S[i]}px Press` : `700 ${S[i]}px Pixelify`; return g.measureText(w[0]).width; }); let m = ws(), gap = 30, tot = m.reduce((a, b) => a + b, 0) + gap * (r.length - 1); if (tot > 940) { S = S.map((x) => x * 940 / tot); m = ws(); tot = m.reduce((a, b) => a + b, 0) + gap * (r.length - 1); }
-    let x = 540 - tot / 2; if (r[0][3] === 2) y += 38; r.forEach((w, i) => { const a = t - w[1] + .03; if (a >= 0) { const e = back(a / .16), on = t < w[2] + .02; g.save(); g.translate(x + m[i] / 2, y - S[i] * .3); g.scale(.6 + .4 * e, .6 + .4 * e); g.globalAlpha = clamp(a / .05); pxText(g, w[0], -m[i] / 2, S[i] * .3, S[i], w[3] === 2 ? '#8fe3ff' : on ? '#ffd23c' : '#ffffff', '#150a14', w[3] === 2); g.restore(); } x += m[i] + gap; }); y += big ? 118 : 0;
+    let S = r.map((w) => (w[3] === 2 ? 126 * capStyle.k : w[3] === 1 ? 118 : 96)); const ws = () => r.map((w, i) => { g.font = w[3] === 2 ? `400 ${S[i]}px Press` : `700 ${S[i]}px Pixelify`; return g.measureText(w[0]).width; }); let m = ws(), gap = 30, tot = m.reduce((a, b) => a + b, 0) + gap * (r.length - 1); if (tot > 940) { S = S.map((x) => x * 940 / tot); m = ws(); tot = m.reduce((a, b) => a + b, 0) + gap * (r.length - 1); }
+    let x = 540 - tot / 2; if (r[0][3] === 2) y += 38; r.forEach((w, i) => { const a = t - w[1] + .03; if (a >= 0) { const e = back(a / .16), on = t < w[2] + .02; g.save(); g.translate(x + m[i] / 2, y - S[i] * .3); g.scale(.6 + .4 * e, .6 + .4 * e); g.globalAlpha = clamp(a / .05); pxText(g, w[0], -m[i] / 2, S[i] * .3, S[i], w[3] === 2 ? capStyle.big : on ? '#ffd23c' : '#ffffff', '#150a14', w[3] === 2); g.restore(); } x += m[i] + gap; }); y += big ? 118 * capStyle.k : 0;
   }
 }
 // d is what a shot fills in for the renderer: focus, blur, ex, bloom, wet, flash ...
