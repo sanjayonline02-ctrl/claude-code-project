@@ -2,7 +2,7 @@
 import os
 from PIL import Image, ImageDraw
 S = 2048; INK = (24, 16, 14, 255); W = (255, 255, 255, 255)
-EXPR = ['happy', 'talk1', 'talk2', 'blink', 'angry', 'yell', 'yell2', 'shock', 'worry', 'love', 'proud', 'sly']
+EXPR = ['happy', 'talk1', 'talk2', 'blink', 'angry', 'yell', 'yell2', 'shock', 'worry', 'love', 'proud', 'sly', 'sleep']
 
 def draw(expr, st, path):
     im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -26,7 +26,7 @@ def draw(expr, st, path):
     pr = {'shock': .16, 'yell': .2, 'yell2': .2, 'angry': .26}.get(expr, .36)
     for s in (-1, 1):
         x = c + s*ex; R = r*big
-        if expr in ('blink',): arc(x, ey, R*.85, R*.35, 10, 170)
+        if expr in ('blink', 'sleep'): arc(x, ey, R*.85, R*.35, 10, 170)
         elif expr in ('love', 'proud'): arc(x, ey+R*.35, R*.85, R*.75, 195, 345, int(lw*1.3))
         else:
             d.ellipse([x-R, ey-R, x+R, ey+R], fill=W, outline=INK, width=lw)
@@ -58,7 +58,8 @@ def draw(expr, st, path):
         d.chord([c-w, my-h, c+w, my+h], 0, 180, fill=(92, 18, 24, 255), outline=INK, width=lw)
         d.chord([c-w*.6, my+h*.25, c+w*.6, my+h*1.3], 180, 360, fill=(232, 92, 96, 255)); d.rectangle([c-w*.8, my+lw*.6, c+w*.8, my+h*.26], fill=W)
         d.arc([c-w, my-h, c+w, my+h], 0, 180, fill=INK, width=lw); line([(c-w, my), (c+w, my)])
-    if expr in ('happy', 'blink'): arc(c, my-S*.05, S*.1, S*.065, 15, 165, int(lw*1.2))
+    if expr == 'sleep': openm(S*.05, S*.035, teeth=False); d.ellipse([c+S*.045, my+S*.01, c+S*.075, my+S*.075], fill=(150, 215, 255, 255), outline=INK, width=int(lw*.7))
+    elif expr in ('happy', 'blink'): arc(c, my-S*.05, S*.1, S*.065, 15, 165, int(lw*1.2))
     elif expr == 'proud': arc(c, my-S*.05, S*.12, S*.08, 10, 170, int(lw*1.2))
     elif expr == 'talk1': openm(S*.065, S*.05)
     elif expr == 'talk2': smile(S*.125, S*.12)
