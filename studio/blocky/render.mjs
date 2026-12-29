@@ -1,4 +1,4 @@
-// node render.mjs stills <outdir> <scale> t1 t2 ...      |  node render.mjs frames <outdir> <scale> <first> <last> [workers]
+// SONG=barsaat node render.mjs stills <outdir> <scale> t1 t2 ...      |  node render.mjs frames <outdir> <scale> <first> <last> [workers]
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)('playwright'), D = import.meta.dirname, N = D + '/node_modules', FPS = 30;
 const F = { '/fonts/press.woff2': N + '/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2', '/fonts/pixelify.woff2': N + '/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2', '/fonts/baloo-latin.woff2': N + '/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2', '/fonts/baloo-deva.woff2': N + '/@fontsource/baloo-2/files/baloo-2-devanagari-800-normal.woff2' };
@@ -8,6 +8,6 @@ const [mode, out, scale, ...a] = process.argv.slice(2); fs.mkdirSync(out, { recu
 const jobs = mode === 'stills' ? a.map((t) => [+t, `${out}/t${(+t).toFixed(2).padStart(5, '0')}.jpg`]) : Array.from({ length: a[1] - a[0] + 1 }, (_, i) => +a[0] + i).map((f) => [f / FPS, `${out}/f${String(f).padStart(5, '0')}.jpg`]).filter(([, p]) => !fs.existsSync(p));
 const nW = Math.min(jobs.length, +(mode === 'frames' && a[2] || 2)), size = Math.ceil(jobs.length / nW), t0 = Date.now(); let n = 0, bad = 0;
 await Promise.all(Array.from({ length: nW }, async (_, w) => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text()) && bad++ < 8) console.log(m.text().slice(0, 900)); }); p.on('pageerror', (e) => { console.log('PAGE', e.message, (e.stack || '').split('\n').slice(0,3).join(' ')); process.exit(1); });
-  await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?s=${scale}`); await p.waitForFunction('window.READY', null, { timeout: 120000 });
+  await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?s=${scale}&song=${process.env.SONG || 'barsaat'}`); await p.waitForFunction('window.READY', null, { timeout: 120000 });
   for (const [t, f] of jobs.slice(w * size, (w + 1) * size)) { const s = Date.now(), u = await p.evaluate(([t, q]) => window.grab(t, q), [t, mode === 'stills' ? .9 : .95]); fs.writeFileSync(f + '.tmp', Buffer.from(u.slice(23), 'base64')); fs.renameSync(f + '.tmp', f); if (++n % (mode === 'stills' ? 1 : 25) === 0) console.log(n, '/', jobs.length, `t=${t.toFixed(2)} ${Date.now() - s} ms, total ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
   await b.close(); })); srv.close();

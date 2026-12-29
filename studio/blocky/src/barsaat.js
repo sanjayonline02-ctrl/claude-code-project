@@ -1,18 +1,9 @@
-import { THREE, Post, makeChar, U, clamp, lerp, inv, smooth, easeOut, easeIO, back, noise, hash, plastic, rbox } from './engine.js';
+// "Barsaat": shots
+import { THREE, makeChar, clamp, lerp, inv, smooth, easeOut, easeIO, plastic, rbox } from './engine.js';
 import { station, courtyard, window_, viaduct, photo } from './sets.js';
+import { W, H, cam, look, singer, beater, blinkAt, run, chunker } from './player.js';
 import { LINES, KICKS } from './lyrics.js';
-const q = new URLSearchParams(location.search), SC = +(q.get('s') || 1), W = Math.round(1080 * SC / 4) * 4, H = Math.round(1920 * SC / 4) * 4;
-const gl = document.createElement('canvas'), out = document.getElementById('out'); out.width = W; out.height = H; const o2 = out.getContext('2d');
-await Promise.all(['800 40px "Baloo 2"', '700 40px Pixelify', '400 40px Press'].map((f) => document.fonts.load(f, 'यादपुर Aa')));
-const ENV = await (await fetch('./env.json')).json(), env = (t) => { const x = clamp(t * 30, 0, ENV.length - 1.01), i = x | 0; return lerp(ENV[i], ENV[i + 1], x - i); };
-const post = new Post(gl, W, H), cam = new THREE.PerspectiveCamera(45, W / H, .1, 900);
-export const SONG = 30.6;
-const words = LINES.flat(); const singing = (t) => { const w = words.find((x) => t >= x[1] - .03 && t < x[2]); if (!w) return 0; const a = (t - w[1]), d = w[2] - w[1]; return clamp(smooth(-.03, .07, a) * (1 - smooth(d - .1, d, a) * .7) * (.35 + .75 * env(t))); };
-const beat = (t) => { let b = 0; for (const k of KICKS) if (t >= k) b = Math.max(b, Math.exp(-(t - k) * 9)); return b; };
-const blinkAt = (t, list) => { let b = 0; for (const x of list) b = Math.max(b, 1 - Math.abs(t - x) / .09); return clamp(b); };
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-function look(p, a, fov, t, shake = 1, roll = 0) { cam.fov = fov; cam.updateProjectionMatrix(); const h = .02 * shake; cam.position.set(p[0] + noise(t * .9, 1) * h, p[1] + noise(t * 1.1, 2) * h, p[2] + noise(t * .8, 3) * h); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(a[0] + noise(t * .7, 4) * h, a[1] + noise(t * .9, 5) * h, a[2]); }
-const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const singing = singer(LINES);
 
 // ---- sets are built on first use; one girl and one boy per set
 const made = {}, set = (n) => made[n] ||= (() => { const s = { A: station, B: () => courtyard(W, H), C: window_, D: () => viaduct(W, H), E: photo }[n](); if ('AB'.includes(n)) { s.girl = makeChar('girl'); s.world.add(s.girl.root); } if ('AC'.includes(n)) { s.boy = makeChar('boy'); s.world.add(s.boy.root); }
@@ -69,22 +60,5 @@ function dusk(s, on) { // later light for the heart shot
 }
 function lightning(s, d, t, list) { let f = 0; for (const x of list) { const a = t - x; if (a >= 0) f = Math.max(f, Math.exp(-a * 7) * (a > .07 && a < .12 ? .3 : 1)); } s.sky.u.fl.value = f * .34; s.hemiBase ??= s.hemi.intensity; s.hemi.intensity = s.hemiBase * (1 + .8 * f); d.flash = Math.max(d.flash || 0, .035 * f); }
 
-// ---------------------------------------------------------------- captions (Roman), pixel letters, word by word
 const CH = [[0, 3], [3, 5], [0, 2], [2, 5], [0, 2], [2, 4], [0, 1], [1, 3], [3, 5], [0, 4], [4, 6], [0, 3], [0, 3], [3, 5], [5, 6], [0, 4]], LI = [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 6, 6, 6, 7];
-const CHUNKS = LI.map((l, i) => LINES[l].slice(...CH[i])).map((w, i, a) => ({ w, a: w[0][1], b: Math.min(w.at(-1)[2] + .12, a[i + 1] ? a[i + 1][0][1] - .01 : 99) }));
-function pxText(g, s, x, y, size, col, out = '#150a14', press = false) { g.font = press ? `400 ${size}px Press` : `700 ${size}px Pixelify`; g.lineJoin = 'miter'; g.miterLimit = 2; g.fillStyle = out; const o = size * .075; g.strokeStyle = out; g.lineWidth = o * 2; g.strokeText(s, x, y); g.strokeText(s, x + o * .5, y + o * 1.25); g.fillStyle = col; g.fillText(s, x, y); }
-function captions(g, t) {
-  const c = CHUNKS.find((x) => t >= x.a - .03 && t < x.b); if (!c) return; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const big = c.w.some((w) => w[3] === 2);
-  const rows = big ? [c.w.slice(0, 1), c.w.slice(1, 2), c.w.slice(2)] : [c.w]; let y = big ? 1290 : 1420;
-  for (const r of rows) {
-    let S = r.map((w) => (w[3] === 2 ? 126 : w[3] === 1 ? 118 : 96)); const ws = () => r.map((w, i) => { g.font = w[3] === 2 ? `400 ${S[i]}px Press` : `700 ${S[i]}px Pixelify`; return g.measureText(w[0]).width; }); let m = ws(), gap = 30, tot = m.reduce((a, b) => a + b, 0) + gap * (r.length - 1); if (tot > 940) { S = S.map((x) => x * 940 / tot); m = ws(); tot = m.reduce((a, b) => a + b, 0) + gap * (r.length - 1); }
-    let x = 540 - tot / 2; if (r[0][3] === 2) y += 38; r.forEach((w, i) => { const a = t - w[1] + .03; if (a >= 0) { const e = back(a / .16), on = t < w[2] + .02; g.save(); g.translate(x + m[i] / 2, y - S[i] * .3); g.scale(.6 + .4 * e, .6 + .4 * e); g.globalAlpha = clamp(a / .05); pxText(g, w[0], -m[i] / 2, S[i] * .3, S[i], w[3] === 2 ? '#8fe3ff' : on ? '#ffd23c' : '#ffffff', '#150a14', w[3] === 2); g.restore(); } x += m[i] + gap; }); y += big ? 118 : 0;
-  }
-}
-window.renderAt = (t) => {
-  let i = SHOTS.length - 1; while (i && t < SHOTS[i].t - 1e-4) i--; const sh = SHOTS[i], s = set(sh.set), d = { t }; U.t.value = t; if (sh.set === 'A') dusk(s, 0); if (s.bag) s.bag.visible = s.board.visible = true; if (s.hemiBase) s.hemi.intensity = s.hemiBase;
-  sh.f(t, s, d); s.sky.position.copy(cam.position); s.sky.position.y = 0; const cut = t - sh.t; d.zoom = 1 + .035 * (i ? Math.exp(-cut * 16) : 0) + (t < SONG ? .006 * beat(t) : 0); post.render(s, cam, d);
-  o2.setTransform(1, 0, 0, 1, 0, 0); o2.drawImage(gl, 0, 0); o2.setTransform(W / 1080, 0, 0, H / 1920, 0, 0); captions(o2, t);
-};
-window.grab = (t, ql) => { window.renderAt(t); return out.toDataURL('image/jpeg', ql); };
-window.READY = true;
+run({ SHOTS, CHUNKS: chunker(LINES, LI, CH), beat: beater(KICKS), before: (sh, s) => { if (sh.set === 'A') dusk(s, 0); if (s.bag) s.bag.visible = s.board.visible = true; if (s.hemiBase) s.hemi.intensity = s.hemiBase; } }, set);

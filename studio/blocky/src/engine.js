@@ -94,7 +94,7 @@ export function windy(mat, amp = .12) {
 
 // ---------------------------------------------------------------- face decal, redrawn every frame
 export function drawFace(g, W, H, o) {
-  const { girl = true, blink = 0, gx = 0, gy = 0, open = 0, sad = 1, smile = 0, wet = 0, detail = true } = o;
+  const { girl = true, blink = 0, blinkR = 0, gx = 0, gy = 0, open = 0, sad = 1, smile = 0, wet = 0, detail = true } = o;
   const X = (u) => u * W, Y = (v) => v * H;
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   // blush
@@ -103,7 +103,7 @@ export function drawFace(g, W, H, o) {
     gr.addColorStop(0, girl ? 'rgba(235,70,80,.55)' : 'rgba(205,80,60,.35)'); gr.addColorStop(1, 'rgba(235,80,80,0)'); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
   }
   for (const s of [-1, 1]) {
-    const ex = X(.5 + s * .205), ey = Y(.535), ew = X(girl ? .088 : .076), eh = Y(girl ? .135 : .112), op = 1 - clamp(blink);
+    const ex = X(.5 + s * .205), ey = Y(.535), ew = X(girl ? .088 : .076), eh = Y(girl ? .135 : .112), op = 1 - clamp(s > 0 ? Math.max(blink, blinkR) : blink);
     if (op > .12) {
       g.save(); g.beginPath(); g.ellipse(ex, ey, ew, eh * op, 0, 0, 7); g.fillStyle = '#fffdf8'; g.fill(); g.clip();
       const ix = ex + gx * ew * .45, iy = ey + gy * eh * .4, ir = ew * .8;
@@ -157,8 +157,9 @@ export function drawFace(g, W, H, o) {
 // ---------------------------------------------------------------- characters
 const HW = .98, HH = .88, HD = .88, LEG = .72, TOR = .74, cs = .07;
 const GOLD = '#ffc23a';
-export function makeChar(kind) {
-  const girl = kind === 'girl', skin = girl ? '#f0b486' : '#cf8d5f', S = plastic(skin);
+export function makeChar(kind, o = {}) { // o: colours and outfit; the defaults are the Barsaat couple
+  const girl = kind === 'girl', skin = o.skin || (girl ? '#f0b486' : '#cf8d5f'), S = plastic(skin);
+  const P = { main: '#d3163f', dark: '#b40f35', hem: '#2a8f6c', top: '#f2941c', topDot: '#ffb52e', topHem: '#7d0f3c', odhni: '#e01f4a', odhniDot: '#ffd873', shoe: '#b3122d', veil: true, ...o }, modern = !girl && o.modern;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const hips = new THREE.Group(); hips.position.y = LEG; body.add(hips);
   const add = (p, m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); p.add(m); return m; };
@@ -166,8 +167,8 @@ export function makeChar(kind) {
   // legs
   const legs = [-1, 1].map((s) => {
     const p = new THREE.Group(); p.position.set(s * .19, .02, 0); hips.add(p);
-    add(p, rbox(.31, LEG, .33, .05, plastic(girl ? '#f0b486' : '#efe6d2')), 0, -LEG / 2, 0);
-    add(p, rbox(.33, .15, .46, .05, plastic(girl ? '#b3122d' : '#6b3a1e')), 0, -LEG + .075, .06);
+    add(p, rbox(.31, LEG, .33, .05, plastic(girl ? skin : modern ? '#2f5fae' : '#efe6d2')), 0, -LEG / 2, 0);
+    add(p, rbox(.33, .15, .46, .05, plastic(girl ? P.shoe : modern ? '#f6f6f6' : '#6b3a1e')), 0, -LEG + .075, .06);
     if (girl) add(p, rbox(.35, .06, .37, .02, new THREE.MeshStandardMaterial({ color: '#e8edf2', metalness: .5, roughness: .3 })), 0, -LEG + .2, 0);
     return p;
   });
@@ -178,9 +179,9 @@ export function makeChar(kind) {
     if (girl) {
       const neck = z === td - 1 && y >= th - 3 && Math.abs(x - 5) <= y - (th - 3) + 1;
       if (neck) return skin; if (z === td - 1 && y >= th - 4 && Math.abs(x - 5) <= y - (th - 4) + 1) return GOLD;
-      if (y <= 1) return y ? GOLD : '#7d0f3c'; if ((x + y * 2 + z) % 5 === 0) return '#ffb52e'; return '#f2941c';
+      if (y <= 1) return y ? GOLD : P.topHem; if ((x + y * 2 + z) % 5 === 0) return P.topDot; return P.top;
     }
-    const front = z === td - 1;
+    const front = z === td - 1; if (modern) { if (front && Math.abs(x - 5) <= y - 8) return skin; if (front && x === 5) return '#fff3d0'; if (y === 0) return '#3a2416'; const q = hash3(x >> 1, y >> 1, z >> 1, 12); return q < .22 ? '#fff3d0' : q < .36 ? '#2fae7a' : '#ff6a2b'; }
     if (front && x === 5) return y % 3 === 1 ? '#f8e9b0' : '#efe6d2'; if (front && Math.abs(x - 5) <= Math.max(1, y - 5)) return '#efe6d2';
     if (y === 0) return '#efe6d2'; return (x + y) % 6 === 0 ? '#2c4a86' : '#213a70';
   });
@@ -192,8 +193,8 @@ export function makeChar(kind) {
       for (let x = -q; x <= q; x++) for (let z = -q; z <= q; z++) {
         const d = Math.pow(Math.pow(Math.abs(x), 3.2) + Math.pow(Math.abs(z), 3.2), 1 / 3.2); if (d > r || d < r - 1.7) continue;
         const an = Math.round(Math.atan2(x, z) * 8);
-        let c = '#d3163f'; if (y === 0) c = GOLD; else if (y === 1) c = '#2a8f6c'; else if (y === 2) c = an % 2 ? GOLD : '#2a8f6c'; else if (y === 3) c = GOLD;
-        else if (y === 6) c = an % 3 === 0 ? '#fff1c4' : '#d3163f'; else if (y === 9) c = an % 3 === 1 ? GOLD : '#d3163f'; else if (an % 4 === 0) c = '#b40f35';
+        let c = P.main; if (y === 0) c = GOLD; else if (y === 1) c = P.hem; else if (y === 2) c = an % 2 ? GOLD : P.hem; else if (y === 3) c = GOLD;
+        else if (y === 6) c = an % 3 === 0 ? '#fff1c4' : P.main; else if (y === 9) c = an % 3 === 1 ? GOLD : P.main; else if (an % 4 === 0) c = P.dark;
         sv.set(x, y, z, c);
       }
     }
@@ -205,6 +206,8 @@ export function makeChar(kind) {
         transformed.xz *= 1. + dd*dd*(uF + .05*sin(a0*6.)); transformed.y += dd*dd*uF*.34; transformed.xz += uS*dd*dd;`);
     };
     const sk = add(hips, new THREE.Mesh(sv.geo({ ox: -.5, oz: -.5 }), mat), 0, -.86, 0); sk.castShadow = sk.receiveShadow = true; root.userData.skirt = sk;
+  } else if (modern) { // gold chain and belt
+    const gm = new THREE.MeshStandardMaterial({ color: GOLD, metalness: .4, roughness: .3, emissive: '#7a4a00', emissiveIntensity: .4 }); for (let i = 0; i < 7; i++) add(chest, rbox(.07, .07, .05, .02, gm), (i - 3) * .075, TOR - .06 - .17 * Math.cos((i - 3) * .5), .235);
   } else { // long kurta tail
     const kv = new Vox(cs); kv.box(0, 0, 0, 10, 5, 5, (x, y, z) => (y === 0 ? '#d9cda9' : z === 5 && x === 5 ? '#d9cda9' : '#efe6d2')); add(hips, kv.mesh({ ox: -5.5, oz: -3 }), 0, -.4, 0);
     const gv = new Vox(cs); gv.box(0, 9, -1, 10, 11, 6, (x, y, z) => ((x > 1 && x < 9 && z > 0 && z < 5) ? undefined : (x + z) % 2 ? '#c8202f' : '#f3ead8'));
@@ -214,11 +217,11 @@ export function makeChar(kind) {
   // arms: shoulder and elbow
   const arms = [-1, 1].map((s) => {
     const p = new THREE.Group(); p.position.set(s * (tw * cs / 2 + .135), TOR - .1, 0); chest.add(p);
-    const slv = girl ? '#f2941c' : '#efe6d2';
+    const slv = girl ? P.top : modern ? '#ff6a2b' : '#efe6d2';
     add(p, rbox(.27, .42, .29, .05, plastic(slv)), 0, -.14, 0); if (girl) add(p, rbox(.285, .06, .305, .015, plastic(GOLD)), 0, -.32, 0);
     const e = new THREE.Group(); e.position.y = -.35; p.add(e);
-    add(e, rbox(.25, .42, .27, .05, girl ? S : plastic(slv)), 0, -.17, 0); add(e, rbox(.26, .17, .28, .06, S), 0, -.42, 0);
-    if (girl) ['#d3163f', GOLD, '#2a8f6c', GOLD].forEach((c, i) => add(e, rbox(.29, .035, .31, .01, plastic(c)), 0, -.2 - i * .038, 0));
+    add(e, rbox(.25, .42, .27, .05, girl || modern ? S : plastic(slv)), 0, -.17, 0); add(e, rbox(.26, .17, .28, .06, S), 0, -.42, 0);
+    if (girl) [P.main, GOLD, P.hem, GOLD].forEach((c, i) => add(e, rbox(.29, .035, .31, .01, plastic(c)), 0, -.2 - i * .038, 0));
     return { p, e };
   });
   // head
@@ -241,27 +244,33 @@ export function makeChar(kind) {
     return (z > 3 && y < 2) ? undefined : hc(x, y, z);
   });
   if (!girl) hv.box(-7, 14, -5, 6, 15, 6, (x, y, z) => (y === 14 || (z > 0 && x > -5)) ? hc(x, y, z) : undefined);
-  add(neck, hv.mesh()); const jewels = [];
+  add(neck, hv.mesh()); const jewels = [], tail = [];
   if (girl) {
     const gm = new THREE.MeshStandardMaterial({ color: GOLD, metalness: .35, roughness: .35, emissive: '#7a4a00', emissiveIntensity: .35 });
     add(neck, rbox(.045, .24, .03, .01, gm), 0, HH - .03, HD / 2 + .075); add(neck, rbox(.1, .1, .05, .02, gm), 0, HH - .17, HD / 2 + .08); add(neck, rbox(.05, .05, .06, .015, plastic('#d3163f')), 0, HH - .17, HD / 2 + .09);
     for (const s of [-1, 1]) { const j = new THREE.Group(); j.position.set(s * (HW / 2 + .06), .3, .3); neck.add(j); add(j, rbox(.09, .09, .09, .02, gm), 0, 0, 0); add(j, rbox(.15, .09, .15, .02, gm), 0, -.12, 0); add(j, rbox(.05, .07, .05, .01, plastic('#d3163f')), 0, -.2, 0); jewels.push(j); }
+    if (!P.veil) { // high ponytail with a gold band, swings in pose()
+      const pt = new THREE.Group(); pt.position.set(0, HH + .06, -HD / 2 - .05); neck.add(pt); add(pt, rbox(.3, .16, .3, .04, gm), 0, .02, -.02); let par = pt; tail.push(pt); for (let i = 0; i < 6; i++) { const g = new THREE.Group(); g.position.set(0, i ? -.2 : 0, i ? 0 : -.16); par.add(g); add(g, rbox(.34 - i * .035, .24, .3 - i * .03, .05, plastic(i === 5 ? P.main : i % 2 ? '#2c1a1c' : '#190f13')), 0, -.1, 0); tail.push(g); par = g; }
+    }
     // odhni: shell over the hair, gold border at the front edge
-    const ov = new Vox(cs);
+    if (P.veil) { const ov = new Vox(cs);
     ov.box(-9, -2, -9, 8, 14, 4, (x, y, z) => {
       if (x > -9 && x < 8 && y < 14 && z > -9) return undefined; const e = z === 4 - (y < 6 ? 1 : 0) || (z > 3 - (y < 6 ? 1 : 0)); if (z > 4 - (y < 6 ? 1 : 0)) return undefined;
-      if (e) return GOLD; return (x * 3 + y * 2 + z * 5) % 11 === 0 ? '#ffd873' : '#e01f4a';
+      if (e) return GOLD; return (x * 3 + y * 2 + z * 5) % 11 === 0 ? P.odhniDot : P.odhni;
     });
-    add(neck, ov.mesh());
+    add(neck, ov.mesh()); }
   }
   // odhni tail: a sheet of cubes on the back
   let cloth = null; const CW = 14, CH = 17;
-  if (girl) { cloth = inst(cube, new THREE.MeshLambertMaterial({}), CW * CH); for (let i = 0; i < CW * CH; i++) { const c = i % CW, r = (i / CW) | 0; cloth.setColorAt(i, cc.set(r >= CH - 2 || c === 0 || c === CW - 1 ? GOLD : (c * 3 + r * 2) % 11 === 0 ? '#ffd873' : '#e01f4a')); } chest.add(cloth); }
+  if (girl) { cloth = inst(cube, new THREE.MeshLambertMaterial({}), CW * CH); for (let i = 0; i < CW * CH; i++) { const c = i % CW, r = (i / CW) | 0; cloth.setColorAt(i, cc.set(r >= CH - 2 || c === 0 || c === CW - 1 ? GOLD : (c * 3 + r * 2) % 11 === 0 ? P.odhniDot : P.odhni)); } chest.add(cloth); }
+  // sunglasses, hidden until pose({ shades: 0..1 })
+  const sh = new THREE.Group(), bk = new THREE.MeshStandardMaterial({ color: '#0b0b12', roughness: .12, metalness: .3, emissive: '#1a1030', emissiveIntensity: .6 }), gd = new THREE.MeshStandardMaterial({ color: GOLD, metalness: .4, roughness: .3, emissive: '#7a4a00', emissiveIntensity: .5 });
+  for (const s of [-1, 1]) { add(sh, rbox(.4, .27, .06, .05, bk), s * .215, 0, 0); add(sh, rbox(.43, .05, .07, .02, gd), s * .215, .135, 0); add(sh, rbox(.05, .06, .6, .02, gd), s * .5, .09, -.3); const gl = add(sh, rbox(.05, .17, .01, .004, glow('#ffffff', 1.3)), s * .215 - .09, .01, .034); gl.rotation.z = -.5; } add(sh, rbox(.09, .05, .06, .02, gd), 0, .06, 0); neck.add(sh); sh.visible = false;
   // tears
   const tears = inst(cube, new THREE.MeshStandardMaterial({ color: '#9fe0ff', emissive: '#4fb4ff', emissiveIntensity: .55, roughness: .1, transparent: true, opacity: .92 }), 16, false); neck.add(tears);
 
   function pose(p = {}, t = 0) {
-    const { x = 0, y = 0, z = 0, ry = 0, scale = 1, lean = 0, roll = 0, bob = 0, head = [0, 0, 0], armL = [0, 0, 0], armR = [0, 0, 0], legL = 0, legR = 0, wind = .25, fl = 0, sw = [0, 0], sit = 0, tear = 0, face: f = {} } = p;
+    const { x = 0, y = 0, z = 0, ry = 0, scale = 1, lean = 0, roll = 0, bob = 0, head = [0, 0, 0], armL = [0, 0, 0], armR = [0, 0, 0], legL = 0, legR = 0, wind = .25, fl = 0, sw = [0, 0], sit = 0, tear = 0, shades = null, tailSw = 0, face: f = {} } = p;
     root.position.set(x, y, z); root.rotation.y = ry; root.scale.setScalar(scale);
     body.position.y = bob - sit * .42; hips.rotation.set(lean, 0, roll);
     neck.rotation.set(head[0], head[1], head[2]);
@@ -270,6 +279,8 @@ export function makeChar(kind) {
     flare.value = fl + sit * .25; sway.value.set(sw[0], sw[1]); if (root.userData.skirt) root.userData.skirt.scale.y = 1 - sit * .32, root.userData.skirt.position.y = -.86 + sit * .28;
     g2.clearRect(0, 0, 640, 576); drawFace(g2, 640, 576, { girl, ...f }); tex.needsUpdate = true;
     jewels.forEach((j, i) => { j.rotation.x = Math.sin(t * 5 + i) * .12 - head[0]; j.rotation.z = Math.sin(t * 4.1 + i) * .1 - head[2]; });
+    sh.visible = shades !== null; if (shades !== null) { sh.position.set(0, HH * .47 + shades, HD / 2 + .06); sh.rotation.x = shades > .3 ? shades * 2 : 0; }
+    tail.forEach((g, i) => { g.rotation.set(i ? -.02 : .25, 0, (i ? .16 : .1) * Math.sin(t * 4.8 - i * .5) + tailSw * .2); });
     if (cloth) {
       let i = 0; for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++, i++) {
         const k = r / CH, lift = wind * (.4 + 1.1 * k), ph = t * 5.2 - r * .42 + c * .18, a = Math.min(1.0, lift);
@@ -284,7 +295,7 @@ export function makeChar(kind) {
       put(tears, i, tx, ty, tz, sz * tear, sz * 1.35 * tear, sz * tear);
     } tears.instanceMatrix.needsUpdate = true;
   }
-  return { root, pose, neck, arms, chest };
+  return { root, pose, neck, arms, chest, body };
 }
 
 // ---------------------------------------------------------------- rain
@@ -375,12 +386,12 @@ export function wetMat(base, W, H, o = {}) {
   const w = { uR: { value: null }, uK: { value: 0 }, uT: U.t, uRes: { value: new THREE.Vector2(W, H) } }; const { rough = .012, full = false } = o;
   base.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, w);
-    sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp=(modelMatrix*vec4(position,1.)).xyz;');
+    sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vec4 wp0=vec4(position,1.);\n#ifdef USE_INSTANCING\n wp0=instanceMatrix*wp0;\n#endif\n vWp=(modelMatrix*wp0).xyz;');
     sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uR; uniform float uK,uT; uniform vec2 uRes;
       float hh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);} float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}\n` +
       sh.fragmentShader.replace('#include <opaque_fragment>', `if(uK>0.){ vec2 p=vWp.xz; vec2 d=vec2(nn(p*${full ? '1.1' : '4.'}+uT*1.3)-.5,nn(p*${full ? '2.2' : '5.'}-uT*1.7)-.5)*${rough.toFixed(4)}; ${full ? 'd.y*=2.4;' : ''}
         vec3 rf=texture2D(uR,gl_FragCoord.xy/uRes+d).rgb; float m=${full ? '1.' : 'smoothstep(.34,.6,nn(p*.55)*.75+nn(p*2.1)*.25)'};
-        float fr=pow(1.-clamp(dot(normalize(vViewPosition),normalize((viewMatrix*vec4(0,1,0,0)).xyz)),0.,1.),2.); outgoingLight*=mix(1.,.62,uK); outgoingLight=mix(outgoingLight,rf,uK*(${full ? '.55+.4*fr' : '(.16+.62*m)*(.45+.55*fr)'})); }
+        float fr=pow(1.-clamp(normalize(cameraPosition-vWp).y,0.,1.),2.); outgoingLight*=mix(1.,.62,uK); outgoingLight=mix(outgoingLight,rf,uK*(${full ? '.55+.4*fr' : '(.16+.62*m)*(.45+.55*fr)'})); }
       #include <opaque_fragment>`);
   }; return w;
 }
