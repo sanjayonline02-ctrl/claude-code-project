@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Rozha;src:url(fonts/rozha-one-devanagari-400-normal.woff2);unicode-range:U+900-97F,U+200C-200D}@font-face{font-family:Rozha;src:url(fonts/rozha-one-latin-400-normal.woff2);unicode-range:U+0-FF}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-2-devanagari-800-normal.woff2);unicode-range:U+900-97F,U+200C-200D}@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2);unicode-range:U+0-FF}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1080px;height:1920px}#ui{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}#ui>div{position:absolute;white-space:nowrap;visibility:hidden}
+.cap{left:540px;top:1440px;font:800 104px/1.2 Baloo;color:#fffaf0;-webkit-text-stroke:16px #1a1018;paint-order:stroke fill;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}.cap b{color:#ffc52e;font-weight:800}
+.big{left:540px;font:400 250px/1.15 Rozha;color:#fff4da;-webkit-text-stroke:18px #2a1712;paint-order:stroke fill;filter:drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+.tag{left:0;top:0;font:800 66px/1 Baloo;padding:22px 34px 12px;background:#fff3d6;color:#2a1410;border-radius:16px;box-shadow:0 10px 0 rgba(40,16,8,.45)}
+.title{left:540px;top:290px;font:400 190px/1.2 Rozha;color:#fff6df;-webkit-text-stroke:16px #3a1a16;paint-order:stroke fill;filter:drop-shadow(0 12px 16px rgba(60,20,10,.5))}.title i{font-style:normal;color:#ffc52e}
+.btn{left:540px;font:800 64px/1 Baloo;color:#fff;border-radius:70px;padding:32px 52px 20px 44px}.btn svg{width:56px;height:56px;fill:#fff;vertical-align:-9px;margin-right:22px}
+</style><canvas id=c></canvas><div id=ui></div><script type=module>const m=await import('./film.js');window.render=await m.setup(document.getElementById('c'));window.READY=1;</script>

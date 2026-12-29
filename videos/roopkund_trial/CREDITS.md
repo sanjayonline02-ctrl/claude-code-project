@@ -1,0 +1,4 @@
+- Painting engine (`film/engine`, `film/common.js`): Lemo-Opuscar, Impasto style, MIT licence (`film/engine/LICENSE-MIT.txt`).
+- Fonts: Baloo 2 and Rozha One, SIL Open Font License.
+- Map relief: Terrain Tiles on AWS (Mapzen; SRTM, GMTED2010, ETOPO1 and others).
+- Voice, music and three effects: made with ElevenLabs for this channel. Other effects: from the channel's earlier films.

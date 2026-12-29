@@ -41,3 +41,6 @@ studio/ricks-clips/code/out/
 !/videos/paira_short/**/*.js
 !/videos/paira_short/**/*.cjs
 !/videos/paira_short/**/*.html
+!/videos/roopkund_trial/**/*.js
+!/videos/roopkund_trial/**/*.cjs
+!/videos/roopkund_trial/**/*.html

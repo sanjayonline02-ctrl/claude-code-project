@@ -1,0 +1,8 @@
+// node build.cjs plate ... : paints plates and stores strokes (.bin) and underpaintings (.png)
+const {chromium}=require('playwright'),fs=require('fs');const Q=__dirname,W=process.env.W;
+(async()=>{const s=await require(Q+'/serve.cjs')(W);const jobs=process.argv.slice(2);fs.mkdirSync(W+'/pl',{recursive:true});const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ await Promise.all([0,1,2,3].map(async()=>{const c=await b.newContext(),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,900)));await p.goto(`http://127.0.0.1:${s.address().port}/blank.html`);
+ while(jobs.length){const n=jobs.shift(),t=Date.now();try{const r=await p.evaluate(async n=>{const m=await import('/plates.js');const o=await m.PLATES[n]();const out={};for(const k in o){const a=o[k],u=new Uint8Array(a.strokes.buffer,a.strokes.byteOffset,a.strokes.byteLength);let z='';for(let i=0;i<u.length;i+=32768)z+=String.fromCharCode.apply(null,u.subarray(i,i+32768));out[k]={s:btoa(z),c:a.canvas.toDataURL('image/png'),w:a.w,h:a.h,n:a.strokes.length/20};}return out;},n);
+  const meta={};for(const k in r){fs.writeFileSync(`${W}/pl/${n}.${k}.bin`,Buffer.from(r[k].s,'base64'));fs.writeFileSync(`${W}/pl/${n}.${k}.png`,Buffer.from(r[k].c.split(',')[1],'base64'));meta[k]={w:r[k].w,h:r[k].h};}
+  fs.writeFileSync(`${W}/pl/${n}.json`,JSON.stringify(meta));console.log(n,Date.now()-t,Object.entries(r).map(([k,v])=>k+':'+v.n).join(' ').slice(0,90));}catch(e){console.log(n,'FAIL',e.message.slice(0,600));}}}));
+ await b.close();s.close();})();

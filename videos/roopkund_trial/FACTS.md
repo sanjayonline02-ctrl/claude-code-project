@@ -1,0 +1,5 @@
+- Roopkund is a high glacial lake in Uttarakhand (about 5,000 m) where human skeletons show when the ice melts. A forest ranger, Hari Kishan Madhwal, reported them in 1942. https://en.wikipedia.org/wiki/Roopkund
+- Folklore: the goddess's anger and hail hard as iron. https://www.livescience.com/roopkund-skeleton-lake-mystery.html
+- Some skulls have unhealed fractures; large hail is one explanation, and it is debated. The film says only that injuries were found.
+- DNA study (Nature Communications, 2019): 38 people analysed, 14 with eastern Mediterranean ancestry, closest to people of today's Greece and Crete; about 1800 CE; why they were there is not known. https://www.shh.mpg.de/1438702/roopkund-lake-nayak
+- The golden line on the map is only a sign of distance. Their real route is not known.
