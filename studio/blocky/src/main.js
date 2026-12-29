@@ -6,7 +6,7 @@ const gl = document.createElement('canvas'), out = document.getElementById('out'
 await Promise.all(['800 40px "Baloo 2"', '700 40px Pixelify', '400 40px Press'].map((f) => document.fonts.load(f, 'यादपुर Aa')));
 const ENV = await (await fetch('./env.json')).json(), env = (t) => { const x = clamp(t * 30, 0, ENV.length - 1.01), i = x | 0; return lerp(ENV[i], ENV[i + 1], x - i); };
 const post = new Post(gl, W, H), cam = new THREE.PerspectiveCamera(45, W / H, .1, 900);
-export const DUR = 33.7, SONG = 30.6;
+export const SONG = 30.6;
 const words = LINES.flat(); const singing = (t) => { const w = words.find((x) => t >= x[1] - .03 && t < x[2]); if (!w) return 0; const a = (t - w[1]), d = w[2] - w[1]; return clamp(smooth(-.03, .07, a) * (1 - smooth(d - .1, d, a) * .7) * (.35 + .75 * env(t))); };
 const beat = (t) => { let b = 0; for (const k of KICKS) if (t >= k) b = Math.max(b, Math.exp(-(t - k) * 9)); return b; };
 const blinkAt = (t, list) => { let b = 0; for (const x of list) b = Math.max(b, 1 - Math.abs(t - x) / .09); return clamp(b); };
@@ -62,7 +62,7 @@ const SHOTS = [
   { t: 27.3, set: 'D', f(t, s, d) { // the whole sky is her
     const T = t - 27.3; s.shadow(0, 8, -34, 40); s.train.position.x = -6 + T * 4.3; s.smoke.update(t, (te) => [-6 + (te - 27.3) * 4.3 + s.train.chimney.x, 15, -34], { rate: 11, size: 1, sc: 1.1, drift: [-.6, .75, -.4], life: 2.3 });
     s.faceUp(t, 26.6, 28.72); s.tearUp(t, 29.1); s.rain.update(t, { cz: 3, amt: 1, slant: .1, floor: .02, R: 9 });  s.face.rotation.set(.04 * Math.sin(t * .7) + .06, .07 * Math.sin(t * .5), .025 * Math.sin(t * .9)); s.clouds.forEach((c, i) => { c.position.x += 0; c.rotation.y = .02 * Math.sin(t + i); });
-    const k = easeIO(inv(0, 2.1, T)); look([0, lerp(3.2, 4.4, k), lerp(15, 18.5, k)], [0, lerp(12, 51, k), -150], 50, t, 1); lightning(s, d, t, [27.33, 28.72, 32.1]); d.focus = 90; d.blur = 0; d.wet = 1; d.ex = 1.12 + .1 * k; d.bloom = .6; } },
+    const k = easeIO(inv(0, 2.1, T)); look([0, lerp(3.2, 4.4, k), lerp(15, 18.5, k)], [0, lerp(12, 51, k), -150], 50, t, 1); lightning(s, d, t, [27.33, 28.72]); d.focus = 90; d.blur = 0; d.wet = 1; d.ex = 1.12 + .1 * k; d.bloom = .6; } },
 ];
 function dusk(s, on) { // later light for the heart shot
   const u = s.sky.u, A = on ? ['#1b1850', '#7a2f86', '#ff6a55'] : ['#4a3f9a', '#f0719a', '#ffb45a']; u.a.value.set(A[0]); u.b.value.set(A[1]); u.c.value.set(A[2]); s.scene.fog.color.set(on ? '#c4567a' : '#ff9e6a'); s.hemi.intensity = on ? .95 : 1.55; s.hemi.color.set(on ? '#b79aff' : '#ffb9c8'); s.sun.intensity = on ? 2.4 : 4.2; s.fill.intensity = on ? .6 : 1.75; s.sunDisc.position.y = on ? 34 : 74; s.heart.visible = !!on; if (!on) s.heartLight.intensity = 0;
@@ -81,17 +81,10 @@ function captions(g, t) {
     let x = 540 - tot / 2; if (r[0][3] === 2) y += 38; r.forEach((w, i) => { const a = t - w[1] + .03; if (a >= 0) { const e = back(a / .16), on = t < w[2] + .02; g.save(); g.translate(x + m[i] / 2, y - S[i] * .3); g.scale(.6 + .4 * e, .6 + .4 * e); g.globalAlpha = clamp(a / .05); pxText(g, w[0], -m[i] / 2, S[i] * .3, S[i], w[3] === 2 ? '#8fe3ff' : on ? '#ffd23c' : '#ffffff', '#150a14', w[3] === 2); g.restore(); } x += m[i] + gap; }); y += big ? 118 : 0;
   }
 }
-// ---------------------------------------------------------------- end card
-const ICON = { like: ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'], share: ['0001000', '0001100', '1111110', '1111111', '1111110', '0001100', '0001000'], sub: ['0010000', '0011000', '0011100', '0011110', '0011100', '0011000', '0010000'] };
-function endCard(g, t) {
-  const T = t - SONG; if (T < 0) return; g.fillStyle = `rgba(4,10,30,${.34 * smooth(0, .4, T)})`; g.fillRect(0, 0, 1080, 1920);
-  const B = [['like', 'LIKE', '#e8264a', .15], ['share', 'SHARE', '#1f9d6b', .4], ['sub', 'SUBSCRIBE', '#f0381f', .65]]; B.forEach(([ic, tx, col, d], i) => { const e = back((T - d) / .28), y = 1215 + i * 165; if (T < d) return; const pr = T > 1.5 + i * .22 && T < 1.62 + i * .22 ? 10 : 0, w = [390, 440, 660][i], x = -w / 2, p = 12; g.save(); g.translate(540, y); g.scale(e, e); const R = (a, b, c, h, k) => { g.fillStyle = k; g.fillRect(a, b, c, h); };
-    R(x - p, -62, w + 2 * p, 124 + 14, '#150a14'); R(x, -62 - p, w, 124 + 2 * p + 14, '#150a14'); g.translate(0, pr); R(x, -62, w, 124, col); R(x, -62, w, 14, 'rgba(255,255,255,.35)'); R(x, 44, w, 18, 'rgba(0,0,0,.28)'); const s = 9; ICON[ic].forEach((row, j) => [...row].forEach((c, k) => { if (c === '1') R(x + 34 + k * s, -30 + j * s, s + .5, s + .5, '#fff'); })); g.textAlign = 'left'; g.textBaseline = 'middle'; pxText(g, tx, x + 122, 6, 54, '#fff', '#150a14', true); g.restore(); });
-}
 window.renderAt = (t) => {
   let i = SHOTS.length - 1; while (i && t < SHOTS[i].t - 1e-4) i--; const sh = SHOTS[i], s = set(sh.set), d = { t }; U.t.value = t; if (sh.set === 'A') dusk(s, 0); if (s.bag) s.bag.visible = s.board.visible = true; if (s.hemiBase) s.hemi.intensity = s.hemiBase;
   sh.f(t, s, d); s.sky.position.copy(cam.position); s.sky.position.y = 0; const cut = t - sh.t; d.zoom = 1 + .035 * (i ? Math.exp(-cut * 16) : 0) + (t < SONG ? .006 * beat(t) : 0); post.render(s, cam, d);
-  o2.setTransform(1, 0, 0, 1, 0, 0); o2.drawImage(gl, 0, 0); o2.setTransform(W / 1080, 0, 0, H / 1920, 0, 0); captions(o2, t); endCard(o2, t); const fo = smooth(DUR - .35, DUR - .03, t); if (fo) { o2.fillStyle = `rgba(0,0,0,${fo})`; o2.fillRect(0, 0, 1080, 1920); }
+  o2.setTransform(1, 0, 0, 1, 0, 0); o2.drawImage(gl, 0, 0); o2.setTransform(W / 1080, 0, 0, H / 1920, 0, 0); captions(o2, t);
 };
 window.grab = (t, ql) => { window.renderAt(t); return out.toDataURL('image/jpeg', ql); };
 window.READY = true;
