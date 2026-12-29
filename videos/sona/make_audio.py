@@ -1,4 +1,4 @@
-"""Original playful train-comedy underscore (all synthesised) + SFX + voice mix. usage: make_audio.py <work dir> <sfx dir> <out.wav>"""
+"""Original playful train-comedy underscore (all synthesised) + ElevenLabs SFX + voice mix. usage: make_audio.py <work dir> <sfx dir> <out.wav>"""
 import numpy as np, wave, sys, subprocess
 W, SD, OUT = sys.argv[1:4]; SR = 48000; DUR = 45.0; N = int(SR*DUR); rng = np.random.default_rng(4)
 def midi(m): return 440*2**((m-69)/12)
@@ -50,44 +50,32 @@ while t < DUR-.3:
             if i % 2 == 0: add(tuba(36, .16), t, .18); add(dhol(False), t, .14)
             if i % 4 == 3: add(mar(75, .3), t, .1)
     i += 1; t += b/2
-# ---- own cartoon effects ----
+# ---- sound effects: all from ElevenLabs (sfx/*.mp3, eleven_text_to_sound_v3), only trimmed and shaped here ----
 def wavs(p):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
-def inflate(d, f0=170, f1=620):
-    t = tt(d); f = f0*(f1/f0)**(t/d)*(1+.04*np.sin(2*np.pi*11*t)); ph = 2*np.pi*np.cumsum(f)/SR; return (np.sin(ph)+.35*np.sin(2*ph+np.sin(ph))+.2*np.convolve(rng.normal(0, 1, len(t)), np.ones(9)/9, 'same')*3)*np.minimum(1, t/.03)*np.minimum(1, (d-t)/.03)
-def deflate(d):
-    t = tt(d); f = 520*np.exp(-t*1.6)*(1+.12*np.sin(2*np.pi*27*t)); ph = 2*np.pi*np.cumsum(f)/SR; return (np.sign(np.sin(ph))*.4+np.sin(ph))*np.minimum(1, t/.02)*(1-t/d)
-def rip(d=.42):
-    t = tt(d); g = (rng.uniform(0, 1, len(t)//220+1) > .25).repeat(220)[:len(t)]; x = rng.normal(0, 1, len(t)); return (x-np.convolve(x, np.ones(6)/6, 'same'))*g*np.minimum(1, t/.01)*(1-t/d)**.6
-def hiss(d): t = tt(d); x = rng.normal(0, 1, len(t)); return (x-np.convolve(x, np.ones(4)/4, 'same'))*np.minimum(1, t/.05)*(1-t/d)
-def boing(d=.8): t = tt(d); f = 130+90*np.sin(2*np.pi*9*t)*np.exp(-t*4)+60*t; ph = 2*np.pi*np.cumsum(f)/SR; return (np.sin(ph)+.5*np.sin(2*ph)+.3*np.sin(3*ph))*np.exp(-t*4.5)
-def gasp(): t = tt(.35); return sum(np.convolve(rng.normal(0, 1, len(t)), np.sin(2*np.pi*f*np.arange(200)/SR)*np.hanning(200), 'same') for f in (700, 1200, 1900))*np.minimum(1, t/.2)*np.minimum(1, (.35-t)/.08)
-def flood(d=2.3): t = tt(d); x = np.convolve(rng.normal(0, 1, len(t)), np.ones(14)/14, 'same')*3; return x*(t/d)**.8*np.minimum(1, (d-t)/.35)*(1+.35*np.sin(2*np.pi*1.7*t))
-def splash(d=.8): t = tt(d); x = rng.normal(0, 1, len(t)); return np.convolve(x, np.ones(5)/5, 'same')*np.exp(-t*6)*np.minimum(1, t/.01)
-def blub(): t = tt(.12); return np.sin(2*np.pi*(280*t+1700*t*t))*np.exp(-t*16)*np.minimum(1, t/.004)
-def blubs(d=1.6):
-    o = np.zeros(int(SR*d))
-    for k in range(int(d*9)): add(blub()*rng.uniform(.4, 1), rng.uniform(0, d-.14), 1, o)
-    return o
-def roar(d=1.6):
-    t = tt(d); f = 78+38*np.exp(-((t-.35)/.3)**2)-14*t; ph = 2*np.pi*np.cumsum(f*(1+.05*rng.normal(0, 1, len(t)//400+1).repeat(400)[:len(t)]))/SR; x = np.tanh(2.6*(np.sin(ph)+.7*np.sin(2*ph)+.5*np.sin(3.01*ph))); n = np.convolve(rng.normal(0, 1, len(t)), np.ones(20)/20, 'same')*4
-    return (x*(.7+.3*np.sin(2*np.pi*31*t))+n)*np.minimum(1, t/.12)*np.minimum(1, (d-t)/.5)
-def snore(d=.9): t = tt(d); g = np.abs(np.sin(np.pi*30*t))**6; x = np.convolve(rng.normal(0, 1, len(t)), np.ones(26)/26, 'same')*6; return (x*g+.4*np.sin(2*np.pi*88*t)*g)*np.sin(np.pi*t/d)**1.4
-def yip(): t = tt(.13); f = 620+900*np.sin(np.pi*t/.13); ph = 2*np.pi*np.cumsum(f)/SR; return (np.sin(ph)+.4*np.sin(2*ph))*np.sin(np.pi*t/.13)
-def tailwag(d=2.2):
-    o = np.zeros(int(SR*d)); [add(splash(.14)*.7, k*.185, 1, o) for k in range(int(d/.185)-1)]; return o
-def slurp(d=.35): t = tt(d); f = 300+1500*(t/d)**2; ph = 2*np.pi*np.cumsum(f)/SR; return (np.sin(ph)*.5+np.convolve(rng.normal(0, 1, len(t)), np.ones(5)/5, 'same'))*np.sin(np.pi*t/d)
-own = {'inflate_s': inflate(.22), 'inflate_m': inflate(.24, 150, 520), 'inflate_l': inflate(.34, 110, 700), 'inflate_xl': inflate(.95, 90, 640), 'deflate': deflate(.75), 'rip': rip(), 'hiss': hiss(.9), 'boingbig': boing(), 'gasp': gasp(), 'flood': flood(), 'splash': splash(), 'blubs': blubs(), 'roar': roar(), 'snore': snore(), 'yip': yip(), 'tailwag': tailwag(), 'slurp': slurp()}
-CUES = [(0.02, 'car_horn'), (.38, 'pop'), (1.94, 'whoosh_soft'), (2.55, 'snore'), (2.7, 'pop_soft'), (4.02, 'pop'), (4.36, 'boingbig'), (4.38, 'impact'), (5.0, 'chime_up'), (5.8, 'whoosh_soft'), (7.1, 'snore'), (7.92, 'whoosh_soft'), (8.05, 'pop_soft'), (9.2, 'blubs'), (10.1, 'flood'), (10.5, 'splash'), (11.5, 'splash'),
-        (12.42, 'whoosh_soft'), (13.0, 'blubs'), (13.3, 'boing'), (14.48, 'splash'), (14.75, 'blubs'), (15.2, 'splash'), (15.95, 'swish'), (16.2, 'swish'), (16.45, 'gasp'), (16.98, 'slurp'), (17.05, 'pop'), (17.38, 'thud'), (18.08, 'whoosh_soft'), (19.0, 'snore'), (19.86, 'pop_soft'), (20.9, 'thud'), (21.3, 'thud'), (21.65, 'thud'),
-        (22.12, 'rip'), (22.15, 'impact'), (22.75, 'roar'), (24.46, 'whoosh_soft'), (26.5, 'pop'), (27.6, 'whoosh'), (28.05, 'slurp'), (28.2, 'chime_up'), (28.6, 'tailwag'), (28.75, 'yip'), (28.98, 'yip'), (30.1, 'yip'), (30.88, 'whoosh_soft'), (32.68, 'whoosh'), (34.1, 'latch'), (34.44, 'gasp'), (34.7, 'snore'),
-        (35.9, 'pop_soft'), (37.55, 'pop'), (38.46, 'stinger'), (39.42, 'whoosh_soft'), (41.95, 'pop'), (42.2, 'pop'), (42.45, 'ding'), (43.2, 'snore'), (44.42, 'boingbig')]
-LOUD = {'boingbig': 1.7, 'rip': 1.8, 'roar': 2.4, 'impact': 1.5, 'flood': 1.3, 'stinger': 1.4, 'snore': .8, 'yip': .8}
+def hp(x, fc):
+    X = np.fft.rfft(x, len(x)+SR//4); f = np.fft.rfftfreq(len(x)+SR//4, 1/SR); return np.fft.irfft(X*(f/fc)**2/(1+(f/fc)**2), len(x)+SR//4)[:len(x)]
+def cut(x, a=0, d=9, fi=.002, fo=.03):
+    x = x[int(a*SR):int((a+d)*SR)].copy(); i, o = int(fi*SR), int(fo*SR); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o); return x
+def heavy(x, g): x = x/np.abs(x).max(); return hp(.35*x+np.tanh(g*x), 95)   # adds harmonics so a sub-bass thud is heard on a phone
+E = {n: wavs(f'{SD}/{n}.mp3') for n in 'horn train pop boing land snore trickle flood splash fish gasp drain boat stomp rip roar gulp tail yip whoosh run door dun shimmer'.split()}
+E.update(land=heavy(E['land'], 9), stomp=heavy(E['stomp'], 8), snore=cut(E['snore'], .22), drain=cut(E['drain'], .08), fish=cut(E['fish'], .09), roar=cut(E['roar'], .07), run=cut(E['run'], .07),
+         flood=cut(E['flood'], 0, 2.5, .7, .4), whoosh=cut(E['whoosh'], 0, .45, .05, .12), yip1=cut(E['yip'], 0, .2, .002, .05), trickle=cut(E['trickle'], .02, 1.2, .1, .2))
+th = cut(E['tail'], .29, .17, .002, .05); E['tail'] = np.zeros(int(SR*2.2))
+for k in range(11): add(th, k*.185, .8+.2*(k % 2), E['tail'])
+CUES = [(.02, 'horn', 1.1), (.38, 'pop', 1), (1.94, 'whoosh', .8), (2.55, 'snore', .8), (2.7, 'pop', .7), (4.02, 'pop', 1), (4.36, 'boing', 1.2), (4.38, 'land', 1.7), (5.0, 'shimmer', .8), (5.8, 'whoosh', .8), (7.1, 'snore', .8), (7.92, 'whoosh', .8), (8.05, 'shimmer', .7),
+        (9.2, 'trickle', .9), (10.1, 'flood', 1.3), (10.5, 'splash', 1), (11.5, 'splash', 1.1), (12.42, 'whoosh', .8), (13.0, 'fish', 2.4), (14.48, 'splash', 1), (14.75, 'trickle', .7), (15.2, 'splash', .9), (15.95, 'whoosh', .7), (16.2, 'whoosh', .7), (16.45, 'gasp', 1.2),
+        (16.94, 'drain', 1.1), (17.05, 'pop', 1), (17.38, 'boat', 1.4), (18.08, 'whoosh', .8), (19.0, 'snore', .8), (19.86, 'shimmer', .7), (20.9, 'stomp', 1.2), (21.3, 'stomp', 1.45), (21.65, 'stomp', 1.7), (22.12, 'rip', 1.8), (22.75, 'roar', 2.3), (24.46, 'whoosh', .8),
+        (26.5, 'pop', 1), (27.6, 'whoosh', 1.1), (28.02, 'gulp', 1.4), (28.35, 'shimmer', .7), (28.6, 'tail', 1), (28.75, 'yip', .9), (30.3, 'yip1', .9), (30.88, 'whoosh', .8), (32.66, 'run', 2.1), (34.08, 'door', 1.5), (34.44, 'gasp', 1), (34.7, 'snore', .8),
+        (35.9, 'shimmer', .7), (37.55, 'pop', 1), (38.46, 'dun', 1.6), (39.42, 'whoosh', .8), (41.95, 'pop', 1), (42.2, 'pop', 1), (42.45, 'shimmer', .9), (43.2, 'snore', .8), (44.42, 'boing', 1.4)]
 vo = np.zeros((N, 2)); V = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', W+'/voice_fast.wav', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2); vo[:len(V)] = V[:N]
 def arms(x): h = 480; n = len(x)//h; e = np.sqrt((x[:n*h].reshape(n, h)**2).mean(1)); a = e[e > e.max()*10**(-30/20)]; return np.sqrt((a**2).mean())
 vr = arms(vo.mean(1)); sfx = np.zeros(N)
-for t0, s in CUES:
-    x = own[s] if s in own else wavs(f'{SD}/{s}.wav'); x = x*(.30*vr/arms(x))*LOUD.get(s, 1); add(x, t0, 1, sfx)
+for t0, s, g in CUES: x = E[s]; add(x*.30*vr/arms(x)*g, t0, 1, sfx)
+# train wheels: the 8 s loop runs quietly under everything, silent in the comic pauses, muffled while the dream is under water
+bed = np.tile(E['train'], 6)[:N]; bed = hp(bed, 90); tb = np.arange(N)/SR; ge = np.ones(N)
+for a, c in STOP: ge[(tb >= a) & (tb < c)] = 0
+ge[(tb >= 10.6) & (tb < 16.45)] *= .4; ge = np.convolve(ge, np.hanning(4800)/np.hanning(4800).sum(), 'same'); sfx += bed*ge*.11*vr/arms(bed)
 # music ducked under the voice
 env = np.sqrt(np.convolve(vo.mean(1)**2, np.ones(4800)/4800, 'same')); duck = np.convolve((env < .02).astype(float), np.hanning(9600)/np.hanning(9600).sum(), 'same')
 mus *= (.17+.23*duck+.12*(np.arange(N)/SR > 41.8))*vr/arms(mus); d = int(.0006*SR); st = np.stack([mus, .8*mus+.2*np.roll(mus, d*9)], 1)
