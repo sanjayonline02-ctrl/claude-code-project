@@ -155,3 +155,7 @@ def painting(name,sky,sunc,hills,sea):
         for x,h in ((90,190),(150,140),(400,210),(345,130)): d.polygon([(x-h*.24,620),(x+h*.24,620),(x,620-h)],fill=(34,72,50))
     q.filter(ImageFilter.ModeFilter(7)).save(f'{OUT}/{name}.png')
 painting('art1',((250,190,120),(250,226,180)),(255,244,200),((150,160,170),(110,130,140)),True); painting('art2',((130,180,225),(240,232,210)),(255,246,205),((140,150,185),(104,140,120),(84,130,72)),False)
+# thumbnail faces
+face('red_mad',brow='angry',mouth='grit',blush=0); face('st_mad',brow='angry',mouth='grit',blush=50); face('st_mad2',brow='angry',mouth='frown',blush=50); face('girl_mad',brow='angry',mouth='grit',**gl)
+face('kid_worry',brow='sad',mouth='wobble',big=1.05,sclera=1.12,gaze=(0,-.15),**kid)
+_q=Image.open(f'{OUT}/face_red_mad.png'); _r=Image.new('RGBA',_q.size,(0,0,0,0)); _r.paste(_q,(0,46)); _r.save(f'{OUT}/face_red_mad.png')   # brows clear of the cap peak

@@ -149,9 +149,32 @@ Kya aap Kesharpur jaane ki himmat karoge? Comment karo 👇
 **YouTube tags:**
 horror story in hindi, hindi horror story, sindoor wala gaon, sindoor horror story, gaon ki bhootiya kahani, dulhan ka bhoot, chudail ki kahani, bhoot ki kahani, darawni kahani, scary story hindi, ghost story hindi, raat 12 baje ki kahani, village horror story hindi, horror animation hindi, animated horror story, horror shorts hindi
 
+## 8. In This Town: Anger = Fire (Roblox-style story, English)
+**Video:** In_This_Town_Anger_Fire_v1.mp4
+**Thumbnail:** thumb_8_anger_fire.jpg
+
+**Title options:**
+1. In This Town, Getting Angry Sets You on FIRE 😡🔥 (mine is BLUE 💙)
+2. Everyone's Fire Goes Out… But Mine Never Did 💙🔥
+3. They Thought I Was the ANGRIEST Kid in Town 😢🔥
+
+**Description:**
+In this town, every time you get angry, your head bursts into flames. Take a breath, calm down, and poof… your fire goes out. But my fire was blue, and it never went out. Everyone stayed away from me, until the night the blizzard hit and the whole town went dark. 💙
+Wait for the ending… it was never anger.
+What color would YOUR fire be? Tell me in the comments 👇
+
+**Hashtags:**
+#Shorts #RobloxStory #Roblox #InThisTown #RobloxAnimation #StoryTime #WhatIf #SadStory #EmotionalStory #AnimatedStory #RobloxShorts #Bloxburg
+
+**YouTube tags:**
+in this town, in this town every time you, roblox story, roblox animation, roblox sad story, roblox emotional story, roblox shorts, bloxburg story, what if story, animated story for kids, storytime animation, every time you get angry, head on fire, blue fire boy, green hat kid, story with a twist, emotional short film, sad story with happy ending, family story animation, roblox storytime
+
+**Pinned comment:**
+Orange fire = anger. Blue fire = love. 💙 Which town rule should I do next?
+
 ---
 
 ### Upload tips
 - Thumbnail size 1080x1920 (vertical) hai. YouTube Shorts aur Instagram Reels dono ke cover ke liye sahi hai.
-- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV / Aakhri local / Sindoor) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
+- Title mein sabse zaroori shabd (Onoda / Dabbawala / Black Box / Highway, Lift / CCTV / Aakhri local / Sindoor / Angry, Fire) shuru ke 40 akshar mein rakhe hain, kyunki mobile par lamba title kat jaata hai.
 - Description ki aakhri line ek sawaal hai, taaki log comment karein.
