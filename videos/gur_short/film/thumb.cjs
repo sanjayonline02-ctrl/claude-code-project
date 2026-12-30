@@ -1,0 +1,2 @@
+// node thumb.cjs <work> <out.jpg>
+const {chromium}=require('playwright');(async()=>{const s=await require('./serve.cjs')(process.argv[2]),b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${s.address().port}/thumb.html`);await p.waitForFunction('window.READY',null,{timeout:30000});await p.screenshot({path:process.argv[3],type:'jpeg',quality:93});await b.close();s.close();})();

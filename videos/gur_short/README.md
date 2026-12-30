@@ -6,3 +6,4 @@
 - `W=<work> node film/build.cjs day dusk warm` paints the backdrops; `film/cast.js` the people and props; `film/film.js` the shots; `film/captions.js` words, step cards and buttons.
 - `node film/shoot.cjs <work> <work>/fr 4 f 0 1686`, `python film/mix.py <work> <work>/mix.wav`, then `../bombay_dhamaka/film/join.sh` with `FRAMES=1687 BV=8M`.
 - Fonts (Baloo 2, Rozha One) go in `film/fonts/`.
+- Cover: `node film/thumb.cjs <work> <out.jpg>` (page `film/thumb.html`), saved as `../thumbs/thumb_gud_short.jpg`.

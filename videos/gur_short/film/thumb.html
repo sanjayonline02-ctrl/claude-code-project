@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Rozha;src:url(fonts/rozha-one-devanagari-400-normal.woff2);unicode-range:U+900-97F,U+200C-200D}@font-face{font-family:Rozha;src:url(fonts/rozha-one-latin-400-normal.woff2);unicode-range:U+0-FF}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}h1{position:absolute;left:0;width:1080px;margin:0;text-align:center;white-space:nowrap;font:400 270px/1.2 Rozha;color:#fff6df;-webkit-text-stroke:26px #2a1210;paint-order:stroke fill;filter:drop-shadow(0 16px 10px rgba(60,15,5,.55))}
+</style><canvas id=c width=1080 height=1920></canvas><h1 style="top:110px">गलती से</h1><h1 style="top:375px;font-size:292px;color:#ffd02e">बना गुड़?</h1>
+<script type=module>
+// Cover picture: the film's own people and gur, posed large. Served by serve.cjs, needs <work>/pl/warm.jpg
+import * as T from './engine/toon.js';import {CAST,gur,okra} from './cast.js';
+const {push,pop,translate,rotate,scale,shape,fillOnly,ell}=T,TAU=Math.PI*2;
+await document.fonts.load('400 100px Rozha','गु');await document.fonts.ready;
+const i=new Image();i.src='/w/pl/warm.jpg';await i.decode();const g=T.init(document.getElementById('c'));g.imageSmoothingQuality='high';
+const q=i.width/1240;g.drawImage(i,80*q,140*q,1080*q,1920*q,0,0,1080,1920);T.frame(0);T.S.lw=8;
+for(let k=0;k<18;k++){const a=k/18*TAU+.1,b=.095;fillOnly([[540,1500],[540+Math.cos(a-b)*1900,1500+Math.sin(a-b)*1900],[540+Math.cos(a+b)*1900,1500+Math.sin(a+b)*1900]],'rgba(255,240,150,.34)',{boil:0});}
+CAST.dada({x:300,y:2120,s:1.86,face:1,wide:1.24,brow:1,look:[.75,.45],mouth:{o:.95,w:.8,sm:-.1},tilt:-.06,turban:26,sweat:.35,armL:{h:[-34,-150],bend:-50},armR:{h:[40,150],bend:20}});
+CAST.muniya({x:838,y:2110,s:2.12,face:-1,wide:1.14,brow:1,look:[.5,.35],mouth:{o:.75,sm:1,w:1.1},tilt:.05,armL:{h:[-26,96],bend:-14},armR:{h:[20,90],bend:14}});
+push();translate(520,1800);scale(.92,.92);shape(ell(0,0,400,96,60),{fill:'#d9a93a',lw:12});shape(ell(0,-10,330,68,60),{fill:'#f0cf78',lw:8});pop();fillOnly(ell(520,1795,225,42,40),'rgba(110,50,10,.45)');
+gur(520,1650,1.8,{a:-.05});
+const star=(x,y,r,a)=>shape(Array.from({length:8},(_,n)=>{const z=n%2?r*.32:r,b=a+n*Math.PI/4;return[x+Math.cos(b)*z,y+Math.sin(b)*z];}),{fill:'#fff6b8',lw:7});
+star(352,1545,46,0);star(706,1750,40,.2);star(600,1420,44,.1);
+window.READY=1;
+</script>
