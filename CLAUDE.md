@@ -9,3 +9,8 @@
 
 ## Video defaults
 See the ricks-clips skill "Saved defaults" (Roman Hindi captions, Lite light, 1080x1920 30 fps, SFX at 30 %, procedural music ducked under the voice, 3 s LIKE/SHARE/SUBSCRIBE end card, keep every version).
+
+## Action shorts (stick-figure story format, from Dec 2026)
+- On-screen text and titles in **English** (this overrides the Roman Hindi captions for these videos). Reply to the user in Hindi.
+- No voiceover, only action; no LIKE/SHARE/SUBSCRIBE end card; 1080x1920 at 60 fps, about 35 s, loud mix (about -10 LUFS).
+- Engine to reuse: `videos/seed/anim/` (`art.js` painted artwork, `scene.js` acting and camera, `render.js`, `audio.py`).
