@@ -10,3 +10,4 @@ v/bin/python finish.py WORK/final WORK/mix.wav Sona_Mana_Hai_v1.mp4
 ```
 `dream/` is not in git: dream1-3 are square crops of frames t1.20, t33.95 and t39.20 (render those three first with any picture as placeholder).
 `props.py` = train carriage, engine cab, passing scenery, dream bubble, sea, boat, fish, dinosaur, ice cream.
+Thumbnail: `python thumb.py WORK WORK/th 20 100 v,w && python thumb_text.py WORK/th OUT_PREFIX`. Title, description and tags: `TITLE.md`.
