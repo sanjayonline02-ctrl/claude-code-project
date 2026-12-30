@@ -1,0 +1,4 @@
+// W=<work> node build.cjs day dusk warm : paints the backdrops to pictures
+const {chromium}=require('playwright'),fs=require('fs');const W=process.env.W;
+(async()=>{const s=await require('./serve.cjs')(W);fs.mkdirSync(W+'/pl',{recursive:true});await Promise.all(process.argv.slice(2).map(async n=>{const T=Date.now(),b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${s.address().port}/blank.html`);
+ try{const u=await p.evaluate(async n=>(await import('/plates.js')).make(n),n);fs.writeFileSync(`${W}/pl/${n}.jpg`,Buffer.from(u.split(',')[1],'base64'));console.log(n,Date.now()-T);}catch(e){console.log(n,'FAIL',e.message.slice(0,900));}await b.close();}));s.close();})();

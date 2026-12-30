@@ -44,3 +44,6 @@ studio/ricks-clips/code/out/
 !/videos/roopkund_trial/**/*.js
 !/videos/roopkund_trial/**/*.cjs
 !/videos/roopkund_trial/**/*.html
+!/videos/gur_short/**/*.js
+!/videos/gur_short/**/*.cjs
+!/videos/gur_short/**/*.html
