@@ -31,7 +31,7 @@ const HANDS = {
   fist: { f: 'M 14 -8 C 22 6 27 20 22 36 C 16 50 -14 50 -21 38 C -27 22 -20 4 -14 -8', t: 'M 16 6 C 27 14 26 28 14 31 C 4 33 -4 31 -6 26', l: ['M -8 47 C -7 40 -8 36 -10 32', 'M 4 48 C 5 42 4 38 3 34'] },
 };
 function hand(c, type, sk, sh, hold) {
-  const H = HANDS[type]; if (hold && type === 'fist') hold(c);
+  const H = HANDS[type]; if (hold && type === 'fist') hold(c); if (hold && hold.palm) { hand(c, type, sk, sh); hold(c); return; }
   const f = P(H.f), t = P(H.t); c.fillStyle = sh; c.fill(f); c.save(); c.clip(f); c.translate(-6, -3); c.fillStyle = sk; c.fill(f); c.restore(); line(c, f, 4);
   c.fillStyle = sk; c.fill(t); line(c, t, 4); H.l.forEach(s => line(c, s, 2.6));
 }
@@ -195,12 +195,13 @@ let SIT = false;
 function character(c, ch, p = {}) {
   const f = p.face || {}, back = f.back, near = p.near || NEUTRAL.near, far = p.far || NEUTRAL.far, legs = p.legs || NEUTRAL.legs, sx = ch.shX || 80, sy = -668;
   c.save(); c.translate(0, (p.bob || 0) + (p.sit ? 268 : 0)); SIT = !!p.sit;
-  if (p.sit) { const lp = ch.lap || (ch.body === 'saree' ? ch.sari : ch.body === 'frock' ? ch.top : ch.bot), l2 = ch.body === 'saree' ? ch.sari2 : ch.body === 'frock' ? ch.top2 : ch.bot2; p.lapDraw = () => { const k = ch.body === 'seth' ? 1.2 : 1; c.save(); c.translate(0, -268); c.scale(k, 1); part(c, P('M -186 -34 C -200 -92 -110 -128 0 -118 C 110 -128 200 -92 186 -34 C 180 4 120 8 40 0 L -40 0 C -120 8 -180 4 -186 -34 Z'), lp, l2); line(c, 'M -150 -84 C -80 -64 -20 -40 40 -4 M 150 -84 C 110 -70 60 -52 22 -28', 3); if (ch.border) { line(c, 'M -178 -14 C -110 10 110 10 178 -14', 12); line(c, 'M -178 -14 C -110 10 110 10 178 -14', 7, ch.border); } c.restore(); }; }
+  if (p.sit) { const lp = ch.lap || (ch.body === 'saree' ? ch.sari : ch.body === 'frock' ? ch.top : ch.bot), l2 = ch.body === 'saree' ? ch.sari2 : ch.body === 'frock' ? ch.top2 : ch.bot2; p.lapDraw = () => { const k = ch.body === 'seth' ? 1.2 : 1; c.save(); if (p.lean) { c.translate(0, -352); c.rotate(-p.lean); c.translate(0, 352); } c.translate(0, -268); c.scale(k, 1); part(c, P('M -186 -34 C -200 -92 -110 -128 0 -118 C 110 -128 200 -92 186 -34 C 180 4 120 8 40 0 L -40 0 C -120 8 -180 4 -186 -34 Z'), lp, l2); line(c, 'M -150 -84 C -80 -64 -20 -40 40 -4 M 150 -84 C 110 -70 60 -52 22 -28', 3); if (ch.border) { line(c, 'M -178 -14 C -110 10 110 10 178 -14', 12); line(c, 'M -178 -14 C -110 10 110 10 178 -14', 7, ch.border); } c.restore(); }; }
   else if (ch.body !== 'saree') { const hy = -352, hx = ch.hipX || 40; if (ch.body === 'frock') { c.save(); } leg(c, [hx, hy], legs[1], ch, true); leg(c, [-hx, hy], legs[0], ch); if (ch.body === 'frock') c.restore(); }
   else { part(c, P('M 20 -26 L 84 -26 C 96 -10 92 2 80 3 L 24 3 Z'), ch.skin, ch.skin2, { lw: 3.5 }); part(c, P('M -70 -26 L -8 -26 C 6 -10 4 2 -8 3 L -66 3 Z'), ch.skin, ch.skin2, { lw: 3.5 }); }
   c.save(); c.translate(0, -352); c.rotate(p.lean || 0); c.translate(0, 352);
   if (!p.farFront) arm(c, [sx, sy], far, ch, 'far');
   const nk = P('M -30 -742 L -34 -700 C -20 -676 34 -676 44 -700 L 40 -742 Z'); part(c, nk, ch.skin2, 0, { lw: 4 });
+  if (p.sit && ch.body === 'saree') part(c, P('M -88 -452 L 86 -452 L 104 -340 L -104 -340 Z'), ch.sari, ch.sari2, { lw: 5 });      // waist of a sitting saree
   TORSO[ch.body](c, ch, back); if (ch.body !== 'seth' && !back) { part(c, P('M -28 -722 L -30 -708 C -14 -684 28 -684 40 -708 L 38 -722 Z'), ch.skin, ch.skin2, { lw: 0 }); line(c, 'M -30 -708 C -14 -684 28 -684 40 -708', 3.4); }
   if (ch.scarf && !back) TORSO.scarf(c, ch);
   if (ch.extra && !back) ch.extra(c, p);

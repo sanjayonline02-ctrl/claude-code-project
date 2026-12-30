@@ -24,6 +24,8 @@ Long story (`stories/dawat`, "Kanjoos Seth ki Dawat", 15:10, 205 lines, 47 scene
     node engine/thumb.js dawat out/dawat               # thumb_A.jpg, thumb_B.jpg
 
 "Mochi ka Sone ka Joota" (`stories/mochi`, 10:11, 116 lines, 32 scenes) works the same way with a separate ElevenLabs voice per character (`voice/*.mp3`) and ElevenLabs effects (`sfx/*.mp3`). In its script `p<sec>` adds silence after a line and `~Hx1` is a line added later (take `Hx.mp3`). The painted thumbnail is in `thumb_painted/`.
+
+"Naani ki Phati Razai" (`stories/razai`, 15:26, 143 lines, 29 scenes) has a woman narrator (Akshita, `voice/N1-N3.mp3`; the earlier male takes are kept in `voice/sanjay/`). `quilt.js` holds the quilt textures and the snow props. In `story.js` words inside a camera move use `pillS`/`textS` (fixed to the screen), and an item for an open palm is wrapped in `palm()`. `make_voice.py <build> --cuts` only writes the cut list (`cuts.json`).
     # join seg/*.mp4 with ffmpeg concat + mix.wav; keep the file under 400 MB for sending in chat (crf 22)
 
 - `script.txt` is the script plus directions (pose | camera), `engine/director.js` turns it into acting, cameras and inserts
