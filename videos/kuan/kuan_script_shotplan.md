@@ -1,5 +1,12 @@
 # KUAN: paani tak kaun pahunchega?
 
+> **Update (v1 video):** bina voiceover ke bana hai, sirf action, chhote text, SFX aur music. Lambai 35.7 s (32.7 s kahani + 3 s end card).
+> Neeche ka voiceover plan purana hai. Asli timing `anim/scene.js` mein hai. Badlav: paani Josh ke patthar par haar maante hi dikh jaata hai.
+>
+> **Dobara banana:** `anim/` mein `node render.js <frames> all`, phir `python3 audio.py <frames>/cues.json kuan_raw.wav` (numpy, scipy), phir ffmpeg se
+> `volume=2.2dB,alimiter=limit=0.80:attack=3:release=60:level=false` lagakar jodna. Ek still: `node render.js <dir> 12.5`.
+> Font: Oswald (OFL). Splash: freesound 415668 (Openverse par CC0). Baaki saari awaazein aur music code se bani hain.
+
 **Ek line mein:** Chaar log kuan khodte hain. Sabse tez wala paani se sirf 1 haath pehle chhod deta hai, aur roz 1 haath khodne wala pahunch jaata hai.
 
 - Lambai: lagbhag 36 s kahani + 3 s end card = **39 s** (andaza; asli timing voiceover se aayegi)
