@@ -59,7 +59,7 @@ def drop(L,x,y,s,al=1.,ang=0):
         u=2*math.pi*i/28; px=math.sin(u)*s*.62*(1 if math.cos(u)<0 else (1-math.cos(u))**1.1); py=-math.cos(u)*s*(1.0 if math.cos(u)<0 else 1.55); pts.append((x+px*ca-py*sa,y+px*sa+py*ca))
     c=np.array(pts); m=c.mean(0); L.poly(m+(c-m)*1.18,(38,120,200),al); L.poly(pts,(112,206,250),al); L.disc(x-s*.2,y+s*.35,s*.17,(240,252,255),al)
 def puff(L,x,y,R,p,seed=1,al=1.,white=(252,253,255),shade=(196,204,218)):
-    rn=random.Random(seed); g=1-(1-p)**3; q=[(rn.uniform(0,6.28),rn.uniform(.45,1),rn.uniform(.28,.46)) for _ in range(13)]
+    rn=random.Random(seed); g=1-(1-p)**3; q=[(rn.uniform(0,6.28),rn.uniform(.45,1),rn.uniform(.28,.46)) for _ in range(13)]+[(j*1.6,.28,.42) for j in range(4)]
     sh=max(0,1-max(0,p-.45)/.55)
     for k,(col,dy,sc) in enumerate(((shade,.05,1.),(white,-.03,.90))):
         for a,d,r in q: L.disc(x+math.cos(a)*d*R*g*1.05,y+(math.sin(a)*d*.8*g-p*.35+dy)*R,R*r*sc*(.45+.75*g)*sh**.6,col,al)
@@ -75,8 +75,8 @@ def snow(im,t,wind=1.,dens=1.):
             cv2.line(l,(int(x*8),int(y*8)),(int((x+dx)*8),int((y+dy)*8)),int(140+115*ps),max(1,int(r*(.7+.6*ps))),cv2.LINE_AA,3)
         f=l.astype(np.float32)/255*al; m=np.maximum(m,cv2.GaussianBlur(f,(0,0),2.6) if r>8 else f)
     return im*(1-m[...,None])+np.array([255,246,236],np.float32)*m[...,None]
-MIST=cv2.resize(rn.uniform(0,1,(10,26)).astype(np.float32),(W*3,H),interpolation=cv2.INTER_CUBIC)
-def mist(im,t,g): x=int((t*1500)%(W*2)); m=np.clip(MIST[:,x:x+W]*1.5-.35,0,1)*g; return im*(1-m[...,None])+np.array([216,190,168],np.float32)*m[...,None]
+MIST=cv2.resize(rn.uniform(0,1,(9,7)).astype(np.float32),(W*3,H),interpolation=cv2.INTER_CUBIC)
+def mist(im,t,g): x=int((t*1500)%(W*2)); m=np.clip(MIST[:,x:x+W]*1.1-.15,0,1)*g; return im*(1-m[...,None])+np.array([216,190,168],np.float32)*m[...,None]
 yy,xx=np.mgrid[0:H,0:W]; VIG=(1-.42*np.clip(np.hypot((xx-W/2)/(W*.75),(yy-H/2)/(H*.68))-.45,0,1)**1.5)[...,None].astype(np.float32)
 DAYS=('s01','s02','s03','s04','s05','s06')
 def shot(s,f):
@@ -85,11 +85,14 @@ def shot(s,f):
     elif ok(f+1): 
         im=between(rd(g(f-1)+'.png'),rd(g(f+1)+'.png'),.5); A,B=(json.load(open(g(n)+'.json')) for n in (f-1,f+1)); ov=[[b[0]]+[(x+y)/2 for x,y in zip(a[1:],b[1:])] for a,b in zip(A,B)]
     else: im,ov=rd(g(f-1)+'.png'),json.load(open(g(f-1)+'.json'))
+    q=f'{REN}/patch/{s}_{f:04d}'
+    if os.path.exists(q+'.json'):
+        h,w=im.shape[:2]; x0,y0,x1,y1=json.load(open(q+'.json')); x0,x1,y0,y1=math.ceil(x0*w)+1,int(x1*w)-1,math.ceil(y0*h)+1,int(y1*h)-1; im=im.copy(); im[y0:y1,x0:x1]=rd(q+'.png')[y0:y1,x0:x1]
     im=up(im,.35).astype(np.float32)
     b=cv2.resize(im,(W//4,H//4),interpolation=cv2.INTER_AREA); br=np.clip((b.max(2)-178)/77,0,1)[...,None]*b; g=cv2.GaussianBlur(br,(0,0),16)*.6+cv2.GaussianBlur(br,(0,0),5)*.4; im=im+cv2.resize(g,(W,H))*(.26 if s in DAYS else .62)
     if s in DAYS: im=255*np.clip(im/255,0,2)**.92; im=im*np.array([.975,1.0,1.03],np.float32)
     else: im=255*np.clip(im/255,0,2)**.86; im=im*VIG
-    if s in ('s07','s08'): im=mist(im,t+(0 if s=='s07' else 1.75),.50); im=snow(im,t+(0 if s=='s07' else 1.75),1.,1.)
+    if s in ('s07','s08'): im=mist(im,t+(0 if s=='s07' else 1.75),.34); im=snow(im,t+(0 if s=='s07' else 1.75),1.,1.)
     if s=='s10': im=mist(im,t,.22); im=snow(im,t,.85,.75)
     if s=='s12': im=snow(im,t,.35,.8)
     if ov:
@@ -108,7 +111,7 @@ def shot(s,f):
                     e=q*1.5-j*.28
                     if 0<e<1: cv2.ellipse(im,(int(x-20),int(y-46)),(int(14+80*e),int(3+10*e)),0,0,360,(255,240,205),max(1,int(4*(1-e))),cv2.LINE_AA)
                 if q<.4: [drop(L,x+sg*70*q*2.2,y-46-(120*q*2.5-330*q*q*2.5),9,1-q*2.2) for sg in (-1,1)]
-            elif k=='poof': puff(L,x,y,235*u/.75,q,4)
+            elif k=='poof': puff(L,x,y,165*u/.75,q,4)
             elif k=='smoke': puff(L,x+18*math.sin(q*7),y-150*q,95*u*(.7+.5*q),min(1,q),2,.88,(222,226,234),(160,168,184))
             elif k=='breath': 
                 has=True

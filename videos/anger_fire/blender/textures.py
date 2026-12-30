@@ -141,3 +141,17 @@ def flame(col,name):
             e=np.clip((r-np.hypot(X-ex,(Y-ey)*3))/.02+.5,0,1); rgb=rgb*(1-e[...,None])+np.array(col[1])*e[...,None]; A=np.maximum(A,e)
         Image.fromarray((np.dstack([rgb,A]).clip(0,1)*255).astype('uint8'),'RGBA').save(f'{OUT}/{name}_{f:02d}.png')
 flame(((.08,.38,.98),(.10,.66,1.),(.28,.88,1.),(.92,1.,1.)),'blue'); flame(((1.,.25,.03),(1.,.42,.05),(1.,.72,.10),(1.,.98,.62)),'orange')
+
+# wall paintings for the other homes (the mom portrait belongs only to the kid's own house)
+def painting(name,sky,sunc,hills,sea):
+    q=Image.new('RGB',(500,660)); d=ImageDraw.Draw(q)
+    for y in range(660): k=y/420; d.line([0,y,500,y],fill=tuple(int(a+(b-a)*min(1,k)) for a,b in zip(*sky)))
+    d.ellipse([300,150,390,240],fill=sunc)
+    for j,c in enumerate(hills): d.polygon([(0,660)]+[(x,360+j*75-(70-j*12)*math.sin(x/(70+j*23)+j*2)-(22)*math.sin(x/31+j)) for x in range(0,501,5)]+[(500,660)],fill=c)
+    if sea:
+        d.rectangle([0,470,500,660],fill=(52,120,160)); d.polygon([(150,500),(330,500),(300,545),(180,545)],fill=(120,66,38)); d.polygon([(238,300),(238,490),(340,490)],fill=(245,240,225)); d.polygon([(228,330),(228,490),(160,490)],fill=(214,72,56))
+        for i in range(14): d.arc([i*77%500-30,560+i*7,i*77%500+30,580+i*7],200,340,fill=(150,200,220),width=4)
+    else:
+        for x,h in ((90,190),(150,140),(400,210),(345,130)): d.polygon([(x-h*.24,620),(x+h*.24,620),(x,620-h)],fill=(34,72,50))
+    q.filter(ImageFilter.ModeFilter(7)).save(f'{OUT}/{name}.png')
+painting('art1',((250,190,120),(250,226,180)),(255,244,200),((150,160,170),(110,130,140)),True); painting('art2',((130,180,225),(240,232,210)),(255,246,205),((140,150,185),(104,140,120),(84,130,72)),False)
