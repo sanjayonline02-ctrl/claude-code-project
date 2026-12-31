@@ -9,3 +9,4 @@
 
 ## Video defaults
 See the ricks-clips skill "Saved defaults" (Roman Hindi captions, Lite light, 1080x1920 30 fps, SFX at 30 %, procedural music ducked under the voice, 3 s LIKE/SHARE/SUBSCRIBE end card, keep every version).
+- **Camera: wide angle.** The user finds close framing worse. Show the place (whole street, shops, sky) and full bodies, head to toe; no close-ups. Plan the camera angle of every shot.
