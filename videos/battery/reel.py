@@ -189,10 +189,10 @@ def scene(t):
             for i in range(10): zc = cl((t-31.2)*2-i*.12); zc > 0 and CHIP[i].put((x+g_+.55*math.sin(i*2.1), y-.75-.06*i % .2, max(.15, 3.6-.35*i-5*max(0, zc-.5)**2)), .42*zc, (i*50, t*90, i*33))
         else:
             hug(golu, unc, x, y, t, ea='love', eb='shock' if t < 32.2 else 'love'); bat(unc, 50, .72*(1+.35*math.exp(-5*(t-T1))), .55)
-        if t < T0: stand(golu, mx(-4.0, x-g_, q), mx(-3.6, y-.12, q), 90, t, 'happy', lean=-10); run(golu, t, 18, 50); [golu.arm(i, 84, 24-40*ss(30.1, T0, t), 14) for i in (0, 1)] if t > 29.9 else None
+        if t < T0: stand(golu, mx(-2.9, x-g_, q), mx(-1.9, y-.12, q), 80, t, 'happy', lean=-10); run(golu, t, 18, 50); [golu.arm(i, 84, 24-40*ss(30.1, T0, t), 14) for i in (0, 1)] if t > 29.9 else None
         elif t < T1: golu.show(1); golu.at(x-g_, y-.12, mx(90, 44, ss(T0, T0+.25, t))); golu.pose(t, lean=-7, hy=-30, hr=8, hp=3); golu.face('love'); golu.arm(0, 82, -30, 46); golu.arm(1, 70, 34, 36)
         bat(golu, 50, .72, -.45 if t > T0-.2 else 0)
-        if t > T0+.1 and t < T1: orbs(headpos(golu, -1.7, .3), headpos(unc, -1.7, .3), t, T0+.1, 8, 1.1)
+        if t > T0+.1 and t < T1: orbs(headpos(golu, 1.75), headpos(unc, 1.75), t, T0+.1, 6, 1.1)
         chips((x+g_, y-.3, 2.1), t, T1); poof((x+g_+.3, y+.5, 1.5), t, T1, 18, 3.4, .55, 1.5); hearts((x, y+1.2, 3.6), t, T1+.12, 2.4, 14); f2 = t > T1
         DOG.at(-2.4, -.6, 60, abs(math.sin(t*9))*.35*f2, t, 'run' if t < 30.2 else 'sit', 1); statue(s1, -4.6, 4.6, 24, t, 1); statue(s3, 4.7, 6.6, -20, t, 2); stand(kid, 3.4, 3.0, -30, t, 'shock' if f2 else 'happy', 1); bat(kid, 66, .6); stand(aunty, -1.7, 8, 12, t, 'shock' if f2 else 'happy', 2); bat(aunty, 41, .65); stroll(boss, 1.5, 13, -1, u, .7, ph=2, pct=84, k=.7); CARS[2].put((-2.3, 24, 0), 1)
         look((mx(-3.7, -2.4, v), mx(-11.2, -10.6, v), mx(5.2, 4.2, v)), (mx(.2, .35, v), 1, 3.3), 23, (.3, -1, 3), 9, shake=.13*math.exp(-6*max(0, t-T1))*f2, t=t)
@@ -214,7 +214,7 @@ def scene(t):
             golu.show(1); golu.at(mx(-2.3, x-g_, cz), mx(.6, y-.12, cz), mx(88, 44, cz)); golu.pose(t, lean=-9*cz, hy=-30, hr=9*cz, hp=3); golu.face('worry' if t < T0 else 'love'); (walk(golu, t, 14, 40) if cz < .95 else None); golu.arm(0, 84, 10-40*cz, 8+40*cz); golu.arm(1, 74, 10+24*cz, 8+30*cz); bat(golu, 100, .74, -.55*cz)
             look((mx(.8, .3, v), mx(-10.2, -9.3, v), 4.6), (.1, 2, 3.5), lens, (.1, .2, 3), 9, t=t)
         else:           # both 100%
-            x, y = .15, .2; pc = mx(1, 100, ss(46.85, TF, t)); hop = abs(math.sin((t-TF)*7))*.4*(t > TF); hug(golu, maa, x, y, t, z=hop, eb='love' if t > 47.1 else 'happy'); stone(maa, .72*(1-ss(46.8, 47.4, t))); pk = 1+.45*math.exp(-5*max(0, t-TF))*(t > TF); bat(maa, pc, .84*pk, .92); bat(golu, 100, .84*pk, -.92); chips((x+.7, y-.3, 1.0), t, 47.0, 16, 2.6); t < TF+.2 and orbs(headpos(golu, -1.7, .4), headpos(maa, -1.7, .4), t, 46.6, 10, 1.4)
+            x, y = .15, .2; pc = mx(1, 100, ss(46.85, TF, t)); hop = abs(math.sin((t-TF)*7))*.4*(t > TF); hug(golu, maa, x, y, t, z=hop, eb='love' if t > 47.1 else 'happy'); stone(maa, .72*(1-ss(46.8, 47.4, t))); pk = 1+.45*math.exp(-5*max(0, t-TF))*(t > TF); bat(maa, pc, .84*pk, .92); bat(golu, 100, .84*pk, -.92); chips((x+.7, y-.3, 1.0), t, 47.0, 16, 2.6); t < TF+.2 and orbs(headpos(golu, 1.75), headpos(maa, 1.75), t, 46.6, 6, 1.4)
             hearts((x, y+1.3, 3.8), t, 47.2, 2.3, 18, 0, .09)
             for i, P in enumerate(SPK): a = cl((t-TF)/.6); q = i*math.pi/6; 0 < a < 1 and P.put((x+math.cos(q)*(1.2+3.2*a), y-.8, 3.2+math.sin(q)*(1.2+3.2*a)), 1.8*(1-a), (0, 90-math.degrees(q), 0))
             DOG.at(-3.0, -.7, 62, abs(math.sin(t*9))*.3, t, 'sit', 1); look((mx(-.4, .3, v), mx(-9.8, -10.6, v), 4.6), (.1, 2, 3.7), lens, (.1, .2, 3), 9, t=t)
