@@ -26,10 +26,10 @@ yy, xx = np.mgrid[0:H_, 0:W_]; VIG = (1-.16*np.clip((((xx/W_-.5)/.62)**2+((yy/H_
 def grade(im):
     im = im.resize((W_, H_), Image.LANCZOS); gl = im.resize((270, 480)).filter(ImageFilter.GaussianBlur(9)).resize((W_, H_), Image.BICUBIC); a = np.asarray(im, np.float32)/255; g = np.asarray(gl, np.float32)/255
     a = a+.16*np.clip(g-.55, 0, 1); l = (a@LUMA)[..., None]; a = l+(a-l)*1.22; a = np.clip(a, 0, 1); a = a+.10*(a*a*(3-2*a)-a)*2; a = a*np.array([1.045, 1.012, .965], np.float32)*VIG; return Image.fromarray((np.clip(a, 0, 1)*255+.5).astype(np.uint8)).filter(ImageFilter.UnsharpMask(1.6, 55, 2))
-def frame(f):
+def frame(f):      # captions sit lower in the cat shot, so that they don't cover the shrunken boy
     t = f/30; im = grade(Image.open(f'{FD}/f{f:04d}.jpg').convert('RGB'))
     cur = [c for c in CAPS if c[1] <= t+1e-6]
-    if cur and cur[-1][0]: paste(im, CI[cur[-1][0]], W_/2, H_*.703, .9+.1*min(1, (t-cur[-1][1])/.07))
+    if cur and cur[-1][0]: paste(im, CI[cur[-1][0]], W_/2, H_*(.79 if 13.0 < cur[-1][1] < 15.8 else .703), .9+.1*min(1, (t-cur[-1][1])/.07))
     if t > 39.5: paste(im, PT, W_/2, 1285, pop(t-39.5), 1.5*math.sin(t*6))
     for a, x, y, t0 in BT: paste(im, a, x, y, pop(t-t0)*(1+.03*math.sin((t-t0)*8)*(t > t0+.4)), 1.5*math.sin(t*5+x))
     return im

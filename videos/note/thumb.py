@@ -15,5 +15,10 @@ def pose(kind):
     else: r.resolution_x, r.resolution_y = 1080, 1920; look((.1, -13.6, 2.3), (.1, 0, 3.9), 27)
     flush()
     for o in SICKO: o.hide_render = True
+def both_sides(m):
+    """print the note the right way round on its back too, so that no '500' reads mirrored"""
+    nt = m.node_tree; n, l = nt.nodes, nt.links; tex = [x for x in n if x.type == 'TEX_IMAGE'][0]; uv = n.new('ShaderNodeTexCoord'); g = n.new('ShaderNodeNewGeometry'); s = n.new('ShaderNodeSeparateXYZ'); q = n.new('ShaderNodeCombineXYZ'); d = n.new('ShaderNodeMath'); a = n.new('ShaderNodeMath'); d.operation, a.operation = 'SUBTRACT', 'ABSOLUTE'
+    l.new(uv.outputs['UV'], s.inputs[0]); l.new(g.outputs['Backfacing'], d.inputs[0]); l.new(s.outputs[0], d.inputs[1]); l.new(d.outputs[0], a.inputs[0]); l.new(a.outputs[0], q.inputs[0]); l.new(s.outputs[1], q.inputs[1]); l.new(q.outputs[0], tex.inputs['Vector'])
+for m in {x.mt.name: x.mt for x in (RAIN, RAIN2, LIT1)}.values(): both_sides(m)
 c.adaptive_threshold = .015; r.image_settings.quality = 98
 for k in WHICH.split(','): pose(k); r.filepath = f'{OUT}/raw_{k}.jpg'; bpy.ops.render.render(write_still=True); print(k, flush=True)

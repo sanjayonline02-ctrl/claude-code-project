@@ -14,5 +14,5 @@ def line(txt, width, fill, box=None, rot=0, big=400):
     d.text((o[0], o[1]+10), txt, font=f, fill=(0, 0, 0), stroke_width=st, stroke_fill=(0, 0, 0)); d.text(o, txt, font=f, fill=fill, stroke_width=st, stroke_fill=(0, 0, 0)); return im.rotate(rot, Image.BICUBIC, expand=True)
 def put(im, a, cx, cy): im.paste(a, (int(cx-a.width/2), int(cy-a.height/2)), a)
 v = grade(Image.open(RD+'/raw_v.jpg'), (1080, 1920)); put(v, line('NOTE UTHAYA?', 900, W), 540, 170); put(v, line('CHHOTA HO GAYA!', 980, Y), 540, 350)
-put(v, line('NOTON KI', 560, W, rot=3), 540, 1480); put(v, line('BAARISH!', 760, W, RED, 3), 540, 1640); v.save(OUT+'_9x16.jpg', quality=93)
-if os.path.exists(RD+'/raw_w.jpg'): w = grade(Image.open(RD+'/raw_w.jpg'), (1920, 1080)); put(w, line('NOTE UTHAYA? CHHOTA HUA!', 1620, Y), 960, 120); put(w, line('NOTON KI BAARISH!', 1000, W, RED, 2), 960, 960); w.save(OUT+'_16x9.jpg', quality=93)
+put(v, line('NOTON KI BAARISH!', 900, W, RED, 2), 540, 1700); v.save(OUT+'_9x16.jpg', quality=93)
+if os.path.exists(RD+'/raw_w.jpg'): w = grade(Image.open(RD+'/raw_w.jpg'), (1920, 1080)); put(w, line('NOTE UTHAYA? CHHOTA HUA!', 1620, Y), 960, 120); put(w, line('NOTON KI BAARISH!', 860, W, RED, 2), 790, 975); w.save(OUT+'_16x9.jpg', quality=93)
