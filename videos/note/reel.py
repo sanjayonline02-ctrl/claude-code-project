@@ -121,7 +121,7 @@ def hold(i, ch, t, a=1, k=1, rx=75, rz=0, dz=.25): p = hand(ch, a); NOTE[i].put(
 def arrow(x, y, z, t, k=1): ARROW.put((x, y, z+.25*k*abs(math.sin(t*7))), k, (0, 0, t*120))
 PEND = []
 def flush():
-    bpy.context.view_layer.update(); H_ = [(x.neck.matrix_world @ Vector((0, 0, .63)), 1.15*x.root.scale.z) for x in (golu, girl, seth, bro, maa) if not x.root.children_recursive[-1].hide_render and x.root.scale.z < 1.6]
+    bpy.context.view_layer.update(); H_ = [(x.neck.matrix_world @ Vector((0, 0, .63)), min(3.4, 1.15*x.root.scale.z)) for x in (golu, girl, seth, bro, maa) if not x.root.children_recursive[-1].hide_render]
     for t, mid, box, d in PEND: RAIN.rain(t+20, mid, box, d, cam.location, H_); RAIN2.rain(t+31, mid, box, d, cam.location, H_)
     PEND.clear()
 def town(t, mid=(0, 4, 20), box=(60, 72, 44), litter=True, rain=1.0):
@@ -146,7 +146,7 @@ def scene(t):
     if not SICK[0]:
         for o in SICKO: o.hide_render = True
 def s_hook(t, u, v):      # one drone flight: whole city -> plaza; a man picks a note and shrinks
-    q = ss(.9, 2.9, t); town(t, (0, mx(-50, 2, q), mx(44, 20, q)), (mx(96, 60, q), mx(104, 72, q), mx(70, 44, q))); crowd(t)
+    q = ss(.9, 2.9, t); T_ = (0, 1.15, 2.25, 3.1); town(t, [float(np.interp(t, T_, w)) for w in ((-36, -20, -6, 0), (-116, -70, -22, 4), (84, 46, 20, 20))], (62, 74, 46)); crowd(t)
     T0, T1 = 3.0, 3.85; kk = 1-.78*ss(T1, T1+.45, t); stand(bro, 2.1, -3.2, -6, t, 'happy' if t < T1 else 'shock', k=kk); bro.arm(1, mx(20, 150, ss(2.7, T0, t)), 0, 14); t > T1 and bro.arm(0, 150, -10, 14)
     over(bro, 0, t) if t > T1+.3 else hold(0, bro, t, 1, 1) if t > T0 else NOTE[0].put((2.9, -3.7, 5.2+(T0-t)*3), 1, (40*math.sin(t*4), 30*math.sin(t*3), t*90)); poof((2.1, -3.4, 1.8), t, T1+.08, 22, 2.2)
     t > 4.35 and arrow(2.1, -3.2, 1.35, t, .6)
@@ -213,7 +213,7 @@ def s_rule(t, u, v):
     g = back(G0, G0+.55, t); stand(gal, 1.7, -2.2, 62, t, 'happy' if t < G0 else 'love', k=1+.42*g, hy=-18); stand(girl, 4.2, -2.5, -58, t, 'happy' if t < 25.9 else 'love', k=1.05+.5*g, hy=18); gal.arm(0, 74, -6, 12); gal.arm(1, 74, -6, 12)
     for i in range(3): throw(3+i, (2.4, -2.6, 2.4), (3.7, -2.8, 2.0), t, 25.5+.16*i, .42, .7, .9)
     [girl.arm(i, 78, -6, 20) for i in (0, 1)]; t > 26.1 and [hold(6+i, girl, t, i, .9) for i in (0, 1)]; sparks((3.0, -2.4, 3.2), t, G0+.15, 4.0); rings(3.0, -2.4, t, G0, 3.0, 5.5)
-    fly(t, (23.6, (3.5, -17.5, 7.6), (.3, -1, 3.3), 22), (25.2, (-1.4, -16.2, 5.6), (.1, -1.2, 3.1), 22), (27.2, (2.6, -16.6, 5.0), (.7, -1, 3.5), 22))
+    fly(t, (23.6, (1.2, -18.2, 7.6), (.1, -1, 3.3), 22), (25.2, (-1.4, -16.2, 5.6), (.1, -1.2, 3.1), 22), (27.2, (2.6, -16.6, 5.0), (.7, -1, 3.5), 22))
 PAIRS = [(aunty, unc, -5.2, 1.5), (gal, kid, 4.6, .6), (s1, s3, 9.5, 5.5), (mech, bro, -10.5, 6.5), (golu, girl, -.3, -4.2)]
 def s_share(t, u, v):
     town(t, (0, 2, 22), (64, 76, 48))
@@ -243,14 +243,14 @@ def s_giant(t, u, v):
     for i, (ch, x, y) in enumerate(((unc, -3, -7), (aunty, 2, -4), (kid, 5.5, -8), (s1, 8, -2), (s3, -1, 4), (gal, 11, 3))): a = math.degrees(math.atan2(-14.5-x, -(-1.5-y))); stand(ch, x, y, a, t, 'shock', i, hp=-24, z=.25*abs(math.sin(t*7+i))); up(ch, t, 14, i)
     fly(t, (34.3, (9.5, -25, 2.6), (-9.5, -1.5, 11), 20), (35.5, (13, -37, 21), (-11, 0, 14.5), 21))
 def s_med(t, u, v):
-    a = ss(35.45, 36.3, t); bed(t, 'happy' if t < 36.6 else 'love', t < 36.5, hy=-26); giant_win(t, 1, 'love'); hx, hy_, hz = mx(-1.4, 1.0, a), mx(9.5, 4.2, a), mx(3.6, 3.75, a); HAND.put((hx, hy_, hz+.08*math.sin(t*3)), .78, (0, 0, mx(0, 16, a))); MED.put((hx+.1, hy_-.25, hz+.45+.08*math.sin(t*3)), 1.25, (0, 0, 10*math.sin(t*2)))
+    a = ss(35.45, 36.3, t); bed(t, 'happy' if t < 36.6 else 'love', t < 36.5, hy=-26); giant_win(t, 1, 'love'); hx, hy_, hz = mx(.9, 1.0, a), mx(9.5, 4.2, a), mx(3.6, 3.75, a); HAND.put((hx, hy_, hz+.08*math.sin(t*3)), .78, (0, 0, mx(0, 16, a))); MED.put((hx+.1, hy_-.25, hz+.45+.08*math.sin(t*3)), 1.25, (0, 0, 10*math.sin(t*2)))
     stand(golu, -3.2, .5, mx(150, 60, ss(36.2, 36.6, t)), t, 'shock' if t < 36.2 else 'love', z=.4*abs(math.sin(t*8))*(t > 36.5), hy=-18*ss(36.3, 36.6, t)); t > 36.3 and up(golu, t); sparks((hx, hy_-.4, hz+1.1), t, 36.4, 2.2, 26, 1.0, .8); t > 36.6 and hearts((4.4, 3.6, 5.2), t, 36.6, 1.4, 9, .1); girl.root.location.x += .5*a
     fly(t, (35.4, (-2.6, -11.6, 4.6), (-.3, 4, 4.5), 21), (37.45, (.7, -10.9, 5.6), (.3, 4, 4.0), 21))
 def s_end(t, u, v):
     q = ss(39.6, 42.4, t); town(t, (0, mx(4, -24, q), mx(20, 30, q)), (mx(60, 90, q), mx(72, 100, q), mx(44, 60, q))); a = ss(37.5, 37.8, t); stand(golu, -1.5, -4.2, 6, t, blink(t, talk(t, 'love' if t > 39.3 else 'happy')), hy=4*math.sin(t*2.5), hr=5*math.sin(t*2)); golu.arm(1, 34, 10, 40); golu.arm(0, mx(30, 90, a)+6*math.sin(t*8)*a, mx(10, 2, a), mx(30, 6, a)) if t < 39.3 else up(golu, t)
     hold(0, golu, t, 1, 1); stand(maa, 1.5, -3.9, -6, t, blink(t, 'love' if t > 39 else 'happy', 1), 1, hr=-5); maa.arm(0, 40, -6, 50); up(maa, t, 16, 0, (1,)); CAT.at(-3.9, -4.4, 16, t, 1.1); MOUSE.put((-5.2, -4.8, .1*abs(math.sin(t*9))), .6, (0, 0, 20)); DOG.at(3.9, -4.5, -16, abs(math.sin(t*8))*.25, t, 'sit', 1)
     for i, (ch, x, y) in enumerate(((unc, 4.4, .6), (aunty, -4.4, .8), (kid, .2, 1.4), (seth, -7.6, 3.2), (bro, 7.4, 3.0), (gal, -2.4, 5.0), (mech, 3.0, 5.4), (s1, -10.5, 6.5), (s3, 10.5, 6.2))): stand(ch, x, y, -x*2.4, t, 'love' if i % 2 else 'happy', i, z=abs(math.sin(t*6+i))*.3); up(ch, t, 16, i)
-    stand(girl, 6.8, 21, -8, t, 'love', k=8.2, hr=6*math.sin(t*2)); up(girl, t*.6, 16, 0, (0,)); girl.arm(1, 24, 10, 30); hearts((0, -2, 5.5), t, 38.9, 5, 26, .1, 1.5, True)
+    stand(girl, 5.4, 21, -6, t, 'love', k=8.2, hr=6*math.sin(t*2)); up(girl, t*.6, 16, 0, (0,)); girl.arm(1, 24, 10, 30); hearts((0, -2, 5.5), t, 38.9, 5, 26, .1, 1.5, True)
     fly(t, (37.3, (2.5, -19.5, 6.6), (.9, 0, 5.8), 22), (39.3, (.3, -18.2, 5.0), (.7, 0, 5.6), 22), (42.5, (-15, -58, 34), (1.5, 10, 9), 22))
 SHOTS = [s_hook, s_seth, s_sick, s_pick, s_cat, s_mouse, s_shop, s_girl, s_grow, s_rule, s_share, s_empty, s_home, s_window, s_giant, s_med, s_end]
 for m in D.materials: m.cycles.emission_sampling = 'NONE'    # small glows are not lamps: faster and less noise
