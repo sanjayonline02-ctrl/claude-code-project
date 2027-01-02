@@ -114,8 +114,11 @@ def place_(t, mid=(0, 4, 20), box=(60, 72, 44), petals=0., litter=False): town(t
 def people(t, who=(0, 1, 2, 3, 4, 5)):
     L = [(aunty, -12, 5, 70, .9, 0), (unc, 10.5, 8, -75, 1.1, 1), (s1, -13, -9, 110, 1.0, 3), (s3, 13, -4, -100, 1.1, 2), (gal, 5.5, 13.5, -20, 1.0, 4), (kid, -5, 13, 25, 1.3, 5), (seth, 8, 2, -60, .8, 6), (mech, -8.5, 9, 60, .9, 7)]
     for i in who: ch, x, y, rz, v, ph = L[i]; stroll(ch, x, y, rz, v, t % 6, None, 'happy', ph)
-def flock(t, c_, v, sp=3.2, k=1.6, rz=0):
-    for i, p in enumerate(PARROT): q = random.Random(i+5); a = i*2.4; r_ = sp*math.sqrt(i+.4)*.62; p.at((c_[0]+v[0]*t+r_*math.cos(a), c_[1]+v[1]*t+r_*math.sin(a), c_[2]+v[2]*t+q.uniform(-1.5, 1.5)+.4*math.sin(t*5+i)), rz, t, k)
+def flock(t, c_, v, sp=3.2, k=1.6, rz=0, eye=None):
+    for i, p in enumerate(PARROT):
+        q = random.Random(i+5); a = i*2.4; r_ = sp*math.sqrt(i+.4)*.62; w = Vector((c_[0]+v[0]*t+r_*math.cos(a), c_[1]+v[1]*t+r_*math.sin(a), c_[2]+v[2]*t+q.uniform(-1.5, 1.5)+.4*math.sin(t*5+i)))
+        kk = k*ss(7, 24, (w-Vector(eye)).length) if eye is not None else k      # no giant bird right in front of the lens
+        kk > .05 and p.at(w, rz, t, kk)
 def belly(t, k=1.):
     """mice pushing the shirt out from inside"""
     bpy.context.view_layer.update(); M_ = golu.torso.matrix_world; e = [math.degrees(a) for a in M_.to_euler()]
@@ -133,9 +136,10 @@ def scene(t):
     dark(0); S.view_settings.exposure = EXP0; k = max(i for i in range(len(B)-1) if B[i] <= t+1e-6); SHOTS[k](t); flush()
     for o in SICKO: o.hide_render = True
 def s_hook(t):      # one drone flight over the city with a flock of parrots, down to the plaza
-    place_(t); people(t); flock(t, (-24, -121, 79), (9.5, 33, -23), 7.0, 2.0, 196) if t < 2.3 else flock(t-2.3, (-2.5, -20, 11.5), (9, 21, 5), 5.0, 1.4, 200)
+    place_(t); people(t)
     stand(golu, 0, -4.6, 0, t, talk(t) if t < 3.9 else 'sly', 1.2, hy=6*math.sin(t*3), hr=5*ss(3.2, 3.5, t)); a = ss(3.1, 3.4, t); golu.arm(1, mx(120, 104, a)+(8*math.sin(t*9) if t < 3.1 else 0), mx(6, -22, a), mx(10, 86, a)); golu.arm(0, 26, 12, 50)
     fly(t, (0, (-46, -150, 104), (4, 40, 16), 20), (1.15, (-26, -98, 62), (2, 22, 9), 20), (2.25, (-9, -46, 25), (0, 6, 4.5), 21), (3.3, (-1, -20.5, 8.2), (.1, 0, 3.8), 22), (4.6, (1.2, -15.8, 5.2), (.1, 0, 3.5), 22))
+    flock(t, (-24, -121, 79), (9.5, 33, -23), 7.0, 2.0, 196, cam.location) if t < 2.3 else flock(t-2.3, (-2.5, -20, 11.5), (9, 21, 5), 5.0, 1.4, 200, cam.location)
 def s_owl(t):
     place_(t); people(t, (0, 3, 4, 5)); T0 = 7.3; STALL.put((-3.6, -1.6, 0), 1.3, (0, 0, 6)); stand(s1, -3.5, .6, mx(8, 40, ss(5, 5.4, t)), t, 'worry' if t < T0 else 'shock', 2, k=1.05); [s1.arm(i, 62 if t < T0 else 150, 10, 60 if t < T0 else 14) for i in (0, 1)]
     stand(golu, 5.2, .2, -40, t, 'happy' if t < 6.6 else 'shock', 1); golu.arm(0, 40, 0, 60)
@@ -185,7 +189,7 @@ def s_hug(t):
     stand(golu, -.72*ss(24.3, 24.8, t), -4.2, mx(0, 66, h), t, 'shock' if t < 24.4 else 'worry' if t < 26.2 else 'love' if t > 26.9 else 'happy', hp=mx(-14, -12, h), hr=3*math.sin(t*34)*(1-h)); [golu.arm(i, mx(70, 80, h), mx(22, -4, h), mx(70, 24, h)) for i in (0, 1)]
     w = ss(23.5, 24.7, t); stand(maa, mx(7.5, .72, w), mx(-1.5, -4.05, w), mx(-68, -66, w), t, 'worry' if t < 24.8 else blink(t, talk(t, 'happy')) if t < 27.2 else 'love', 1, hp=14*h, lean=4*h); walk(maa, t, 15, 40) if t < 24.65 else None; [maa.arm(i, mx(70, 76, h), mx(4, -6, h), mx(20, 30, h)) for i in (0, 1)]
     bub('star', 1.8, -3.8, 6.8, t, 26.3, 27.5, 1.0); t > 24.9 and hearts((0, -4.6, 4.6), t, 24.9, .9, 7, .22); t > 27.0 and sparks((-.7, -4.2, 2.4), t, 27.0, 2.2, 26, .8, .8)
-    fly(t, (23.3, (-6.5, -13.5, 2.6), (0, 0, 7.4), 20), (25.0, (-3.4, -12.8, 2.4), (.2, -1, 6.4), 20), (27.5, (.4, -12.0, 2.5), (.3, -2, 5.4), 20))
+    fly(t, (23.3, (-4.6, -17.6, 2.9), (.2, 0, 7.0), 20), (25.0, (-2.6, -16.6, 2.7), (.2, -1, 6.4), 20), (27.5, (.4, -15.6, 2.8), (.3, -2, 5.6), 20))
 def s_star(t):
     place_(t); hill(t); T0 = 28.0; g_ = ss(T0, T0+.5, t); dark(.65-.25*g_); spin = 720*ss(27.45, T0, t)
     stand(maa, 3.2, -3.0, -40, t, 'shock' if t < 28.5 else 'love', 1, hp=-10); up(maa, t, 10) if t > 28.3 else [maa.arm(i, 62, 30, 66) for i in (0, 1)]
@@ -193,7 +197,7 @@ def s_star(t):
     if t < T0: stand(golu, -.4, -4, spin, t, 'shock' if t < 27.75 else 'love', z=1.9*ss(27.5, T0, t)); up(golu, t, 8)
     else: a = t-T0; STAR.at((-.4, -4, 3.9+.35*math.sin(a*5)+1.2*ss(28.8, 29.1, t)), 1.45*(.25+.75*back(T0, T0+.35, t)), t, 'love', 8*math.sin(t*4), -4, 9*math.sin(t*5))
     rings(-.4, -4, t, 27.5, 2.8, 5.5); pf((-.4, -4.2, 3.6), t, T0, 20, 2.6, .55, 1.3); sparks((-.4, -4, 3.9), t, T0, 4.6, 26, 1.0, 1.5)
-    fly(t, (27.4, (4.5, -13.6, 2.6), (.3, -2, 5.0), 21), (28.3, (1.4, -14.6, 3.2), (.2, -2, 5.0), 21), (29.2, (-2.0, -15.2, 2.6), (.1, -2, 6.0), 21))
+    fly(t, (27.4, (2.8, -15.4, 2.8), (.3, -2, 5.0), 21), (28.3, (1.2, -15.6, 3.2), (.2, -2, 5.0), 21), (29.2, (-1.8, -16.0, 2.6), (.1, -2, 6.0), 21))
 TI = 30.36
 def s_boom(t):      # the star flies into the mountain; rock turns into flowers
     a = ss(29.1, TI, t); P0, P1 = Vector((-.4, -4, 7)), Vector((HX, HY-40, Hz(TI)+36)); q = t-TI; place_(t, (0, 50, 80), (110, 120, 110), .0 if q < .15 else 1.); dark(.55*(1-ss(0, .25, q)))
@@ -204,8 +208,8 @@ def s_boom(t):      # the star flies into the mountain; rock turns into flowers
             if w > 0: pp = P0.lerp(P1, w)+Vector((9*math.sin(w*3.2), 0, 12*math.sin(math.pi*w))); z_ = random.Random(i); STEAM_ = STEAM[i]; SPK[i % 26].put(pp+Vector((z_.gauss(0, 1.1), z_.gauss(0, 1.1), z_.gauss(0, 1.1))), 7.5*(1-i/46), (t*200+i*40, i*70, 0)) if i < 26 else None
     else:
         c_ = Vector((HX, HY, Hz(TI)+44)); S.view_settings.exposure = EXP0+2.3*math.exp(-q*9)
-        for i, p in enumerate(CHUNK): z_ = random.Random(i+3); d_ = Vector((z_.gauss(0, 1), z_.gauss(-.5, .8), z_.gauss(.25, .8))).normalized(); r_ = 84*(1-math.exp(-2.6*q))*z_.uniform(.45, 1.15); k = z_.uniform(13, 30)*(1-ss(.28, .62, q)); k > .2 and p.put(c_+d_*(8+r_)+Vector((0, 0, -22*q*q)), k, (q*300*z_.uniform(-1, 1), q*260, i*40))
-        for i, p in enumerate(FLOW): z_ = random.Random(i+90); d_ = Vector((z_.gauss(0, 1), z_.gauss(-.55, .7), z_.gauss(.2, .75))).normalized(); r_ = 92*(1-math.exp(-2.3*q))*z_.uniform(.35, 1.2); k = z_.uniform(4.6, 9)*back(.12+.006*i, .5+.006*i, q); k > .05 and p.put(c_+d_*(5+r_)+Vector((0, 0, -12*q*q)), k, (20*math.sin(t*3+i), t*120+i*50, 20*math.sin(t*2+i)))
+        for i, p in enumerate(CHUNK): z_ = random.Random(i+3); d_ = Vector((z_.gauss(0, 1), z_.gauss(-.5, .8), z_.gauss(.25, .8))).normalized(); r_ = 84*(1-math.exp(-2.6*q))*z_.uniform(.45, 1.15); k = z_.uniform(13, 30)*(1-ss(.28, .62, q)); k > .2 and p.put(c_+d_*(22+r_)+Vector((0, 0, -22*q*q)), k, (q*300*z_.uniform(-1, 1), q*260, i*40))
+        for i, p in enumerate(FLOW): z_ = random.Random(i+90); d_ = Vector((z_.gauss(0, 1), z_.gauss(-.55, .7), z_.gauss(.2, .75))).normalized(); r_ = 92*(1-math.exp(-2.3*q))*z_.uniform(.35, 1.2); k = z_.uniform(4.6, 9)*back(.12+.006*i, .5+.006*i, q); k > .05 and p.put(c_+d_*(14+r_)+Vector((0, 0, -12*q*q)), k, (20*math.sin(t*3+i), t*120+i*50, 20*math.sin(t*2+i)))
         for i, p in enumerate(RING): u = cl((q-.07*i)/.7); 0 < u < 1 and p.put(c_, 105*u*(1-.3*i/4), (90, 0, 0))
         for i, p in enumerate(SPK): z_ = random.Random(i); d_ = Vector((z_.gauss(0, 1), z_.gauss(-.3, .6), z_.gauss(0, 1))).normalized(); q < .7 and p.put(c_+d_*(14+130*q), 22*(1-q/.7), (math.degrees(math.acos(max(-1, min(1, d_.z)))), 0, math.degrees(math.atan2(d_.y, d_.x))+90))
         STAR.at(c_+Vector((0, -40, -6+3*math.sin(t*5))), 10.5*(.6+.4*back(0, .3, q)), t, 'love', 10*math.sin(t*4), -8, 0)
