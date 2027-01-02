@@ -8,10 +8,10 @@ def pose(kind):
     for p in PROPS: p.show(0)
     for m in (RAIN, RAIN2, LIT1): m.o.hide_render = True
     place_(t); dx = 1.5 if wide else 0
-    OWL.at(1.25+dx, -4.0, -12, t, 1.28, .25, .9, hr=-6); stand(golu, -2.0-dx*1.7, -4.3, 24, 0, 'shock', hy=10, hp=4, hr=-5); golu.arm(0, 152, -12, 12); golu.arm(1, 84, 10, 8)
-    for i, (x, y, rz) in enumerate(((-.7, -5.9, 14), (.5, -6.3, -10), (-1.7, -6.5, 20))): MICE[i].put((x-dx*.3, y, .25*(i % 2)), .85, (0, 0, rz))
+    OWL.at(1.25+dx, -4.0, -12, t, 1.28, 0, .9, hr=-6); OWL.b.location.z = .13; stand(golu, -2.0-dx*1.7, -4.3, 24, 0, 'shock', hy=10, hp=4, hr=-5); golu.arm(0, 152, -12, 12); golu.arm(1, 84, 10, 8)
+    for i, (x, y, rz) in enumerate(((-.7, -5.9, 14), (.5, -6.3, -10), (-1.7, -6.5, 20))): MICE[i].put(((-1.35, .3, -.5)[i] if wide else x, (-2.2, -2.6, -2.0)[i] if wide else y, (.5, .75, 1.15)[i] if wide else .25*(i % 2)), .85, (0, 0, rz))
     for ch, x, y in ((aunty, -5.0-dx, 4), (gal, 5.2+dx*2, 4.6), (kid, .4, 7.5)): stand(ch, x, y, -x*4, 0, 'shock'); up(ch, .1)
-    if wide: HILL.put((-52, 186, 92), (1.3, 1.2, 1.15), (5, 4, 20)); r.resolution_x, r.resolution_y = 1920, 1080; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36; look((0, -15.2, 2.0), (.1, 0, 4.0), 29)
+    if wide: HILL.put((4, 110, 42), (.36, .36, .36), (5, 4, 20)); r.resolution_x, r.resolution_y = 1920, 1080; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36; look((0, -15.2, 2.0), (.1, 0, 4.0), 29)
     else: HILL.put((-26, 186, 112), (1.1, 1.0, 1.0), (5, 4, 20)); r.resolution_x, r.resolution_y = 1080, 1920; look((.1, -15.0, 2.3), (.1, 0, 4.4), 25)
     flush()
     for o in SICKO: o.hide_render = True
